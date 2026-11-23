@@ -66,3 +66,15 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - Denise's quota reading: ____ (from /usage or the desktop usage panel)
 - Denise's decision & reason: Multi-batch export adopted to prevent EE overwrite failures; unverified citations marked UNVERIFIED to uphold research integrity; candidate blocks partitioned by coastal, mid-valley, and inland zones.
 - Learning note: Earth Engine export tasks enforce asset immutability, failing outright rather than overwriting existing table assets. Decomposing iterative labeling into sequential numbered batches (b01, b02...) combined with dynamic collection merging provides robust crash-recovery and uninterrupted resumability in the Code Editor.
+
+### 2026-11-23 04:35 PT · M1 · Step 0 · iter 3
+- Model: Gemini 3.8 Flash
+- What & why: Fixed Earth Engine Code Editor JavaScript bugs in labeling_helper.js: corrected ee.data.listAssets signature, transitioned resume logic to load the single authoritative latest cumulative batch, added coordinate property export and geometry fallback, replaced alert dialogs with an in-panel milestone banner, and implemented deterministic seeded shuffling (seed 42) while hiding point_id from the UI to protect double-blind evaluation.
+- Files / versions: src/m1_fields/labeling_helper.js
+- Checks: listAssets signature updated (pass); cumulative batch loader (pass); highlight layer vis params {min: 1, max: 2} (pass); seeded shuffle distribution verified across 260 points (pass).
+- Errors → fix: [TDD §6] ee.data.listAssets({parent: ...}) converted object to string "[object Object]" leading to missing public asset error -> fixed to ee.data.listAssets(folder, {}, callback); sequential point_id correlated with CDL stratum -> fixed with seed 42 Fisher-Yates shuffle and UI obfuscation.
+- Performance: Code Editor client startup optimized by loading only the single authoritative latest batch [TDD §8.1].
+- Usage proxy: turns 4 · tool calls 42 · files read 15 · cost class S
+- Denise's quota reading: ____ (from /usage or the desktop usage panel)
+- Denise's decision & reason: Corrected Code Editor API signature; authoritative single-batch resume adopted; strict double-blind order randomization enforced.
+- Learning note: In the Earth Engine JavaScript API, ee.data.listAssets expects positional parameters (folderPath, paramsObject, callback) rather than a single config dictionary. Passing an object as the first parameter causes string coercion to '[object Object]', which GEE prepends with the public asset root.
