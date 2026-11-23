@@ -1,0 +1,16 @@
+# secrets
+.env
+*.json.key
+credentials*.json
+
+# large or generated data (keep in Drive/GCS, not git)
+outputs/**/*.tif
+outputs/**/*.parquet
+outputs/**/*.gpkg
+data/raw/
+*.zip
+
+# python / notebooks
+__pycache__/
+.venv/
+.ipynb_checkpoints/

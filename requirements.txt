@@ -1,0 +1,18 @@
+# Hidden Heat: pinned local environment dependencies (Python 3.12)
+# Configured for SETUP and Module 1 prototyping.
+# Note: PyWBGT is deferred to Colab for Module 2 cross-checking to avoid local Windows C build dependencies.
+# Colab-only dependency:
+# git+https://github.com/QINQINKONG/PyWBGT.git@master
+
+earthengine-api==1.5.4
+geemap==0.35.3
+xee==0.0.19
+xarray==2024.11.0
+pandas==2.2.3
+geopandas==1.0.1
+pyarrow==18.1.0
+scikit-learn==1.6.1
+thermofeel==2.2.0
+requests==2.32.3
+python-dotenv==1.0.1
+pyyaml==6.0.2

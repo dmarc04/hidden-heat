@@ -1,0 +1,145 @@
+# =====================================================================
+# Hidden Heat: pipeline configuration (single source of every parameter)
+# Seeded from TDD Draft 2 (Nov 13, 2026). Every value carries its source.
+#   verify: true  -> the agent must confirm it (catalog, data check) before use
+#   TODO          -> Denise decides; the agent must ask and never invent it
+# =====================================================================
+
+project:
+  name: hidden_heat
+  gee_project_id: "<dmarcenvs115c>"      # personal Google account (course rule)
+  timezone_local: "America/Los_Angeles"
+  crs_analysis: "EPSG:3310"                    # California Albers; TDD §2.2(1)
+
+study_area:
+  name: "Pajaro + northern Salinas Valleys"
+  bbox_wgs84: {south: 36.55, north: 37.00, west: -121.90, east: -121.50}  # TDD §1.3, provisional
+  clip_counties:                                # TIGER/2018/Counties
+    collection: "TIGER/2018/Counties"
+    statefp: "06"
+    names: ["Santa Cruz", "Monterey"]
+  verify: true
+
+time:
+  years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]   # TDD §1.3
+  prototype_year: 2022                          # DWR map exists; NAIP 2022 to confirm
+  season_start: "05-01"                         # TDD §1.3 (May–Oct supersedes May–Sep)
+  season_end: "10-31"
+  hours_per_season: 4416                        # 184 days × 24; used as an assertion
+
+datasets:
+  embeddings:
+    id: "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL"
+    bands: "A00..A63"                           # 64 bands, 10 m
+    note: "2025 layers rolling out by UTM zone; check study-area coverage, else Path B for 2025"
+    verify: true
+  cdl:
+    id: "USDA/NASS/CDL"
+    class_band: "cropland"
+    confidence_band: "confidence"
+    strawberry_class: 221
+    confidence_min: TODO                        # agent proposes a value with justification; Denise approves
+    note: "30 m to 2023, 10 m from 2024"
+    verify: true
+  naip:
+    id: "USDA/NAIP/DOQQ"
+    verify: true                                # confirm 2022 coverage
+  sentinel2:
+    id: "COPERNICUS/S2_SR_HARMONIZED"
+    use: "Path C fallback only"
+  dwr_crop_map:
+    source: "California Natural Resources Agency open data portal: Statewide Crop Mapping (DWR/Land IQ)"
+    years_available: [2014, 2016, 2018, 2019, 2020, 2021, 2022, 2023]
+    strawberry_subclass: "T20"
+    search_all_crop_columns: true
+    year_rule: "match water year to the calendar year that contains the harvest season"
+    local_path: TODO                            # Denise downloads; agent uploads as an EE asset
+  era5_land:
+    id: "ECMWF/ERA5_LAND/HOURLY"
+    bands:                                      # names to confirm against the catalog
+      t2m: "temperature_2m"                     # K
+      d2m: "dewpoint_temperature_2m"            # K
+      u10: "u_component_of_wind_10m"            # m/s
+      v10: "v_component_of_wind_10m"            # m/s
+      sp: "surface_pressure"                    # Pa
+      ssrd_hourly: "surface_solar_radiation_downwards_hourly"   # J/m² per hour (de-accumulated; no manual differencing)
+    resolution: "0.1 deg (~11 km)"
+    known_bad_radiation_hours_utc: ["2019-08-01T22:00"]          # ECMWF forum; flag, don't interpolate
+    verify: true
+  rtma:
+    id: "NOAA/NWS/RTMA"
+    use: "Path B fallback for T, humidity, wind; no solar radiation"
+  boundaries:
+    huc10: "USGS/WBD/2017/HUC10"
+  cimis:
+    api_base: "https://et.water.ca.gov/api/data"
+    appkey_env_var: "CIMIS_APPKEY"              # value lives only in .env
+    max_records_per_query: 1750
+    stations:                                   # TDD §2, provisional pending data check
+      209: "Watsonville West II"
+      129: "Pajaro"
+      19: "Castroville"
+      116: "Salinas North"
+      214: "Salinas South II"
+    drop_flagged_values: true
+    verify: true
+
+module1_fields:
+  paths: ["A_alphaearth", "B_cdl", "C_sentinel2"]
+  classifier_primary: "kNN"                     # TDD §4.2 M1 step 5
+  classifier_compare: "randomForest"
+  label_classes: ["strawberry", "other_crop", "non_crop"]
+  hand_labels_asset: TODO                       # Denise's NAIP labels
+  spatial_block_size_m: TODO                    # agent proposes (autocorrelation); Denise approves
+  min_patch_pixels: TODO                        # agent proposes from typical field size
+  decision_rule: "best strawberry-class F1 on held-out NAIP labels + DWR polygons"
+  never: "score a CDL-trained classifier against CDL"
+
+module2_wbgt:
+  path_primary: "A_era5land"
+  wbgt_library_primary: "thermofeel>=2.2 calculate_wbgt_liljegren"   # TDD §4.1 (provisional)
+  wbgt_library_check: "PyWBGT (Kong & Huber); compile from GitHub, not the unrelated PyPI package"
+  wind_height_m: {source: 10, target: 2}        # scale once inside the WBGT library
+  condition: "sun-exposed"
+  direct_beam_fraction_method: TODO             # TDD §4.2 M2 step 4 is provisional; agent proposes from literature
+  bias_correction: "mean offset by month × hour, only if validation supports it"
+  coastal_null_cells: "use nearest valid cell; report the count"
+
+module3_rules:
+  workloads_W: {moderate: 300, heavy: 415}      # OSHA workload table; heavy = primary case
+  metabolic_rest_W: TODO                        # needed for time-weighted rest; agent proposes with source
+  niosh:
+    REL_equation: "56.7 - 11.5*log10(M)"        # acclimatized
+    RAL_equation: "59.9 - 14.1*log10(M)"        # unacclimatized
+    expected_values_C:                          # assertion targets (TDD §5.1)
+      moderate: {REL: 28.2, RAL: 25.0}
+      heavy: {REL: 26.6, RAL: 23.0}
+    clothing_adjustment_C: 0                    # base case
+  rest_minutes_method: >
+    Time-weighted average metabolic rate over the hour:
+    M_twa = f*M_work + (1-f)*M_rest. Find the largest work fraction f in [0,1]
+    with WBGT <= limit(M_twa). For REL this gives
+    f = (10**((56.7 - WBGT)/11.5) - M_rest) / (M_work - M_rest), clipped to [0,1].
+    Rest minutes = 60*(1 - f). Assumes rest is taken in the same WBGT (no shade).
+    Agent: derive this, confirm it against the NIOSH/Bernard et al. 2023 text, and test it on hand cases.
+  baseline_rule_3395:
+    trigger_air_temp_F: 95
+    cooldown_minutes: 10
+    every_hours: 2                              # = 5 min/h nominal
+    report: ["nominal", "net_additional"]       # may coincide with regular breaks in the first 8 h
+    swappable: "AB 2243 revised draft (Aug 2026): add as a second rule block"
+  shift_window_local:
+    default: TODO                               # Denise sets from field experience + literature
+    sensitivity_shift_hours: [-1, +1]
+  zones:
+    method: TODO                                # HUC10 or distance-from-coast bands; whichever separates station afternoon temps better
+    provisional: ["Pajaro Valley", "Castroville bay margin", "inland northern Salinas Valley"]
+  field_to_zone: "centroid"
+
+outputs:
+  root: "outputs"
+  versioning: "v001, v002, ... never overwrite"
+  raster_format: "COG"
+  vector_format: "GeoParquet"
+  table_format: "Parquet"
+  large_files_go_to: "Google Drive or GCS (not git)"
