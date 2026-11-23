@@ -42,3 +42,27 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - Denise's quota reading: ____ (from /usage or the desktop usage panel)
 - Denise's decision & reason: 2022 chosen for DWR ground-truth availability; CDL missing confidence in 2024+ recorded as scaling constraint; NAIP temporal limits recorded.
 - Learning note: NAIP imagery over agricultural areas often has distinct campaign flight windows. Knowing that all 57 DOQQs for our study area were flown in May 2022 confirms they represent early-season canopy conditions right at harvest commencement.
+
+### 2026-11-23 04:08 PT · M1 · Plan · iter 1
+- Model: Gemini 3.8 Flash
+- What & why: Updated Module 1 implementation plan with Denise's revised blind labeling protocol, 70/30 stratified 4 km block design, and decoupled sampling architecture. Verified candidate asset generation (260 features, blind properties only) and local secret strata key. Built Earth Engine Code Editor labeling helper script (src/m1_fields/labeling_helper.js).
+- Files / versions: src/m1_fields/generate_candidates.py, src/m1_fields/labeling_helper.js, outputs/m1_fields/v001/candidate_strata.csv, config.yaml, PROJECT_STATE.md
+- Checks: EE candidate asset exists (pass, 260 features); task 63R575HMLQEWBA7ECEB7UBVE (pass, COMPLETED); properties blind ['block_id', 'lat', 'lon', 'point_id'] (pass); candidate_strata.csv (pass, 260 rows: 100 strawberry, 100 other_crop, 60 non-crop; 75 strawberry in test); test_config.py 4 tests (pass).
+- Errors → fix: Quota cut-off during previous turn -> verified completed task and output artifacts without rerunning; restored generate_candidates.py script for reproducibility.
+- Performance: Candidate generation and EE export task runtime ~2 min [TDD §8.1]
+- Usage proxy: turns 2 · tool calls 22 · files read 8 · cost class S
+- Denise's quota reading: ____ (from /usage or the desktop usage panel)
+- Denise's decision & reason: Strict blind labeling protocol adopted; candidates sampled once in Python; test blocks prioritized for hand labels; 4 km spatial blocks stratified by zone and strawberry presence.
+- Learning note: Generating and decoupling candidate sample coordinates from land cover attributes ensures true double-blind visual evaluation in Earth Engine Code Editor, preventing operator confirmation bias during manual aerial image interpretation.
+
+### 2026-11-23 04:16 PT · M1 · Step 0 · iter 2
+- Model: Gemini 3.8 Flash
+- What & why: Upgraded labeling_helper.js with multi-batch export architecture (naip_labels_2022_b01, b02...) and dynamic resume-loader to prevent Earth Engine task overwrite errors. Analyzed and reported test/train block counts by zone (coastal, margin, inland). Marked unverified citations UNVERIFIED per course AI policy in plan and docs/LIT_REVIEW.md.
+- Files / versions: src/m1_fields/labeling_helper.js, src/m1_fields/generate_candidates.py, docs/LIT_REVIEW.md, module1_implementation_plan.md, PROJECT_STATE.md
+- Checks: multi-batch export and resume in labeling_helper.js (pass); block distribution by zone: coastal (11 test / 13 train), margin (6 test / 10 train), inland (8 test / 13 train) (pass); parameter table citations marked UNVERIFIED (pass); test_config.py 4 tests (pass).
+- Errors → fix: Earth Engine table export fails if asset ID already exists -> switched to numbered batch assets (b01, b02...) and automated loader merging in Code Editor script [TDD §6].
+- Performance: candidate generation and multi-batch asset design verified [TDD §8.1].
+- Usage proxy: turns 3 · tool calls 33 · files read 12 · cost class S
+- Denise's quota reading: ____ (from /usage or the desktop usage panel)
+- Denise's decision & reason: Multi-batch export adopted to prevent EE overwrite failures; unverified citations marked UNVERIFIED to uphold research integrity; candidate blocks partitioned by coastal, mid-valley, and inland zones.
+- Learning note: Earth Engine export tasks enforce asset immutability, failing outright rather than overwriting existing table assets. Decomposing iterative labeling into sequential numbered batches (b01, b02...) combined with dynamic collection merging provides robust crash-recovery and uninterrupted resumability in the Code Editor.

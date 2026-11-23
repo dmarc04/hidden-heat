@@ -6,7 +6,7 @@ Last updated: 2026-11-23 03:21 PT by Denise / agent
 | Module | Stage | Current version | Last checkpoint | Notes |
 |---|---|---|---|---|
 | Setup | Approved | v001 | 2026-11-23 | env, auth, catalog verification, export smoke test passed |
-| M1 Fields | Not started | — | — | waits on NAIP hand labels |
+| M1 Fields | Step 0 (Labeling) | v001 | — | 260 candidates generated; labeling helper ready; waiting on Denise hand labels |
 | M2 WBGT | Not started | — | — | waits on CIMIS AppKey |
 | M3 Rules | Not started | — | — | waits on shift window, M_rest |
 | Lit review | Seeded | — | — | see docs/LIT_REVIEW.md |
@@ -25,6 +25,9 @@ Last updated: 2026-11-23 03:21 PT by Denise / agent
 | 2026-11-23 | Prototype year 2022 chosen for DWR map availability | State crop mapping exists for 2022 (DWR/Land IQ) to provide reference field polygons; TDD §1.3 |
 | 2026-11-23 | CDL scaling constraint (2024+) | CDL has confidence band for 2017–2023 but dropped it in 2024–2025 (10 m, cropland only); scaling past 2023 cannot rely on confidence filtering |
 | 2026-11-23 | NAIP collection temporal boundary | USDA/NAIP/DOQQ ends 2023-11-17; 2022 prototype imagery was acquired entirely in May 2022 (57 DOQQs) |
+| 2026-11-23 | CDL confidence_min 80, block 4 km, min patch 50 px, kNN 7, RF 100 | Approved provisionally; yields 8,985 strawberry training pixels in train blocks |
+| 2026-11-23 | 108 total 4 km blocks (75 train / 33 test) | Stratified by zone and CDL strawberry presence; zero block overlap |
+| 2026-11-23 | 260 blind hand-label candidates (190 test / 70 train) | 75 strawberry test candidates meet >=50 target; blind asset m1_candidates_2022 |
 
 ## Open decisions (each needs evidence + Denise's call)
 | Decision | Options | Settled by | Status |
@@ -41,11 +44,14 @@ Last updated: 2026-11-23 03:21 PT by Denise / agent
 | Task ID | Description | Submitted | Expected | Status |
 |---|---|---|---|---|
 | ZNTZV2NV74XAVRBNKXNIYOLY | Setup smoke test: 1-point CSV to Drive (`hidden_heat_setup_smoke_test.csv`) | 2026-11-23 02:24 PT | ~2–5 min | COMPLETED |
+| 63R575HMLQEWBA7ECEB7UBVE | M1 Step 0: candidate point asset export (260 pts) | 2026-11-23 03:49 PT | ~2 min | COMPLETED |
 
 ## Current outputs
 | Path | Version | What it is | Validated? |
 |---|---|---|---|
 | Drive: `hidden_heat_exports/hidden_heat_setup_smoke_test.csv` | v001 | Export pipeline smoke test table | Yes (COMPLETED) |
+| `outputs/m1_fields/v001/candidate_strata.csv` | v001 | Secret candidate strata lookup table (260 rows) | Yes |
+| `projects/dmarcenvs115c/assets/hidden_heat/m1_candidates_2022` | v001 | Blind candidate points FeatureCollection (260 pts) | Yes (COMPLETED) |
 
 ## Blockers / questions for Denise
 -

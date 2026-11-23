@@ -35,7 +35,7 @@ class TestConfig(unittest.TestCase):
     def test_require_todo_raises_error(self):
         """Verify require() raises ConfigError on parameters marked TODO."""
         with self.assertRaises(ConfigError) as ctx:
-            require("module1_fields.hand_labels_asset", self.cfg, step="Module 1")
+            require("datasets.dwr_crop_map.local_path", self.cfg, step="Module 1")
         self.assertIn("marked 'TODO'", str(ctx.exception))
         self.assertIn("Module 1", str(ctx.exception))
 

@@ -16,7 +16,12 @@ Entries follow .agents/rules/literature-review.md. Seed list = sources already c
 | LAN21 | Langer et al. (2021). Are Cal/OSHA regulations protecting farmworkers …? JOEM | Background, M3 | no |
 | BRO25 | Brown et al. (2025). AlphaEarth Foundations. arXiv:2507.22291 | M1 | no |
 | NAR26 | Narimani, Pourreza & Farajpoor (2026). Mapping tomato cropping systems … AlphaEarth. arXiv:2605.21804 | M1 | no |
-| HAR26 | Harvesting AlphaEarth: benchmarking … agricultural tasks (2026). arXiv:2601.00857 | M1 | no |
-| OLO14 | Olofsson et al. (2014). Good practices for estimating area and assessing accuracy. RSE 148:42–57 | M1 | no |
+| HAR26 | Harvesting AlphaEarth: benchmarking … agricultural tasks (2026). arXiv:2601.00857 | M1 | no (UNVERIFIED) |
+| OLO14 | Olofsson et al. (2014). Good practices for estimating area and assessing accuracy. RSE 148:42–57 | M1 | no (UNVERIFIED) |
+| BOR11 | Boryan et al. (2011). Monitoring US agriculture: NASS CDL program. Geocarto Int. | M1 (CDL confidence) | no (UNVERIFIED) |
+| ROB17 | Roberts et al. (2017). Cross-validation strategies for data with spatial structure. Ecography 40:913–929 | M1 (Block CV) | no (UNVERIFIED) |
+| BOL22 | Bolda et al. (2022). Sample Costs to Produce and Harvest Strawberries, Central Coast. UCCE | M1 (Min patch size) | no (UNVERIFIED) |
+| GEE_EMB | Google. Supervised classification with Satellite Embedding dataset (Community tutorial) | M1 (kNN parameter) | no (UNVERIFIED) |
+| BEL16 | Belgiu & Drăguţ (2016). Random forest in remote sensing. ISPRS J. Photogramm. 114:24–31 | M1 (RF trees) | no (UNVERIFIED) |
 
 ## Entries

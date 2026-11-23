@@ -38,7 +38,7 @@ datasets:
     class_band: "cropland"
     confidence_band: "confidence"
     strawberry_class: 221
-    confidence_min: TODO                        # agent proposes a value with justification; Denise approves
+    confidence_min: 80                          # approved provisionally; yields 8,985 core strawberry training pixels in train blocks
     note: "30 m to 2023, 10 m from 2024"
     verify: true
   naip:
@@ -86,12 +86,12 @@ datasets:
 
 module1_fields:
   paths: ["A_alphaearth", "B_cdl", "C_sentinel2"]
-  classifier_primary: "kNN"                     # TDD §4.2 M1 step 5
-  classifier_compare: "randomForest"
+  classifier_primary: "kNN"                     # TDD §4.2 M1 step 5 (smileKNN k=7)
+  classifier_compare: "randomForest"            # smileRandomForest 100 trees
   label_classes: ["strawberry", "other_crop", "non_crop"]
-  hand_labels_asset: TODO                       # Denise's NAIP labels
-  spatial_block_size_m: TODO                    # agent proposes (autocorrelation); Denise approves
-  min_patch_pixels: TODO                        # agent proposes from typical field size
+  hand_labels_asset: "projects/dmarcenvs115c/assets/hidden_heat/naip_labels_2022"  # Denise's NAIP labels
+  spatial_block_size_m: 4000                    # approved provisionally (4 km blocks, 108 total, EPSG:3310)
+  min_patch_pixels: 50                          # approved provisionally (0.5 ha); validate against smallest DWR T20 polygon in Step 7
   decision_rule: "best strawberry-class F1 on held-out NAIP labels + DWR polygons"
   never: "score a CDL-trained classifier against CDL"
 
