@@ -1,0 +1,5 @@
+code,agreement_class,pixel_count_30m,area_hectares,percent_of_study_area,knn_agreement,status
+0,Neither (both negative),1226956,110426.1,89.078,PENDING (Task CDYE3FDQP6EGU3PS6EGEMLLT),provisional: accuracy pending NAIP hand labels
+1,Random Forest only (CDL 221 negative),135638,12207.5,9.847,PENDING (Task CDYE3FDQP6EGU3PS6EGEMLLT),provisional: accuracy pending NAIP hand labels
+2,CDL 221 only (Random Forest negative),4118,370.6,0.299,PENDING (Task CDYE3FDQP6EGU3PS6EGEMLLT),provisional: accuracy pending NAIP hand labels
+3,Both Agree (Random Forest + CDL 221 positive),10684,961.6,0.776,PENDING (Task CDYE3FDQP6EGU3PS6EGEMLLT),provisional: accuracy pending NAIP hand labels

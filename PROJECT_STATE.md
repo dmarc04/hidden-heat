@@ -45,6 +45,12 @@ Last updated: 2026-11-23 03:21 PT by Denise / agent
 |---|---|---|---|---|
 | ZNTZV2NV74XAVRBNKXNIYOLY | Setup smoke test: 1-point CSV to Drive (`hidden_heat_setup_smoke_test.csv`) | 2026-11-23 02:24 PT | ~2–5 min | COMPLETED |
 | 63R575HMLQEWBA7ECEB7UBVE | M1 Step 0: candidate point asset export (260 pts) | 2026-11-23 03:49 PT | ~2 min | COMPLETED |
+| BDCD4AKFMMAVU6XX6YH6NRKO | M1 Step 4: training sample asset export (null geom test) | 2026-11-23 04:53 PT | ~2–5 min | FAILED (null geometry) |
+| W267WMNXTCMZCHZQEKKRUYZM | M1 Step 4: training sample asset export (9,000 pts with geom) | 2026-11-23 04:54 PT | ~2 min | COMPLETED |
+| CDYE3FDQP6EGU3PS6EGEMLLT | M1 Step 6: kNN (k=7) strawberry mask to Asset | 2026-11-23 04:58 PT | ~15–20 min | RUNNING |
+| QYK3KXQLO6VGF6VWFGOSWVED | M1 Step 6: RF (100) strawberry mask to Asset | 2026-11-23 04:58 PT | ~15–20 min | RUNNING |
+| 7K2D6ZKNKR56PDGRLXKY5LZX | M1 Step 6: kNN (k=7) strawberry mask COG to Drive | 2026-11-23 04:58 PT | ~15–20 min | RUNNING |
+| 2ST7CQK4ZHV5TREFT23VNBLX | M1 Step 6: RF (100) strawberry mask COG to Drive | 2026-11-23 04:58 PT | ~15–20 min | RUNNING |
 
 ## Current outputs
 | Path | Version | What it is | Validated? |
