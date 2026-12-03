@@ -8,6 +8,7 @@ outputs/**/*.tif
 outputs/**/*.parquet
 outputs/**/*.geoparquet
 !outputs/m1_fields/v004/m1_fields_dwr_2022.geoparquet
+!outputs/m1_fields/v005/m1_fields_dwr_main_2022.geoparquet
 outputs/**/*.gpkg
 data/raw/
 *.zip

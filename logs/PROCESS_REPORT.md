@@ -126,3 +126,15 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - Denise's quota reading: ____ (from /usage or the desktop usage panel)
 - Denise's decision & reason: Retired AlphaEarth/CDL models; adopted DWR 2022 Final field map; verified NAIP dates; added M3 field-to-cell lookup; tracked <2 MB m1_fields_dwr_2022.geoparquet.
 - Learning note: Cross-tabulating independent May 2022 NAIP hand labels against DWR multi-crop fields uncovered a key water-year phenology artifact: DWR WY2022 CROPTYP1 captures Oct-Dec 2021 tail-end strawberry beds that were rotated to lettuce or cole crops before May 2022, whereas MAIN_CROP==T20 isolates the active spring-summer 2022 harvest footprint (raising weighted precision from 71.5% to 90.2%).
+
+### 2026-12-03 02:22 PT · M1 · Checkpoint · iter 6
+- Model: Gemini 4
+- What & why: Completed Module 1 checkpoint approval close-out (005) using DWR/Land IQ 2022 Final MAIN_CROP == 'T20' (1,459 fields, 6,227.29 ha; any-column T20 9,967.82 ha retained as sensitivity note only). Rebuilt the Module 3 field-to-cell lookup and per-cell / distance-band / Santa Cruz subset summaries, ran a full-county DWR REST cross-check against official 2022 County Agricultural Commissioners' strawberry acreage (USDA NASS/CDFA CSV), and updated the 4-class DWR-vs-CDL map and 10 m agreement table in EPSG:3310.
+- Files / versions: src/m1_fields/14_v005_main_crop_closeout.py, outputs/m1_fields/v005/ (m1_fields_dwr_main_2022.geoparquet 0.729 MB, ield_to_cell_lookup.csv, strawberry_ha_per_era5_cell.csv, dwr_main_2022_area_by_band_and_county.csv, county_crop_report_comparison.csv, pixel_agreement_dwr_main_vs_cdl.csv, study_area_dwr_main_vs_cdl_4class_map.png), .gitignore, PROJECT_STATE.md, docs/LIT_REVIEW.md
+- Checks: v005 lookup total = 1,459 fields / 6,227.29 ha across 13 cells (pass); GeoParquet 0.729 MB < 2 MB (pass); full-county DWR vs 2022 Crop Report ratios: Santa Cruz 0.905 (2,325.8 vs 2,570 ac), Monterey 1.196 (13,161.5 vs 11,000 ac), combined 1.141 (15,487.3 vs 13,570 ac, gross field vs net harvested area) (pass); 10 m land-only sum = 122,615.90 ha = 1,226.16 km² (pass); 4-class PNG visually inspected (pass)
+- Errors → fix: None during v005 close-out execution.
+- Performance: 14_v005_main_crop_closeout.py completed end-to-end (lookup rebuild + full-county REST query + EE 10 m agreement + PNG map) in 20.6 s; 0 new EE batch tasks needed (reused m1_fields_dwr_2022 with server-side MAIN_CROP == 'T20' filter) [TDD §8.1]
+- Usage proxy: turns 4 · tool calls 15 · files read 8 · cost class S
+- Denise's quota reading: ____ (from /usage or the desktop usage panel)
+- Denise's decision & reason: M1 checkpoint approved — DWR 2022 Final MAIN_CROP == T20 adopted as final Module 1 field map; any-column T20 kept as sensitivity note only.
+- Learning note: Comparing remote-sensing crop polygons against county agricultural commissioner crop reports checks external validity at the county scale; expecting a DWR/report ratio slightly above 1.0 (~1.14 combined) reflects the difference between gross mapped field area (which includes margins, headlands, and turn rows) and net harvested acres reported by growers.

@@ -1,0 +1,6 @@
+region,dwr_main_fields,dwr_main_ha,dwr_main_acres,cdl_221_ha,reference_note
+Coastal (<10 km),860,3193.64,7891.6,1131.29,
+Mid-Valley (10-20 km),477,2342.26,5787.8,187.22,
+Inland (>=20 km),122,691.39,1708.5,8.09,
+Total Land-Only Study Area (94 blocks),1459,6227.29,15387.9,1326.6,"Olofsson area-adjusted: 3,434.2 ha (95% CI [2,066.4, 4,802.1] ha); Any-col T20 sensitivity: 9,967.8 ha (2,056 fields)"
+Santa Cruz County subset (in study area),371,940.02,2322.8,303.78,"2022 Santa Cruz Crop Report (USDA NASS AgComm): 2,570 harvested ac (1,040.0 ha)"

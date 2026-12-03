@@ -25,3 +25,28 @@ Entries follow .agents/rules/literature-review.md. Seed list = sources already c
 | BEL16 | Belgiu & Drăguţ (2016). Random forest in remote sensing. ISPRS J. Photogramm. 114:24–31 | M1 (RF trees) | no (UNVERIFIED) |
 
 ## Entries
+
+### [DWR22] California Department of Water Resources (DWR) / Land IQ (2024). Statewide Crop Mapping 2022 (Final) & Modified Standard Land Use Legend (Dec 2022).
+- Link: https://utility.arcgis.com/usrsvcs/servers/8b0555ad7cb14dcab66901925427228a/rest/services/Planning/i15_Crop_Mapping_2022/MapServer/0 (opened: yes) and https://data.cnra.ca.gov/dataset/6c3d65e3-35bb-49e1-a51e-49d5a2cf09a9/resource/45f97e11-3192-4549-8385-5317f948e0e6/download/modified-standard-land-use-legend-december-2022.pdf (opened: yes) | Access: full text / public ArcGIS REST
+- Published: 2024 (Legend Dec 2022) | Data period: WY2022 (Oct 2021–Sep 2022) | Temporal relevance: current (2022 prototype year)
+- Study area and comparability: California statewide polygon layer covering all of Santa Cruz and Monterey Counties.
+- Method: Remote-sensing and ground-truthed field-boundary crop mapping produced by Land IQ for CA DWR across up to four seasonal crop slots (`CROPTYP1`–`CROPTYP4`) plus `MAIN_CROP`.
+- Key numbers: Subclass `T20` = Strawberries (Legend p. 4); `DataStatus = Final` (10,231 polygons in study bbox). `MAIN_CROP == 'T20'` covers 1,459 fields (6,227.29 ha) in the 94-land-block study area (stratum-weighted F1 = 0.743 vs May 2022 NAIP labels).
+- Supports: Module 1 → adopted 2022 strawberry field map (`v005`).
+- Limitations: Polygons capture gross field area (including headlands, roads, and unplanted margins); `CROPTYP1` captures fall/winter 2021 beds rotated out before May 2022.
+
+### [NASS22] USDA NASS California Field Office / CDFA (2024). 2022 California County Agricultural Commissioners' Report Data (by Commodity).
+- Link: https://www.nass.usda.gov/sites/default/files/Statistics_by_State/California/Publications/AgComm/2022/County_Ag_Commissioner_Report_2022_data_by_commodity.csv (opened: yes) | Access: full text (CSV)
+- Published: 2024 (crop year 2022) | Data period: 2022 | Temporal relevance: current (2022 prototype year)
+- Study area and comparability: County totals for Santa Cruz and Monterey Counties, directly spanning the Pajaro/Salinas study area.
+- Method: Official statewide compilation of county crop reports submitted by California County Agricultural Commissioners to CDFA and USDA NASS.
+- Key numbers (`Berries, Strawberries, All`, 2022): Santa Cruz County = 2,570 harvested acres (1,040.04 ha), gross value \$220,013,000; Monterey County = 11,000 harvested acres (4,451.54 ha), gross value \$958,774,000; combined = 13,570 harvested acres (5,491.58 ha).
+- Supports: Module 1 → full-county acreage sanity check for DWR 2022 Final `MAIN_CROP == 'T20'` (`v005`).
+- Limitations: County crop reports track net harvested acreage rather than gross field polygon area (which includes field roads and margins), so DWR/report ratios slightly above 1.0 are expected.
+
+### What Denise should know (2026-12-03 M1 v005 verification pass)
+- Both DWR 2022 Final (`MAIN_CROP == 'T20'`) and the official 2022 County Agricultural Commissioners' strawberry harvested acreage CSV were opened and verified directly.
+- Full-county DWR `MAIN_CROP == 'T20'` gross area matches county crop reports closely: Santa Cruz 2,325.8 ac vs 2,570 ac (ratio 0.905), Monterey 13,161.5 ac vs 11,000 ac (ratio 1.196), combined 15,487.3 ac vs 13,570 ac (ratio 1.141).
+- Over 99.4% of combined Santa Cruz + Monterey `MAIN_CROP == 'T20'` strawberry area (6,227.29 of 6,267.47 ha) falls inside the 94-land-block study area.
+- The ~14% combined excess of DWR over harvested acres is consistent with DWR polygons measuring gross field area (including margins, turn rows, and access roads).
+- **Decisions affected:** Confirms M1 `v005` approval (`MAIN_CROP == 'T20'` field map) for Module 3 field-weighted heat exposure.

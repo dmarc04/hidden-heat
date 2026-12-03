@@ -1,0 +1,4 @@
+county,dwr_fields_full_county,dwr_gross_ha_3310,dwr_gross_acres_3310,dwr_attr_acres_sum,crop_report_harvested_acres,crop_report_harvested_ha,dwr_to_report_ratio,note
+Santa Cruz,366,941.21,2325.8,2325.8,2570.0,1040.04,0.905,"DWR polygons = gross field area (includes headlands, roads, turn rows); Crop Report = net harvested acres"
+Monterey,1100,5326.26,13161.5,13161.4,11000.0,4451.54,1.196,"DWR polygons = gross field area (includes headlands, roads, turn rows); Crop Report = net harvested acres"
+Combined (Santa Cruz + Monterey),1466,6267.47,15487.3,15487.2,13570.0,5491.58,1.141,"DWR polygons = gross field area (includes headlands, roads, turn rows); Crop Report = net harvested acres"

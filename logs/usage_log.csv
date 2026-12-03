@@ -8,3 +8,4 @@ timestamp_pt,module,stage,iteration,model,turns,tool_calls,files_read,ee_tasks_s
 2026-12-03 00:40,M2/M1,Build,1,Gemini 4,3,28,9,0,M,,,M2 v001 timing fix + M1 v002 area/split/water reconciliation
 2026-12-03 01:35,M1,Step 8 v003,1,Gemini 4,5,29,9,4,L,,,Merged labels + 1:5:10 CV + 4-model test scoring + winner exports submitted
 2026-12-03 02:05,M1,v004 DWR,1,Gemini 4,3,24,8,1,M,,,Adopted DWR 2022 Final field map + 5-model scoring + diagnostics + M3 lookup + maps
+2026-12-03 02:22,M1,Checkpoint,6,Gemini 4,4,15,8,0,S,,,M1 v005 checkpoint approved close-out: DWR MAIN_CROP==T20 lookup + full-county check + 4-class map
