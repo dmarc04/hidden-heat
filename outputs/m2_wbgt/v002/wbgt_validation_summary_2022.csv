@@ -1,0 +1,6 @@
+station_id,station_name,distance_to_coast_km,shift_n,shift_bias_C,shift_rmse_C,shift_r,rule_1C_status,check_06_15_bias_C,check_06_15_rmse_C,daylight_bias_C,daylight_rmse_C,rel26_6_station_hrs,rel26_6_grid_hrs,rel26_6_hits,rel26_6_misses,rel26_6_false_alarms,ral23_0_station_hrs,ral23_0_grid_hrs,ral23_0_hits,ral23_0_misses,ral23_0_false_alarms
+209,Watsonville West II,2.07,1640,1.149,2.157,0.8719,FLAG (EXCEEDS +/-1.0 C),1.066,2.078,1.037,2.176,0,3,0,0,3,50,78,39,11,39
+129,Pajaro,7.98,1618,0.503,2.339,0.8746,PASS (within +/-1.0 C),0.605,2.37,0.395,2.219,25,17,9,16,8,251,211,127,124,84
+116,Salinas North,10.19,1642,2.42,3.159,0.8795,FLAG (EXCEEDS +/-1.0 C),2.305,3.073,2.336,3.073,3,37,2,1,35,54,308,52,2,256
+214,Salinas South II,25.37,1652,2.248,2.946,0.9131,FLAG (EXCEEDS +/-1.0 C),2.073,2.841,1.992,2.715,13,56,12,1,44,96,451,92,4,359
+0,POOLED,,6552,1.585,2.684,0.8677,FLAG (EXCEEDS +/-1.0 C),1.515,2.62,1.443,2.574,41,113,23,18,90,451,1048,310,141,738

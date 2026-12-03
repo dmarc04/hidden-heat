@@ -1,0 +1,26 @@
+scope,station_id,lag_hours,n_pairs,pearson_r,bias_W_m2,rmse_W_m2
+Station 209 (Watsonville West II),209,-2,4416,0.79234,25.0,213.71
+Station 129 (Pajaro),129,-2,4416,0.78571,18.38,219.41
+Station 116 (Salinas North),116,-2,4416,0.7832,22.04,224.04
+Station 214 (Salinas South II),214,-2,4416,0.77962,12.74,227.75
+POOLED (all 4 active stations),0,-2,17664,0.78501,19.54,221.29
+Station 209 (Watsonville West II),209,-1,4416,0.92085,25.0,133.64
+Station 129 (Pajaro),129,-1,4416,0.92057,18.38,134.44
+Station 116 (Salinas North),116,-1,4416,0.91721,22.04,139.55
+Station 214 (Salinas South II),214,-1,4416,0.9221,12.74,135.8
+POOLED (all 4 active stations),0,-1,17664,0.92007,19.54,135.87
+Station 209 (Watsonville West II),209,0,4416,0.96479,25.0,91.39
+Station 129 (Pajaro),129,0,4416,0.97074,18.38,83.0
+Station 116 (Salinas North),116,0,4416,0.96633,22.04,90.63
+Station 214 (Salinas South II),214,0,4416,0.98103,12.74,67.94
+POOLED (all 4 active stations),0,0,17664,0.97073,19.54,83.77
+Station 209 (Watsonville West II),209,1,4416,0.91658,25.0,137.06
+Station 129 (Pajaro),129,1,4416,0.92802,18.38,128.12
+Station 116 (Salinas North),116,1,4416,0.92166,22.04,135.85
+Station 214 (Salinas South II),214,1,4416,0.94511,12.74,114.21
+POOLED (all 4 active stations),0,1,17664,0.92798,19.54,129.13
+Station 209 (Watsonville West II),209,2,4416,0.78439,25.0,217.69
+Station 129 (Pajaro),129,2,4416,0.79994,18.38,212.06
+Station 116 (Salinas North),116,2,4416,0.7914,22.04,219.81
+Station 214 (Salinas South II),214,2,4416,0.82111,12.74,205.27
+POOLED (all 4 active stations),0,2,17664,0.79947,19.54,213.78

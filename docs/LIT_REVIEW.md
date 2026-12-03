@@ -50,3 +50,12 @@ Entries follow .agents/rules/literature-review.md. Seed list = sources already c
 - Over 99.4% of combined Santa Cruz + Monterey `MAIN_CROP == 'T20'` strawberry area (6,227.29 of 6,267.47 ha) falls inside the 94-land-block study area.
 - The ~14% combined excess of DWR over harvested acres is consistent with DWR polygons measuring gross field area (including margins, turn rows, and access roads).
 - **Decisions affected:** Confirms M1 `v005` approval (`MAIN_CROP == 'T20'` field map) for Module 3 field-weighted heat exposure.
+
+### [LIL08_CODE] Liljegren et al. (2008) Reference C Implementation (`mdljts/wbgt`, `src/wbgt.c`).
+- Link: https://github.com/mdljts/wbgt/blob/master/src/wbgt.c#L843-L858 (raw opened: https://raw.githubusercontent.com/mdljts/wbgt/master/src/wbgt.c, opened: yes) | Access: full text (MIT-licensed mirror)
+- Published: 2008 (code mirror) | Data period: N/A (physical model) | Temporal relevance: foundational (standard reference transcribed by `thermofeel` and `PyWBGT`)
+- Study area and comparability: General outdoor WBGT physical energy-balance model; stability-class wind-profile exponents (`urban_exp` vs `rural_exp`, U.S. EPA Pasquill–Gifford classes A–F) directly govern 10 m → 2 m wind downscaling over agricultural terrain.
+- Method: Computes `est_speed = speed * pow(REF_HEIGHT / zspeed, exponent)` using stability class 1–6 from solar radiation and wind speed.
+- Key numbers (`src/wbgt.c` L845–L846): `urban_exp[6] = { 0.15, 0.15, 0.20, 0.25, 0.30, 0.30 }`; `rural_exp[6] = { 0.07, 0.07, 0.10, 0.15, 0.35, 0.55 }`. Note that `thermofeel` (`liljegren.py:71`) hardcodes `URBAN_EXP` only and omits `RURAL_EXP`.
+- Supports: Module 2 (`v002`) → diagnostic `URBAN_EXP` vs `RURAL_EXP` 2 m wind speed comparison against CIMIS 2 m anemometers.
+- Limitations: Power-law stability scaling cannot compensate for coarse (~11 km) ERA5-Land under-representation of mesoscale Salinas Valley sea-breeze channeling.

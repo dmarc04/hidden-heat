@@ -1,0 +1,176 @@
+window,station_id,station_name,variable,unit,n,grid_mean,station_mean,bias_grid_minus_station,rmse,pearson_r
+shift_07_15,209,Watsonville West II,air_temp_C,°C,1645,17.329,15.659,1.669,2.69,0.8296
+shift_07_15,129,Pajaro,air_temp_C,°C,1625,18.144,17.666,0.478,2.969,0.8225
+shift_07_15,116,Salinas North,air_temp_C,°C,1655,18.55,15.871,2.679,3.627,0.8322
+shift_07_15,214,Salinas South II,air_temp_C,°C,1652,19.36,17.437,1.924,3.179,0.8706
+shift_07_15,0,POOLED,air_temp_C,°C,6577,18.348,16.655,1.693,3.136,0.8256
+shift_07_15,209,Watsonville West II,rel_hum_pct,%,1645,69.657,81.721,-12.064,15.83,0.7626
+shift_07_15,129,Pajaro,rel_hum_pct,%,1625,67.286,72.959,-5.673,12.078,0.7955
+shift_07_15,116,Salinas North,rel_hum_pct,%,1655,66.512,80.278,-13.766,17.187,0.7593
+shift_07_15,214,Salinas South II,rel_hum_pct,%,1652,60.968,71.834,-10.866,16.451,0.7538
+shift_07_15,0,POOLED,rel_hum_pct,%,6577,66.097,76.71,-10.613,15.525,0.7622
+shift_07_15,209,Watsonville West II,dew_point_C,°C,1645,11.372,12.194,-0.822,1.457,0.8782
+shift_07_15,129,Pajaro,dew_point_C,°C,1625,11.522,12.212,-0.69,1.676,0.8479
+shift_07_15,116,Salinas North,dew_point_C,°C,1655,11.731,12.174,-0.443,1.543,0.8498
+shift_07_15,214,Salinas South II,dew_point_C,°C,1652,10.977,11.697,-0.72,1.673,0.8691
+shift_07_15,0,POOLED,dew_point_C,°C,6577,11.4,12.069,-0.669,1.59,0.86
+shift_07_15,209,Watsonville West II,sol_rad_W_m2,W/m²,1656,530.33,487.805,42.526,129.88,0.9317
+shift_07_15,129,Pajaro,sol_rad_W_m2,W/m²,1656,535.326,500.634,34.692,122.636,0.9386
+shift_07_15,116,Salinas North,sol_rad_W_m2,W/m²,1656,542.946,506.197,36.75,126.899,0.9383
+shift_07_15,214,Salinas South II,sol_rad_W_m2,W/m²,1656,551.62,520.792,30.827,102.446,0.9601
+shift_07_15,0,POOLED,sol_rad_W_m2,W/m²,6624,540.056,503.857,36.199,120.941,0.9422
+shift_07_15,209,Watsonville West II,wind_2m_urban_mps,m/s,1651,2.083,2.455,-0.372,0.917,0.7561
+shift_07_15,129,Pajaro,wind_2m_urban_mps,m/s,1649,1.781,2.068,-0.287,0.753,0.8057
+shift_07_15,116,Salinas North,wind_2m_urban_mps,m/s,1643,1.601,2.952,-1.351,1.762,0.8405
+shift_07_15,214,Salinas South II,wind_2m_urban_mps,m/s,1656,1.482,3.622,-2.141,2.611,0.8518
+shift_07_15,0,POOLED,wind_2m_urban_mps,m/s,6599,1.737,2.775,-1.038,1.684,0.6513
+shift_07_15,209,Watsonville West II,wind_2m_rural_mps,m/s,1651,2.392,2.455,-0.063,0.864,0.7507
+shift_07_15,129,Pajaro,wind_2m_rural_mps,m/s,1649,2.037,2.068,-0.031,0.705,0.8023
+shift_07_15,116,Salinas North,wind_2m_rural_mps,m/s,1643,1.828,2.952,-1.124,1.551,0.839
+shift_07_15,214,Salinas South II,wind_2m_rural_mps,m/s,1656,1.689,3.622,-1.933,2.398,0.8505
+shift_07_15,0,POOLED,wind_2m_rural_mps,m/s,6599,1.987,2.775,-0.788,1.534,0.6473
+shift_07_15,209,Watsonville West II,wbgt_C,°C,1640,18.022,16.873,1.149,2.157,0.8719
+shift_07_15,129,Pajaro,wbgt_C,°C,1618,18.733,18.231,0.503,2.339,0.8746
+shift_07_15,116,Salinas North,wbgt_C,°C,1642,19.298,16.879,2.42,3.159,0.8795
+shift_07_15,214,Salinas South II,wbgt_C,°C,1652,19.589,17.34,2.248,2.946,0.9131
+shift_07_15,0,POOLED,wbgt_C,°C,6552,18.913,17.328,1.585,2.684,0.8677
+daylight,209,Watsonville West II,air_temp_C,°C,2407,17.757,16.232,1.525,2.744,0.7772
+daylight,129,Pajaro,air_temp_C,°C,2382,18.687,18.42,0.267,2.882,0.7885
+daylight,116,Salinas North,air_temp_C,°C,2416,18.887,16.314,2.573,3.529,0.7994
+daylight,214,Salinas South II,air_temp_C,°C,2408,19.67,18.146,1.523,2.939,0.8434
+daylight,0,POOLED,air_temp_C,°C,9613,18.75,17.274,1.476,3.039,0.7899
+daylight,209,Watsonville West II,rel_hum_pct,%,2407,67.669,79.327,-11.658,15.599,0.7404
+daylight,129,Pajaro,rel_hum_pct,%,2382,64.879,69.599,-4.72,11.747,0.7564
+daylight,116,Salinas North,rel_hum_pct,%,2416,64.828,78.35,-13.522,16.764,0.721
+daylight,214,Salinas South II,rel_hum_pct,%,2408,59.553,68.669,-9.117,15.048,0.7175
+daylight,0,POOLED,rel_hum_pct,%,9613,64.231,74.001,-9.771,14.916,0.7292
+daylight,209,Watsonville West II,dew_point_C,°C,2407,11.404,12.293,-0.889,1.487,0.8846
+daylight,129,Pajaro,dew_point_C,°C,2382,11.567,12.255,-0.688,1.575,0.8659
+daylight,116,Salinas North,dew_point_C,°C,2416,11.756,12.284,-0.528,1.478,0.8677
+daylight,214,Salinas South II,dew_point_C,°C,2408,11.06,11.76,-0.699,1.555,0.8894
+daylight,0,POOLED,dew_point_C,°C,9613,11.447,12.148,-0.701,1.524,0.8761
+daylight,209,Watsonville West II,sol_rad_W_m2,W/m²,2419,504.441,458.501,45.94,123.476,0.93
+daylight,129,Pajaro,sol_rad_W_m2,W/m²,2419,508.539,474.86,33.679,112.141,0.9403
+daylight,116,Salinas North,sol_rad_W_m2,W/m²,2419,514.871,474.53,40.341,122.447,0.9347
+daylight,214,Salinas South II,sol_rad_W_m2,W/m²,2419,521.42,498.027,23.393,91.796,0.9603
+daylight,0,POOLED,sol_rad_W_m2,W/m²,9676,512.318,476.479,35.838,113.183,0.9411
+daylight,209,Watsonville West II,wind_2m_urban_mps,m/s,2417,2.333,2.801,-0.468,1.012,0.6876
+daylight,129,Pajaro,wind_2m_urban_mps,m/s,2414,1.999,2.411,-0.412,0.816,0.7688
+daylight,116,Salinas North,wind_2m_urban_mps,m/s,2406,1.8,3.481,-1.681,2.021,0.8121
+daylight,214,Salinas South II,wind_2m_urban_mps,m/s,2419,1.675,4.617,-2.943,3.365,0.7714
+daylight,0,POOLED,wind_2m_urban_mps,m/s,9656,1.952,3.328,-1.376,2.068,0.514
+daylight,209,Watsonville West II,wind_2m_rural_mps,m/s,2417,2.703,2.801,-0.098,0.937,0.6835
+daylight,129,Pajaro,wind_2m_rural_mps,m/s,2414,2.31,2.411,-0.101,0.727,0.7674
+daylight,116,Salinas North,wind_2m_rural_mps,m/s,2406,2.076,3.481,-1.405,1.761,0.816
+daylight,214,Salinas South II,wind_2m_rural_mps,m/s,2419,1.93,4.617,-2.688,3.111,0.777
+daylight,0,POOLED,wind_2m_rural_mps,m/s,9656,2.255,3.328,-1.073,1.884,0.5121
+daylight,209,Watsonville West II,wbgt_C,°C,2405,18.12,17.082,1.037,2.176,0.8286
+daylight,129,Pajaro,wbgt_C,°C,2377,18.897,18.503,0.395,2.219,0.8445
+daylight,116,Salinas North,wbgt_C,°C,2403,19.322,16.986,2.336,3.073,0.8528
+daylight,214,Salinas South II,wbgt_C,°C,2408,19.606,17.614,1.992,2.715,0.8966
+daylight,0,POOLED,wbgt_C,°C,9593,18.987,17.544,1.443,2.574,0.8377
+all_hours,209,Watsonville West II,air_temp_C,°C,4396,16.019,14.843,1.176,2.301,0.838
+all_hours,129,Pajaro,air_temp_C,°C,4376,16.586,15.651,0.935,2.846,0.8414
+all_hours,116,Salinas North,air_temp_C,°C,4411,16.752,14.636,2.115,3.112,0.8404
+all_hours,214,Salinas South II,air_temp_C,°C,4382,17.095,15.983,1.112,2.59,0.8775
+all_hours,0,POOLED,air_temp_C,°C,17565,16.613,15.277,1.336,2.729,0.8394
+all_hours,209,Watsonville West II,rel_hum_pct,%,4396,76.018,84.846,-8.828,13.036,0.7771
+all_hours,129,Pajaro,rel_hum_pct,%,4376,74.534,79.42,-4.886,10.557,0.8392
+all_hours,116,Salinas North,rel_hum_pct,%,4411,74.544,83.89,-9.346,13.715,0.7737
+all_hours,214,Salinas South II,rel_hum_pct,%,4382,70.916,76.639,-5.724,13.126,0.7685
+all_hours,0,POOLED,rel_hum_pct,%,17565,74.005,81.207,-7.202,12.669,0.784
+all_hours,209,Watsonville West II,dew_point_C,°C,4396,11.467,12.035,-0.568,1.307,0.8879
+all_hours,129,Pajaro,dew_point_C,°C,4376,11.624,11.625,-0.002,1.647,0.823
+all_hours,116,Salinas North,dew_point_C,°C,4411,11.783,11.731,0.052,1.452,0.849
+all_hours,214,Salinas South II,dew_point_C,°C,4382,11.167,11.423,-0.257,1.414,0.8769
+all_hours,0,POOLED,dew_point_C,°C,17565,11.511,11.704,-0.193,1.46,0.8545
+all_hours,209,Watsonville West II,sol_rad_W_m2,W/m²,4416,276.475,251.473,25.003,91.39,0.9648
+all_hours,129,Pajaro,sol_rad_W_m2,W/m²,4416,278.719,260.341,18.378,83.001,0.9707
+all_hours,116,Salinas North,sol_rad_W_m2,W/m²,4416,282.181,260.143,22.039,90.628,0.9663
+all_hours,214,Salinas South II,sol_rad_W_m2,W/m²,4416,285.767,273.025,12.742,67.944,0.981
+all_hours,0,POOLED,sol_rad_W_m2,W/m²,17664,280.786,261.245,19.54,83.772,0.9707
+all_hours,209,Watsonville West II,wind_2m_urban_mps,m/s,4401,1.895,2.226,-0.33,0.928,0.7046
+all_hours,129,Pajaro,wind_2m_urban_mps,m/s,4373,1.548,1.782,-0.233,0.728,0.7892
+all_hours,116,Salinas North,wind_2m_urban_mps,m/s,4362,1.344,2.7,-1.356,1.711,0.8337
+all_hours,214,Salinas South II,wind_2m_urban_mps,m/s,4415,1.268,3.859,-2.591,3.044,0.751
+all_hours,0,POOLED,wind_2m_urban_mps,m/s,17551,1.514,2.644,-1.13,1.846,0.5473
+all_hours,209,Watsonville West II,wind_2m_rural_mps,m/s,4401,2.125,2.226,-0.1,0.924,0.7026
+all_hours,129,Pajaro,wind_2m_rural_mps,m/s,4373,1.704,1.782,-0.078,0.697,0.7993
+all_hours,116,Salinas North,wind_2m_rural_mps,m/s,4362,1.478,2.7,-1.222,1.559,0.8331
+all_hours,214,Salinas South II,wind_2m_rural_mps,m/s,4415,1.386,3.859,-2.473,2.91,0.7409
+all_hours,0,POOLED,wind_2m_rural_mps,m/s,17551,1.673,2.644,-0.97,1.752,0.5504
+all_hours,209,Watsonville West II,wbgt_C,°C,4381,15.584,14.861,0.723,1.783,0.9134
+all_hours,129,Pajaro,wbgt_C,°C,4333,16.045,15.226,0.82,2.253,0.911
+all_hours,116,Salinas North,wbgt_C,°C,4357,16.338,14.568,1.77,2.601,0.9125
+all_hours,214,Salinas South II,wbgt_C,°C,4381,16.316,15.113,1.203,2.233,0.9329
+all_hours,0,POOLED,wbgt_C,°C,17452,16.071,14.942,1.129,2.236,0.9072
+heatwave_sep4_9_shift,209,Watsonville West II,air_temp_C,°C,49,24.514,22.71,1.804,2.643,0.9157
+heatwave_sep4_9_shift,129,Pajaro,air_temp_C,°C,43,25.742,24.779,0.963,3.312,0.9203
+heatwave_sep4_9_shift,116,Salinas North,air_temp_C,°C,54,26.918,22.069,4.849,5.261,0.9275
+heatwave_sep4_9_shift,214,Salinas South II,air_temp_C,°C,54,28.592,25.261,3.331,4.06,0.9539
+heatwave_sep4_9_shift,0,POOLED,air_temp_C,°C,200,26.528,23.671,2.858,3.999,0.8912
+heatwave_sep4_9_shift,209,Watsonville West II,rel_hum_pct,%,49,49.953,61.959,-12.006,16.648,0.8914
+heatwave_sep4_9_shift,129,Pajaro,rel_hum_pct,%,43,49.247,57.767,-8.521,13.496,0.887
+heatwave_sep4_9_shift,116,Salinas North,rel_hum_pct,%,54,46.723,65.019,-18.296,20.229,0.9175
+heatwave_sep4_9_shift,214,Salinas South II,rel_hum_pct,%,54,39.517,53.685,-14.168,19.245,0.8164
+heatwave_sep4_9_shift,0,POOLED,rel_hum_pct,%,200,46.111,59.65,-13.539,17.82,0.8529
+heatwave_sep4_9_shift,209,Watsonville West II,dew_point_C,°C,49,12.902,13.976,-1.073,2.218,0.4236
+heatwave_sep4_9_shift,129,Pajaro,dew_point_C,°C,43,13.765,14.842,-1.077,2.148,0.2456
+heatwave_sep4_9_shift,116,Salinas North,dew_point_C,°C,54,14.112,14.535,-0.423,1.837,0.0034
+heatwave_sep4_9_shift,214,Salinas South II,dew_point_C,°C,54,12.7,13.907,-1.208,2.511,-0.0615
+heatwave_sep4_9_shift,0,POOLED,dew_point_C,°C,200,13.36,14.295,-0.935,2.193,0.2129
+heatwave_sep4_9_shift,209,Watsonville West II,sol_rad_W_m2,W/m²,54,545.259,530.481,14.777,24.878,0.9993
+heatwave_sep4_9_shift,129,Pajaro,sol_rad_W_m2,W/m²,54,547.245,523.37,23.874,29.204,0.9998
+heatwave_sep4_9_shift,116,Salinas North,sol_rad_W_m2,W/m²,54,549.604,531.889,17.715,20.981,0.9997
+heatwave_sep4_9_shift,214,Salinas South II,sol_rad_W_m2,W/m²,54,551.614,515.352,36.263,42.865,0.9985
+heatwave_sep4_9_shift,0,POOLED,sol_rad_W_m2,W/m²,216,548.43,525.273,23.157,30.616,0.9989
+heatwave_sep4_9_shift,209,Watsonville West II,wind_2m_urban_mps,m/s,54,1.629,2.616,-0.986,1.305,0.7837
+heatwave_sep4_9_shift,129,Pajaro,wind_2m_urban_mps,m/s,54,1.357,2.157,-0.801,1.188,0.822
+heatwave_sep4_9_shift,116,Salinas North,wind_2m_urban_mps,m/s,54,1.1,2.948,-1.848,2.374,0.8639
+heatwave_sep4_9_shift,214,Salinas South II,wind_2m_urban_mps,m/s,54,1.027,3.25,-2.223,2.863,0.8037
+heatwave_sep4_9_shift,0,POOLED,wind_2m_urban_mps,m/s,216,1.278,2.743,-1.465,2.058,0.643
+heatwave_sep4_9_shift,209,Watsonville West II,wind_2m_rural_mps,m/s,54,1.845,2.616,-0.77,1.131,0.7795
+heatwave_sep4_9_shift,129,Pajaro,wind_2m_rural_mps,m/s,54,1.529,2.157,-0.629,1.034,0.8302
+heatwave_sep4_9_shift,116,Salinas North,wind_2m_rural_mps,m/s,54,1.242,2.948,-1.706,2.222,0.8632
+heatwave_sep4_9_shift,214,Salinas South II,wind_2m_rural_mps,m/s,54,1.152,3.25,-2.098,2.729,0.8159
+heatwave_sep4_9_shift,0,POOLED,wind_2m_rural_mps,m/s,216,1.442,2.743,-1.301,1.919,0.6474
+heatwave_sep4_9_shift,209,Watsonville West II,wbgt_C,°C,49,23.019,21.714,1.306,1.706,0.9484
+heatwave_sep4_9_shift,129,Pajaro,wbgt_C,°C,43,23.807,22.915,0.892,2.093,0.9606
+heatwave_sep4_9_shift,116,Salinas North,wbgt_C,°C,54,25.115,21.31,3.805,4.107,0.9338
+heatwave_sep4_9_shift,214,Salinas South II,wbgt_C,°C,54,25.708,22.547,3.161,3.42,0.9625
+heatwave_sep4_9_shift,0,POOLED,wbgt_C,°C,200,24.481,22.088,2.392,3.06,0.909
+heatwave_sep4_9_daylight,209,Watsonville West II,air_temp_C,°C,68,24.954,22.604,2.35,3.477,0.7884
+heatwave_sep4_9_daylight,129,Pajaro,air_temp_C,°C,60,26.555,26.228,0.327,2.54,0.8425
+heatwave_sep4_9_daylight,116,Salinas North,air_temp_C,°C,72,27.337,22.676,4.661,5.03,0.8773
+heatwave_sep4_9_daylight,214,Salinas South II,air_temp_C,°C,72,29.31,26.653,2.658,3.542,0.9131
+heatwave_sep4_9_daylight,0,POOLED,air_temp_C,°C,272,27.091,24.494,2.597,3.803,0.8259
+heatwave_sep4_9_daylight,209,Watsonville West II,rel_hum_pct,%,68,49.67,62.412,-12.742,17.011,0.8471
+heatwave_sep4_9_daylight,129,Pajaro,rel_hum_pct,%,60,48.101,52.217,-4.116,8.352,0.8425
+heatwave_sep4_9_daylight,116,Salinas North,rel_hum_pct,%,72,46.714,62.556,-15.842,17.463,0.8557
+heatwave_sep4_9_daylight,214,Salinas South II,rel_hum_pct,%,72,38.688,48.458,-9.77,15.677,0.7272
+heatwave_sep4_9_daylight,0,POOLED,rel_hum_pct,%,272,45.634,56.507,-10.873,15.281,0.7973
+heatwave_sep4_9_daylight,209,Watsonville West II,dew_point_C,°C,68,13.353,14.209,-0.856,1.889,0.4586
+heatwave_sep4_9_daylight,129,Pajaro,dew_point_C,°C,60,14.334,15.078,-0.744,1.918,-0.1284
+heatwave_sep4_9_daylight,116,Salinas North,dew_point_C,°C,72,14.597,14.743,-0.146,1.733,-0.1761
+heatwave_sep4_9_daylight,214,Salinas South II,dew_point_C,°C,72,13.27,13.89,-0.62,2.378,-0.1574
+heatwave_sep4_9_daylight,0,POOLED,dew_point_C,°C,272,13.877,14.458,-0.581,1.999,0.1388
+heatwave_sep4_9_daylight,209,Watsonville West II,sol_rad_W_m2,W/m²,72,547.579,527.875,19.704,28.827,0.9975
+heatwave_sep4_9_daylight,129,Pajaro,sol_rad_W_m2,W/m²,72,549.053,527.0,22.053,27.155,0.9992
+heatwave_sep4_9_daylight,116,Salinas North,sol_rad_W_m2,W/m²,72,551.959,535.5,16.459,19.924,0.9993
+heatwave_sep4_9_daylight,214,Salinas South II,sol_rad_W_m2,W/m²,72,553.931,521.792,32.139,38.99,0.9976
+heatwave_sep4_9_daylight,0,POOLED,sol_rad_W_m2,W/m²,288,550.631,528.042,22.589,29.519,0.9981
+heatwave_sep4_9_daylight,209,Watsonville West II,wind_2m_urban_mps,m/s,72,1.78,2.899,-1.12,1.416,0.6541
+heatwave_sep4_9_daylight,129,Pajaro,wind_2m_urban_mps,m/s,72,1.52,2.606,-1.086,1.354,0.7286
+heatwave_sep4_9_daylight,116,Salinas North,wind_2m_urban_mps,m/s,72,1.294,3.512,-2.218,2.594,0.8277
+heatwave_sep4_9_daylight,214,Salinas South II,wind_2m_urban_mps,m/s,72,1.178,4.52,-3.342,3.887,0.7972
+heatwave_sep4_9_daylight,0,POOLED,wind_2m_urban_mps,m/s,288,1.443,3.385,-1.942,2.533,0.4708
+heatwave_sep4_9_daylight,209,Watsonville West II,wind_2m_rural_mps,m/s,72,2.047,2.899,-0.852,1.224,0.6444
+heatwave_sep4_9_daylight,129,Pajaro,wind_2m_rural_mps,m/s,72,1.747,2.606,-0.859,1.168,0.727
+heatwave_sep4_9_daylight,116,Salinas North,wind_2m_rural_mps,m/s,72,1.483,3.512,-2.029,2.407,0.827
+heatwave_sep4_9_daylight,214,Salinas South II,wind_2m_rural_mps,m/s,72,1.349,4.52,-3.171,3.714,0.8018
+heatwave_sep4_9_daylight,0,POOLED,wind_2m_rural_mps,m/s,288,1.657,3.385,-1.728,2.369,0.4671
+heatwave_sep4_9_daylight,209,Watsonville West II,wbgt_C,°C,68,23.451,21.724,1.727,2.22,0.8503
+heatwave_sep4_9_daylight,129,Pajaro,wbgt_C,°C,60,24.646,23.908,0.738,1.722,0.8958
+heatwave_sep4_9_daylight,116,Salinas North,wbgt_C,°C,72,25.605,21.771,3.835,4.112,0.872
+heatwave_sep4_9_daylight,214,Salinas South II,wbgt_C,°C,72,26.345,23.225,3.12,3.379,0.927
+heatwave_sep4_9_daylight,0,POOLED,wbgt_C,°C,272,25.051,22.615,2.436,3.063,0.8273

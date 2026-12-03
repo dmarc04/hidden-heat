@@ -1,0 +1,6 @@
+station_id,station_name,connect_date,disconnect_date,is_active_api,expected_hrs,raw_rows_in_season,valid_air_temp,valid_rel_hum,valid_dew_point,valid_sol_rad,valid_wind_2m,valid_all_wbgt_inputs,missing_or_dropped_wbgt_hrs,pct_wbgt_complete,max_gap_wbgt_hrs,first_valid_pdt,last_valid_pdt
+209,Watsonville West II,6/13/2007,12/31/2050,True,4416,4416,4396,4396,4396,4416,4401,4381,35,99.21,4,2022-05-01 00:00:00-07:00,2022-10-31 23:00:00-07:00
+129,Pajaro,9/13/1995,12/31/2050,True,4416,4416,4376,4376,4376,4416,4373,4333,83,98.12,5,2022-05-01 00:00:00-07:00,2022-10-31 23:00:00-07:00
+19,Castroville,11/18/1982,11/20/2019,False,4416,0,0,0,0,0,0,0,4416,0.0,4416,NONE,NONE
+116,Salinas North,6/18/1993,12/31/2050,True,4416,4416,4411,4411,4411,4416,4362,4357,59,98.66,5,2022-05-01 00:00:00-07:00,2022-10-31 23:00:00-07:00
+214,Salinas South II,5/17/2013,12/31/2050,True,4416,4416,4382,4382,4382,4416,4415,4381,35,99.21,6,2022-05-01 00:00:00-07:00,2022-10-31 23:00:00-07:00

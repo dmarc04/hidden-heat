@@ -1,0 +1,6 @@
+station_id,config_name,api_name,city,county,ground_cover,latitude,longitude,elevation_ft,elevation_m,connect_date,disconnect_date,is_active,is_eto_station
+209,Watsonville West II,Watsonville West II,Watsonville,Santa Cruz,Grass,36.913083,-121.82365,240.0,73.15,6/13/2007,12/31/2050,True,True
+129,Pajaro,Pajaro,Pajaro,Monterey,Grass,36.902778,-121.74193,65.0,19.81,9/13/1995,12/31/2050,True,True
+19,Castroville,Castroville,Castroville,Monterey,Grass,36.768167,-121.77364,9.0,2.74,11/18/1982,11/20/2019,False,False
+116,Salinas North,Salinas North,Salinas,Monterey,Grass,36.716806,-121.69189,61.0,18.59,6/18/1993,12/31/2050,True,False
+214,Salinas South II,Salinas South II,Salinas,Monterey,Grass,36.625619,-121.537889,153.0,46.63,5/17/2013,12/31/2050,True,True

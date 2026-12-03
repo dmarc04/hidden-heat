@@ -72,7 +72,8 @@ datasets:
   boundaries:
     huc10: "USGS/WBD/2017/HUC10"
   cimis:
-    api_base: "https://et.water.ca.gov/api/data"
+    api_base: "https://et.water.ca.gov/StationWeb/GetDataByStationNumber"     # updated May 2026 CIMIS REST API (Azure APIM header Ocp-Apim-Subscription-Key)
+    station_api_base: "https://et.water.ca.gov/StationWeb/GetStationByStationNumber"
     appkey_env_var: "CIMIS_APPKEY"              # value lives only in .env
     max_records_per_query: 1750
     stations:                                   # TDD §2, provisional pending data check
@@ -129,8 +130,13 @@ module3_rules:
     report: ["nominal", "net_additional"]       # may coincide with regular breaks in the first 8 h
     swappable: "AB 2243 revised draft (Aug 2026): add as a second rule block"
   shift_window_local:
-    default: TODO                               # Denise sets from field experience + literature
+    default: "06:00-15:00"                      # approved hour-ending convention (2026-12-03, M2 v002 & M3)
+    convention: "hour_ending_pdt"               # timestamp H covers preceding hour (H-1:00, H:00] PDT
+    hour_ending_timestamps: [7, 8, 9, 10, 11, 12, 13, 14, 15]
     sensitivity_shift_hours: [-1, +1]
+    sensitivity_windows:
+      early_minus_1h: [6, 7, 8, 9, 10, 11, 12, 13, 14]
+      late_plus_1h: [8, 9, 10, 11, 12, 13, 14, 15, 16]
   zones:
     method: TODO                                # HUC10 or distance-from-coast bands; whichever separates station afternoon temps better
     provisional: ["Pajaro Valley", "Castroville bay margin", "inland northern Salinas Valley"]
