@@ -1,0 +1,9 @@
+code,agreement_class,area_hectares,percent_of_study_area,status
+0,None (all negative),133156.13,88.167,provisional: accuracy pending NAIP hand labels
+1,RF only,3127.05,2.071,provisional: accuracy pending NAIP hand labels
+2,kNN only,5260.89,3.483,provisional: accuracy pending NAIP hand labels
+3,RF + kNN (CDL negative),8155.25,5.4,provisional: accuracy pending NAIP hand labels
+4,CDL 221 only,283.4,0.188,provisional: accuracy pending NAIP hand labels
+5,RF + CDL 221 (kNN negative),114.19,0.076,provisional: accuracy pending NAIP hand labels
+6,kNN + CDL 221 (RF negative),108.68,0.072,provisional: accuracy pending NAIP hand labels
+7,All 3 agree (RF + kNN + CDL 221),821.84,0.544,provisional: accuracy pending NAIP hand labels

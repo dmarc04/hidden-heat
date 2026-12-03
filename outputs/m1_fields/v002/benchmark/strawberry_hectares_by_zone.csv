@@ -1,0 +1,5 @@
+zone,zone_label,m1_blocks,rf_hectares,knn_hectares,cdl_221_hectares,status
+coastal,Coastal (<10 km),55,9348.58,10874.08,1132.72,provisional: accuracy pending NAIP hand labels
+mid_valley,Mid-Valley (10-20 km),34,2733.52,3314.15,187.3,provisional: accuracy pending NAIP hand labels
+inland,Inland (>=20 km),19,136.2,158.41,8.09,provisional: accuracy pending NAIP hand labels
+total_study_area,Total Study Area,108,12218.3,14346.64,1328.11,provisional: accuracy pending NAIP hand labels

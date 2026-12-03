@@ -1,0 +1,4 @@
+zone,zone_label,m2_weather_cells,m1_blocks,rf_hectares,knn_hectares,cdl_221_hectares
+coastal,Coastal (<10 km),5,55,9348.58,10874.08,1132.72
+mid_valley,Mid-Valley (10-20 km),5,34,2733.52,3314.15,187.3
+inland,Inland (>=20 km),3,19,136.2,158.41,8.09
