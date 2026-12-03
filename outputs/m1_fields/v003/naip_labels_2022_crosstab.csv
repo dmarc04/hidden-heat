@@ -1,0 +1,8 @@
+split,zone,non_crop,other_crop,strawberry,Total
+test,coastal,24,52,12,88
+test,inland,5,13,4,22
+test,mid_valley,22,37,14,73
+train,coastal,6,26,9,41
+train,inland,8,8,0,16
+train,mid_valley,5,7,0,12
+Total,,70,143,39,252

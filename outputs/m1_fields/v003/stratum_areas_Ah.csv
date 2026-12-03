@@ -1,0 +1,13 @@
+scope,split,n_blocks,stratum,stratum_definition,area_ha,weight_Wh
+exact_generate_candidates_blocks,train,75,1,Stratum 1: CDL 221 (conf >= 50),652.1,0.006383
+exact_generate_candidates_blocks,train,75,2,Stratum 2: Other crop (generate_candidates.py def),10766.18,0.105381
+exact_generate_candidates_blocks,train,75,3,Stratum 3: Non-crop (generate_candidates.py def),90745.71,0.888236
+exact_generate_candidates_blocks,test,33,1,Stratum 1: CDL 221 (conf >= 50),465.72,0.011278
+exact_generate_candidates_blocks,test,33,2,Stratum 2: Other crop (generate_candidates.py def),4458.76,0.107972
+exact_generate_candidates_blocks,test,33,3,Stratum 3: Non-crop (generate_candidates.py def),36370.98,0.88075
+land_blocks_only_94,train,66,1,Stratum 1: CDL 221 (conf >= 50),652.1,0.006385
+land_blocks_only_94,train,66,2,Stratum 2: Other crop (generate_candidates.py def),10765.86,0.105411
+land_blocks_only_94,train,66,3,Stratum 3: Non-crop (generate_candidates.py def),90713.98,0.888204
+land_blocks_only_94,test,28,1,Stratum 1: CDL 221 (conf >= 50),465.72,0.011279
+land_blocks_only_94,test,28,2,Stratum 2: Other crop (generate_candidates.py def),4458.76,0.107984
+land_blocks_only_94,test,28,3,Stratum 3: Non-crop (generate_candidates.py def),36366.63,0.880738

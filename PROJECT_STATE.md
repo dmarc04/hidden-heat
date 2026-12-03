@@ -1,12 +1,12 @@
 # PROJECT_STATE (single source of progress: the agent reads this first every session)
 
-Last updated: 2026-12-03 00:40 PT by Denise / agent
+Last updated: 2026-12-03 01:33 PT by Denise / agent
 
 ## Module status
 | Module | Stage | Current version | Last checkpoint | Notes |
 |---|---|---|---|---|
 | Setup | Approved | v001 | 2026-11-23 | env, auth, catalog verification, export smoke test passed |
-| M1 Fields | Step 0 / Benchmark v002 | v002 | — | kNN & RF 10 m masks COMPLETED; RF/kNN/CDL areas reconciled at 10 m EPSG:3310; 0/9,000 train leakage; 1 edge candidate (point_id 64) flagged; waiting on Denise hand labels |
+| M1 Fields | Step 8 (Scoring & Winner Export) | v003 | — | 252 valid NAIP labels merged (`naip_labels_2022`); improved RF tuned via 5-fold GroupKFold CV (10x HL, t*=0.21); 4 models scored on 183 test labels; winner `m1_mask_best_2022` exporting on EE |
 | M2 WBGT | Preview v001 | v001 | — | Mid-hour zenith (t-30m), fdir=0 >85°, wind scaling audited, unified shoreline zones; waits on CIMIS AppKey |
 | M3 Rules | Not started | — | — | waits on shift window, M_rest |
 | Lit review | Seeded | — | — | see docs/LIT_REVIEW.md |
@@ -54,6 +54,10 @@ Last updated: 2026-12-03 00:40 PT by Denise / agent
 | QYK3KXQLO6VGF6VWFGOSWVED | M1 Step 6: RF (100) strawberry mask to Asset | 2026-11-23 04:58 PT | 3m 30s (2,679 EECU-s) | COMPLETED |
 | 7K2D6ZKNKR56PDGRLXKY5LZX | M1 Step 6: kNN (k=7) strawberry mask COG to Drive | 2026-11-23 04:58 PT | 32m 40s (75,750 EECU-s) | COMPLETED |
 | 2ST7CQK4ZHV5TREFT23VNBLX | M1 Step 6: RF (100) strawberry mask COG to Drive | 2026-11-23 04:58 PT | 5m 28s (3,135 EECU-s) | COMPLETED |
+| W6SQAFUIWDBLF7CBC2WAVKED | M1 Step 8a: merged NAIP hand labels (`naip_labels_2022`, 252 valid pts) | 2026-12-03 01:08 PT | 31s (0.004 EECU-s) | COMPLETED |
+| U3RSSQHN6754DORFQCL6Q3BL | M1 Step 8b: improved 1:5:10 CDL train samples (`m1_train_samples_v002_2022`, 16k pts) | 2026-12-03 01:09 PT | 121s (2,668 EECU-s) | COMPLETED |
+| KFMLF7Q65RSOACZP2VIBLVD5 | M1 Step 8d: winning improved RF 10 m COG to Drive (`m1_mask_best_2022.tif`) | 2026-12-03 01:23 PT | ~14 min (55% done at 01:32) | RUNNING |
+| XQI7BDLT4FALGIG5TBAASSG3 | M1 Step 8d: winning improved RF 10 m Asset (`m1_mask_best_2022`, MODE pyramiding) | 2026-12-03 01:23 PT | ~12 min after Drive task | READY |
 
 ## Current outputs
 | Path | Version | What it is | Validated? |
@@ -62,12 +66,15 @@ Last updated: 2026-12-03 00:40 PT by Denise / agent
 | `outputs/m1_fields/v001/candidate_strata.csv` | v001 | Secret candidate strata lookup table (260 rows) | Audited (1 edge point flagged) |
 | `projects/dmarcenvs115c/assets/hidden_heat/m1_candidates_2022` | v001 | Blind candidate points FeatureCollection (260 pts) | Yes (COMPLETED) |
 | `projects/dmarcenvs115c/assets/hidden_heat/m1_train_samples_2022` | v001 | 9,000 CDL training samples (0 in test blocks) | Yes (COMPLETED, 0 leakage) |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_mask_rf_2022` | v001 | 10 m RF (100 trees) 50-px filtered mask | Provisional (pending NAIP labels) |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_mask_knn_2022` | v001 | 10 m kNN (k=7) 50-px filtered mask | Provisional (pending NAIP labels) |
-| `outputs/m1_fields/v002/benchmark/` | v002 | Reconciled 10 m RF/kNN/CDL zonal ha, pixel agreement, block land fraction, unified zone map | Reconciled (diff <= 0.03 ha) |
+| `projects/dmarcenvs115c/assets/hidden_heat/naip_labels_2022` | v003 | Merged deduplicated NAIP hand labels (252 valid: 183 test / 69 train, 8 unsure dropped) | Yes (COMPLETED) |
+| `projects/dmarcenvs115c/assets/hidden_heat/m1_train_samples_v002_2022` | v003 | 16,000 1:5:10 CDL train-block samples (15,996 interior land used) | Yes (COMPLETED) |
+| `projects/dmarcenvs115c/assets/hidden_heat/m1_mask_rf_2022` | v001 | 10 m RF (100 trees) 50-px filtered mask | Scored (stratum-w F1 0.224) |
+| `projects/dmarcenvs115c/assets/hidden_heat/m1_mask_knn_2022` | v001 | 10 m kNN (k=7) 50-px filtered mask | Scored (stratum-w F1 0.142) |
+| `projects/dmarcenvs115c/assets/hidden_heat/m1_mask_best_2022` | v003 | Winning improved RF 10 m mask (1:5:10, 10x HL, t*=0.21, 50-px, land-only, MODE) | Exporting (`XQI7BDLT4FALGIG5TBAASSG3`) |
+| `outputs/m1_fields/v002/benchmark/` | v002 | Reconciled 10 m RF/kNN/CDL zonal ha, pixel agreement (with kNN), block land fraction, unified zone map | Reconciled (diff <= 0.03 ha) |
+| `outputs/m1_fields/v003/` | v003 | Merged labels, A_h table, CV curves, 4-model test accuracy table, Olofsson area estimate (3,434 ha), land-only agreement, 6-class overnight PNG map | Steps 1–3 complete; Step 4b/4c/chips/4-class map run once `XQI7BDLT4FALGIG5TBAASSG3` completes |
 | `outputs/m2_wbgt/v001/` | v001 | 2022 hourly WBGT Parquet, 13-cell NIOSH 300/415 W summary, 3-cell shoreline-gradient plot | Unvalidated preview (pending CIMIS) |
 
 ## Blockers / questions for Denise
-- Confirm updating `config.yaml` `datasets.cdl.confidence_min` from 80 to 50 (max CDL 221 confidence in study area is 68).
-- Confirm Erbs et al. (1982) + 85° zenith cutoff for `direct_beam_fraction_method`, and decide whether to drop the 14 >90% water blocks before Step 8b map-stratified sampling.
-- Ready for Denise's 5-point dry run & 260-point NAIP hand labeling (`src/m1_fields/labeling_helper.js`).
+- Run `/status` in ~15–20 min to check `KFMLF7Q65RSOACZP2VIBLVD5` (Drive COG) and `XQI7BDLT4FALGIG5TBAASSG3` (Asset), then run `.venv\Scripts\python src/m1_fields/10_export_winner_and_maps.py` (~45 s) to finish patch-filtered F1, band/county table, 3 NAIP chips, and 4-class winner map.
+- Critical scientific finding for TDD §6: CDL 221 itself has only 19.4% unweighted / 17.3% stratum-weighted precision and 7.9% stratum-weighted recall against May 2022 NAIP; DWR 2022 T20 polygons (Step 7) or NAIP/DWR-supervised training should be evaluated next to overcome CDL pseudo-label noise.

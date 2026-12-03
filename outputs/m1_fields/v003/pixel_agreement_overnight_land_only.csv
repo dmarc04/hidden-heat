@@ -1,0 +1,9 @@
+code,agreement_class,area_hectares,percent_of_land_area
+0,None (all negative),104885.57,85.54
+1,RF only,3120.85,2.545
+2,kNN only,5168.33,4.215
+3,RF + kNN (CDL negative),8114.55,6.618
+4,CDL 221 only,282.77,0.231
+5,RF + CDL 221 (kNN negative),114.19,0.093
+6,kNN + CDL 221 (RF negative),108.21,0.088
+7,All 3 agree (RF + kNN + CDL 221),821.43,0.67

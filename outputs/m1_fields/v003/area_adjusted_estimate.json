@@ -1,0 +1,11 @@
+{
+  "land_area_ha": 122615.9,
+  "sb_area_prop": 0.028008,
+  "se_prop": 0.005692,
+  "area_adjusted_ha": 3434.2,
+  "se_ha": 697.9,
+  "ci95_low_ha": 2066.4,
+  "ci95_high_ha": 4802.1,
+  "boot_ci95_low_ha": 2167.5,
+  "boot_ci95_high_ha": 4779.0
+}
