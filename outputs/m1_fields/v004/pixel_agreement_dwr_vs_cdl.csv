@@ -1,0 +1,5 @@
+code,agreement_class,area_hectares,percent_of_land_area
+3,Both (DWR T20 + CDL 221),681.65,0.556
+2,"DWR-only (DWR T20, CDL != 221)",9284.84,7.572
+1,"CDL-only (CDL 221, DWR != T20)",644.95,0.526
+0,Neither (land),112004.46,91.346

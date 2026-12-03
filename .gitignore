@@ -6,6 +6,8 @@ credentials*.json
 # large or generated data (keep in Drive/GCS, not git)
 outputs/**/*.tif
 outputs/**/*.parquet
+outputs/**/*.geoparquet
+!outputs/m1_fields/v004/m1_fields_dwr_2022.geoparquet
 outputs/**/*.gpkg
 data/raw/
 *.zip

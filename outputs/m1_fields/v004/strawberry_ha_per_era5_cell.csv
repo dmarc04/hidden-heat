@@ -1,0 +1,14 @@
+cell_id,nearest_place,distance_to_coast_km,zone,field_count,strawberry_ha
+cell_01,Aptos Hills-Larkin Valley CDP,2.05,coastal,174,436.3
+cell_03,Las Lomas CDP,4.87,coastal,601,2379.07
+cell_10,Del Rey Oaks city,6.13,coastal,0,0.0
+cell_07,Marina city,6.41,coastal,151,1254.55
+cell_02,Interlaken CDP,9.75,coastal,122,523.35
+cell_11,Carmel Valley Village CDP,11.72,mid_valley,0,0.0
+cell_04,Aromas CDP,13.11,mid_valley,132,409.02
+cell_05,Prunedale CDP,13.37,mid_valley,498,2583.69
+cell_08,Spreckels CDP,14.96,mid_valley,100,755.18
+cell_12,Spreckels CDP,19.12,mid_valley,28,125.4
+cell_06,Salinas city,21.97,inland,48,270.93
+cell_09,Salinas city,23.67,inland,181,1119.27
+cell_13,Chualar CDP,27.16,inland,21,111.07

@@ -1,0 +1,20 @@
+dwr_diag_class,non_crop,other_crop,strawberry,Total
+Unmapped / Non-Ag (outside DWR ag polygons),65,4,1,70
+T30 (Lettuce/Leafy greens),1,49,4,54
+T20 (Strawberries),0,7,28,35
+T4 (Cole crops),0,34,0,34
+T18 (Misc truck),0,12,2,14
+T30 (Lettuce/Leafy greens) [+multi-crop T20],0,13,0,13
+T19 (Bush berries),0,7,2,9
+T4 (Cole crops) [+multi-crop T20],0,7,0,7
+G6 (Misc grain & hay) [+multi-crop T20],0,4,1,5
+G6 (Misc grain & hay),1,1,0,2
+T16 (Flowers/Nursery),0,2,0,2
+C (Citrus),0,1,0,1
+D1 (Apples),0,1,0,1
+I1 (Idle <3 yr),1,0,0,1
+T10 (Onions/Garlic),1,0,0,1
+I4 (Long-term idle),1,0,0,1
+T6 (Carrots),0,0,1,1
+X (Unclassified fallow),0,1,0,1
+Total,70,143,39,252
