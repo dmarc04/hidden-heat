@@ -59,3 +59,62 @@ Entries follow .agents/rules/literature-review.md. Seed list = sources already c
 - Key numbers (`src/wbgt.c` L845–L846): `urban_exp[6] = { 0.15, 0.15, 0.20, 0.25, 0.30, 0.30 }`; `rural_exp[6] = { 0.07, 0.07, 0.10, 0.15, 0.35, 0.55 }`. Note that `thermofeel` (`liljegren.py:71`) hardcodes `URBAN_EXP` only and omits `RURAL_EXP`.
 - Supports: Module 2 (`v002`) → diagnostic `URBAN_EXP` vs `RURAL_EXP` 2 m wind speed comparison against CIMIS 2 m anemometers.
 - Limitations: Power-law stability scaling cannot compensate for coarse (~11 km) ERA5-Land under-representation of mesoscale Salinas Valley sea-breeze channeling.
+
+### [TS12] Teutschbein & Seibert (2012; caution in 2013). Bias correction of regional climate model simulations for hydrological climate-change impact studies: Review and evaluation of different methods. Journal of Hydrology 456–457:12–29.
+- Link: https://doi.org/10.1016/j.jhydrol.2012.05.052 (VERIFIED; opened: yes — verified by Denise's reviewer); companion non-stationarity study: Teutschbein & Seibert (2013), *Is bias correction of regional climate model (RCM) simulations possible for non-stationary conditions?*, Hydrol. Earth Syst. Sci. 17:5061–5077, https://doi.org/10.5194/hess-17-5061-2013 (VERIFIED; opened: yes — verified by Denise's reviewer) | Access: full text (HESS open access) / journal
+- Published: 2012 & 2013 | Data period: multi-decade RCM evaluation | Temporal relevance: foundational
+- Study area and comparability: Multi-catchment RCM temperature/precipitation evaluation; statistical bias-correction methodology transfers directly to gridded weather reanalysis (ERA5-Land) against station observations (CIMIS).
+- Method: Reviews linear scaling (additive mean offset for temperature, multiplicative factor for nonnegative variables), variance scaling, power transformation, and distribution mapping; the 2013 HESS follow-up tests transferability under non-stationary conditions via differential split-sample validation.
+- Key numbers: Linear scaling matches monthly mean observations by construction while preserving relative variability; 2013 HESS cautions that additive/mean-only offsets assume stationary bias across regimes and can degrade during extreme or shifted conditions (e.g., heat waves).
+- Supports: Module 2 (`v002`+) → bias-correction method (`config.yaml` `module2_wbgt.bias_correction`) and extreme-event caveat (Sep 4–9, 2022 heat wave showed `+2.86 °C` air temp / `+2.39 °C` WBGT bias vs `+1.69 °C` / `+1.59 °C` seasonal shift mean).
+- Limitations: Linear scaling corrects mean offsets only (not variance or tail extremes) and assumes stationarity across weather regimes and years.
+
+### [EPA95] U.S. EPA (1995). User's Guide for the Industrial Source Complex (ISC3) Dispersion Models, Volume II — Description of Model Algorithms (EPA-454/B-95-003b).
+- Link: https://nepis.epa.gov/Exe/ZyPDF.cgi/0000324F.PDF?Dockey=0000324F.PDF (VERIFIED; opened: yes — verified by Denise's reviewer) | Access: full text (public EPA report)
+- Published: 1995 | Data period: N/A (regulatory dispersion model specification) | Temporal relevance: foundational (primary regulatory source for Liljegren et al. 2008 wind-profile exponents)
+- Study area and comparability: General U.S. regulatory boundary-layer dispersion model algorithms distinguishing rural agricultural/open terrain from urban roughness regimes.
+- Method: Adjusts anemometer wind speed across heights via the stability-dependent power law $u(z) = u(z_{\text{ref}})(z / z_{\text{ref}})^p$ parameterized by Pasquill–Gifford stability classes A–F.
+- Key numbers: Default **rural** wind-profile exponents $p$ for classes A–F = **`0.07, 0.07, 0.10, 0.15, 0.35, 0.55`** (vs **urban** `0.15, 0.15, 0.20, 0.25, 0.30, 0.30`).
+- Supports: Module 2 (`v002`+) → authoritative regulatory basis for `RURAL_EXP` in the 10 m → 2 m wind-scaling comparison (`URBAN_EXP` vs `RURAL_EXP`) over open agricultural fields.
+- Limitations: Fixed stability-class power-law exponents approximate horizontally homogeneous terrain and do not resolve local coastal topography or Salinas Valley sea-breeze jets.
+
+### [PVLIB_ERBS] pvlib python (`pvlib.irradiance.erbs`). Erbs et al. (1982) Global-to-Direct/Diffuse Decomposition Reference Documentation.
+- Link: https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.irradiance.erbs.html (VERIFIED; opened: yes — verified by Denise's reviewer) | Access: full text (open-source documentation)
+- Published: current stable docs (implements Erbs, Klein & Duffie 1982) | Data period: N/A (software/algorithm reference) | Temporal relevance: current
+- Study area and comparability: Standard solar-engineering implementation of the Erbs et al. (1982) clearness-index ($k_t$) decomposition used across mid-latitude solar and outdoor heat-stress modeling.
+- Method: Estimates diffuse fraction $k_d$ and direct normal / beam irradiance from GHI and solar zenith angle, clamping extreme low-sun zenith angles via a `max_zenith` threshold to prevent $1/\cos(\theta_z)$ blow-up near sunrise and sunset.
+- Key numbers: Default `max_zenith = 87` degrees (`pvlib.irradiance.erbs`), providing direct operational software precedent for applying a conservative low-sun direct-beam cutoff (`85°` in Hidden Heat M2 `v001`/`v002`, where `fdir = 0` for mid-hour zenith `> 85°`).
+- Supports: Module 2 (`v001`/`v002`) → `module2_wbgt.direct_beam_fraction_method` (Erbs et al. 1982 with `85°` zenith guard).
+- Limitations: Low-sun cutoff suppresses spurious twilight beam spikes but depends on accurate mid-hour solar zenith alignment with hourly averaged GHI/SSRD.
+
+### What Denise should know (2026-12-03 M2 methods verification pass)
+- **Linear-scaling bias correction (`TS12`):** Teutschbein & Seibert (2012) supports additive mean-offset bias correction as a transparent baseline, while their 2013 HESS follow-up explicitly warns against assuming bias stationarity across regimes—directly relevant because our Sep 4–9 heat-wave bias (`+2.39 °C` WBGT) exceeded the seasonal shift mean (`+1.59 °C`).
+- **Rural wind exponents (`EPA95`):** EPA ISC3 Vol. II (`EPA-454/B-95-003b`) is the original regulatory source for the rural power-law exponents (`0.07, 0.07, 0.10, 0.15, 0.35, 0.55`) transcribed in Liljegren's `wbgt.c` and omitted from `thermofeel`.
+- **Low-sun beam cutoff (`PVLIB_ERBS`):** `pvlib.irradiance.erbs` defaults to `max_zenith = 87°`, backing our conservative `85°` low-sun `fdir = 0` guard in `v001`/`v002`.
+- **Verification provenance:** All four URLs/DOIs were opened and verified by Denise's reviewer and are recorded here as VERIFIED.
+- **Decisions / config values affected:** `module2_wbgt.bias_correction` (`TS12`/`TS13`), `module2_wbgt.wind_height_m` / `URBAN_EXP` vs `RURAL_EXP` (`EPA95`), and `module2_wbgt.direct_beam_fraction_method` (`PVLIB_ERBS`).
+
+### [BRI22] Brimicombe, Di Napoli, Quintino, Pappenberger, Cornforth & Cloke (2022). Thermofeel: A python thermal comfort indices library. SoftwareX 18:101005.
+- Link: https://doi.org/10.1016/j.softx.2022.101005 (opened: no — DOI/bibliographic metadata confirmed; installed library `.venv/Lib/site-packages/thermofeel/` audited line-by-line locally) | Access: open access journal (*SoftwareX*) / open-source ECMWF Python package
+- Published: 2022 | Data period: N/A (software library) | Temporal relevance: current (ECMWF-maintained thermal comfort library)
+- Study area and comparability: Global/reanalysis thermal-stress library built for ECMWF ERA5/ERA5-Land workflows; directly matches Hidden Heat's ERA5-Land inputs.
+- Method: Implements vectorized physical and empirical thermal-stress indices in Python/NumPy, including Liljegren et al. (2008) outdoor WBGT (`thermofeel.liljegren.wbgt`, globe and natural wet-bulb energy balances, Buck 1981 `esat`) and Magnus–Tetens `calculate_relative_humidity_percent`.
+- Key numbers: `WBGT = 0.1*Ta + 0.2*Tg + 0.7*Tnw`; KNMI guards `MIN_WIND_10M = 0.62 m/s`, `MIN_SPEED = 0.13 m/s`, `CONVERGENCE = 0.02 K`, `CZA_MIN = cos(89.5°)`.
+- Supports: Module 2 (`v001`–`v003`) → primary WBGT solver (`config.yaml` `module2_wbgt.wbgt_library_primary`).
+- Limitations: Public `calculate_wbgt_liljegren` hardcodes `URBAN_EXP` only; open-farmland `RURAL_EXP` requires computing 2 m wind externally and calling `thermofeel.liljegren.wbgt` directly.
+
+### [SPE71] Spencer (1971). Fourier series representation of the position of the sun. Search 2(5):172 (with spherical solar geometry per Duffie & Beckman 2013).
+- Link: Print journal (*Search*, ANZAAS, 1971, Vol. 2 No. 5, p. 172; opened: no — UNVERIFIED original PDF; standard coefficients implemented in `pvlib.solarposition.declination_spencer71` / `equation_of_time_spencer71` and Duffie & Beckman *Solar Engineering of Thermal Processes*) | Access: print / textbook
+- Published: 1971 | Data period: N/A (astronomical Fourier approximation) | Temporal relevance: foundational (standard solar-engineering formula)
+- Study area and comparability: General mid-latitude solar geometry; directly verified at Salinas (`36.6777°N, -121.6555°W`) on `2022-06-21` (computed solar noon `13:08 PDT`, max elevation `76.77°` vs NOAA benchmark `≈13:07 PDT`, `≈76.8°`).
+- Method: Computes solar declination $\delta$ (3-harmonic Fourier series) and equation of time (2-harmonic Fourier series) from fractional year angle $\gamma = 2\pi(\text{DOY}-1)/365$, combined with local solar hour angle to obtain $\cos(\theta_z)$.
+- Key numbers: Accuracy within `~0.01 rad` declination and `~1 min` solar noon (confirmed `0.03°` elevation and `~1 min` noon agreement vs NOAA at Salinas summer solstice).
+- Supports: Module 2 (`v001`–`v003`) → `compute_solar_zenith` mid-hour (`t − 30 min`) zenith angle for Erbs `fdir` and Liljegren WBGT.
+- Limitations: Slightly less precise than NREL SPA (`~0.0003°`), and `compute_erbs_fdir` omits the Earth–Sun eccentricity factor $E_0$ (`0.967–1.015` across May–Oct).
+
+### What Denise should know (2026-12-03 M2 v003 transparency pass)
+- `thermofeel` (`BRI22`) is documented both via its *SoftwareX* citation (`10.1016/j.softx.2022.101005`) and line-by-line local source audit (`thermofeel.py` L60–111, `liljegren.py` L74–78, L170–240, L305–314).
+- `compute_solar_zenith` (`SPE71`) matches NOAA's Salinas 2022 summer solstice benchmark to ~1 minute (`13:08` vs `≈13:07 PDT`) and `0.03°` (`76.77°` vs `≈76.8°`).
+- Note that `thermofeel.calculate_relative_humidity_percent` uses Magnus–Tetens (`6.11 * 10**(7.5*T/(237.3+T))`), while `liljegren.esat` uses Buck (1981) (`1.004 * 6.1121 * exp(17.502*(T-273.15)/(T-32.18))`).
+- `compute_erbs_fdir` uses `S0 = 1361.0 W/m²` with `E0 = 1.0` (no eccentricity adjustment; `-3.3%` to `+1.5%` over May–Oct).
+- **Decisions / config values affected:** Documents exact M2 `v001`–`v003` physics for TDD §4.1 / §7.2 without altering approved `v003` numbers.

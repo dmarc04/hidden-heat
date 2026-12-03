@@ -1,0 +1,16 @@
+mode,station_id,station_name,n_wbgt,wbgt_bias_C,wbgt_rmse_C,wbgt_r,temp_bias_C,temp_rmse_C,rel26_6_stn,rel26_6_grid,rel26_6_H,rel26_6_M,rel26_6_FA,ral23_0_stn,ral23_0_grid,ral23_0_H,ral23_0_M,ral23_0_FA
+v003_rural_uncorrected,209,Watsonville West II,1640,0.949,2.044,0.8712,1.669,2.69,0,2,0,0,2,50,63,39,11,24
+v003_rural_uncorrected,129,Pajaro,1618,0.298,2.32,0.8727,0.478,2.969,25,12,6,19,6,251,171,111,140,60
+v003_rural_uncorrected,116,Salinas North,1642,2.206,2.985,0.8787,2.679,3.627,3,30,2,1,28,54,261,52,2,209
+v003_rural_uncorrected,214,Salinas South II,1652,2.028,2.764,0.913,1.924,3.179,13,50,12,1,38,96,396,91,5,305
+v003_rural_uncorrected,0,POOLED,6552,1.375,2.556,0.8668,1.693,3.136,41,94,20,21,74,451,891,293,158,598
+v003_insample_corrected,209,Watsonville West II,1640,-0.0,1.681,0.8835,-0.0,1.99,0,0,0,0,0,50,36,30,20,6
+v003_insample_corrected,129,Pajaro,1618,0.0,2.105,0.898,-0.0,2.466,25,27,14,11,13,251,198,138,113,60
+v003_insample_corrected,116,Salinas North,1642,0.0,1.921,0.8832,-0.0,2.31,3,6,2,1,4,54,69,39,15,30
+v003_insample_corrected,214,Salinas South II,1652,-0.0,1.662,0.9305,0.0,2.287,13,19,9,4,10,96,120,70,26,50
+v003_insample_corrected,0,POOLED,6552,0.0,1.85,0.9027,-0.0,2.269,41,52,25,16,27,451,423,277,174,146
+v003_loso_corrected,209,Watsonville West II,1640,0.664,2.169,0.8672,1.214,3.017,0,8,0,0,8,50,94,39,11,55
+v003_loso_corrected,129,Pajaro,1618,-0.648,2.513,0.8575,-1.188,3.344,25,4,3,22,1,251,74,61,190,13
+v003_loso_corrected,116,Salinas North,1642,0.173,1.997,0.879,0.757,2.651,3,7,1,2,6,54,80,41,13,39
+v003_loso_corrected,214,Salinas South II,1652,-0.174,1.749,0.9214,-0.754,2.63,13,10,4,9,6,96,93,63,33,30
+v003_loso_corrected,0,POOLED,6552,0.006,2.123,0.8705,0.011,2.923,41,29,8,33,21,451,341,204,247,137

@@ -1,0 +1,14 @@
+cell_id,nearest_place,cell_coast_km,cell_zone,assigned_station_id,assigned_station_name,station_coast_km,dist_cell_to_station_km
+cell_01,Aptos Hills-Larkin Valley CDP,2.05,coastal,209,Watsonville West II,2.07,4.77
+cell_03,Las Lomas CDP,4.87,coastal,129,Pajaro,7.98,5.92
+cell_10,Del Rey Oaks city,6.13,coastal,116,Salinas North,10.19,23.36
+cell_07,Marina city,6.41,coastal,116,Salinas North,10.19,9.11
+cell_02,Interlaken CDP,9.75,coastal,129,Pajaro,7.98,5.31
+cell_11,Carmel Valley Village CDP,11.72,mid_valley,116,Salinas North,10.19,19.28
+cell_04,Aromas CDP,13.11,mid_valley,129,Pajaro,7.98,10.0
+cell_05,Prunedale CDP,13.37,mid_valley,116,Salinas North,10.19,5.19
+cell_08,Spreckels CDP,14.96,mid_valley,116,Salinas North,10.19,8.27
+cell_12,Spreckels CDP,19.12,mid_valley,214,Salinas South II,25.37,13.14
+cell_06,Salinas city,21.97,inland,116,Salinas North,10.19,13.1
+cell_09,Salinas city,23.67,inland,214,Salinas South II,25.37,2.95
+cell_13,Chualar CDP,27.16,inland,214,Salinas South II,25.37,8.49

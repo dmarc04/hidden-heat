@@ -98,12 +98,25 @@ module1_fields:
 
 module2_wbgt:
   path_primary: "A_era5land"
-  wbgt_library_primary: "thermofeel>=2.2 calculate_wbgt_liljegren"   # TDD §4.1 (provisional)
+  wbgt_library_primary: "thermofeel>=2.2 thermofeel.liljegren.wbgt"   # TDD §4.1; direct speed_2m solver (Brimicombe et al. 2022)
   wbgt_library_check: "PyWBGT (Kong & Huber); compile from GitHub, not the unrelated PyPI package"
-  wind_height_m: {source: 10, target: 2}        # scale once inside the WBGT library
+  wind_height_m:
+    source: 10
+    target: 2
+    min_wind_10m_mps: 0.62                      # thermofeel/KNMI operational floor before 10m->2m scaling (liljegren.py L55, thermofeel.py L783)
+    terrain_profile: "rural"                    # approved 2026-12-03 for open farmland (M2 v003)
+    exponents_A_to_F: [0.07, 0.07, 0.10, 0.15, 0.35, 0.55]  # EPA ISC3 Vol II (EPA-454/B-95-003b) & Liljegren et al. (2008) wbgt.c L846 [EPA95, LIL08_CODE]
+    min_wind_2m_mps: 0.13                       # Liljegren Reynolds-number floor at 2 m (liljegren.py L52)
+    solver_call: "thermofeel.liljegren.wbgt"    # takes pre-scaled 2 m wind directly (same path for grid & CIMIS stations)
   condition: "sun-exposed"
-  direct_beam_fraction_method: TODO             # TDD §4.2 M2 step 4 is provisional; agent proposes from literature
-  bias_correction: "mean offset by month × hour, only if validation supports it"
+  direct_beam_fraction_method: "Erbs et al. (1982) with mid-hour zenith (t-30m) and fdir=0 for zenith > 85 deg (precedent: pvlib.irradiance.erbs max_zenith=87 [PVLIB_ERBS])"
+  bias_correction:
+    method: "linear_scaling_month_by_local_hour"  # additive mean offset (grid - station) for WBGT & T2m; Teutschbein & Seibert (2012) [TS12]
+    min_bin_n: 10                               # pool bins with n < 10 to station's hour-of-day mean
+    cell_assignment: "nearest_active_cimis_station_epsg3310"
+    primary_series: "rural_corrected"           # station-referenced (irrigated-grass conditions; conservative/primary)
+    upper_bound_series: "rural_uncorrected"     # upper bound (plastic-mulch beds may run warmer than irrigated grass)
+    non_stationarity_note: "Mean offset under-corrects extreme heat waves (Teutschbein & Seibert 2013 HESS); report heat-wave residuals separately."
   coastal_null_cells: "use nearest valid cell; report the count"
 
 module3_rules:

@@ -1,15 +1,15 @@
 # PROJECT_STATE (single source of progress: the agent reads this first every session)
 
-Last updated: 2026-12-03 03:06 PT by Denise / agent
+Last updated: 2026-12-03 14:29 PT by Denise / agent
 
 ## Module status
 | Module | Stage | Current version | Last checkpoint | Notes |
 |---|---|---|---|---|
 | Setup | Approved | v001 | 2026-11-23 | env, auth, catalog verification, export smoke test passed |
 | M1 Fields | Approved | v005 | 2026-12-03 | Approved field map = DWR 2022 Final `MAIN_CROP == T20` (1,459 fields, 6,227.29 ha; stratum-w F1 0.743 [0.541, 0.882], w-prec 0.902, w-rec 0.632); any-col T20 (9,968 ha) kept as sensitivity note only; v005 M3 lookup, full-county check, & 4-class map complete |
-| M2 WBGT | Validated v002 (STOP: bias > +1.0 °C) | v002 | — | 2022 CIMIS validation complete (4 active stations: 209, 129, 116, 214; #19 Castroville disc. 2019-11-20). Pooled shift-hour (07–15 PDT) WBGT bias = **+1.585 °C** (RMSE 2.684 °C) -> **exceeds pre-set ±1.0 °C rule (STOP)**. 3/4 stations flagged (209: +1.15, 116: +2.42, 214: +2.25; 129 PASS: +0.50). Waiting on Denise's call on bias correction & wind exponent |
-| M3 Rules | Not started | — | — | shift hour-ending convention `[7..15]` PDT written to `config.yaml`; waits on M2 bias-correction call and `M_rest` |
-| Lit review | Seeded + M1/M2 refs verified | — | — | see docs/LIT_REVIEW.md (`DWR22`, `NASS22`, `LIL08_CODE` verified; seed list pending) |
+| M2 WBGT | Step 8 Complete (`v003`, pending M2 checkpoint) | v003 | — | Switched grid wind to verified `RURAL_EXP` (`0.62 m/s` 10 m floor -> `RURAL_EXP` -> `0.13 m/s` 2 m floor -> `thermofeel.liljegren.wbgt`); applied 1-pass `month x local_hour` linear-scaling offsets (WBGT & T2m, 0 fallback bins, `min n=21`). Shift WBGT bias: `+1.375 °C` (uncorrected upper bound) -> `0.000 °C` in-sample (`RMSE 1.85 °C`) / `+0.006 °C` LOSO (`RMSE 2.12 °C`, all 4 stations within `±0.67 °C`); Sep 4–9 HW residual `+0.89 °C` in-sample / `+0.97 °C` LOSO. Ready for M2 checkpoint + PyWBGT Colab cross-check |
+| M3 Rules | Not started | — | — | shift hour-ending convention `[7..15]` PDT in `config.yaml`; M1 `v005` lookup & M2 `v003` Parquet ready; waits on M2 checkpoint & `M_rest` |
+| Lit review | Seeded + M1/M2 methods verified | — | — | see docs/LIT_REVIEW.md (`DWR22`, `NASS22`, `LIL08_CODE`, `TS12`/`TS13`, `EPA95`, `PVLIB_ERBS`, `BRI22`, `SPE71`) |
 
 ## Approved decisions (don't change without Denise's OK)
 | Date | Decision | Reason / evidence |
@@ -36,16 +36,17 @@ Last updated: 2026-12-03 03:06 PT by Denise / agent
 | 2026-12-03 | M1 checkpoint approved: final field map = DWR 2022 Final `MAIN_CROP == T20` (`v005`) | 1,459 fields (6,227.29 ha), stratum-w F1 0.743 (w-prec 0.902, w-rec 0.632); full-county DWR/report ratio 0.905 (Santa Cruz), 1.196 (Monterey), 1.141 combined (gross field vs net harvested area); any-col T20 (9,968 ha) kept as sensitivity note only |
 | 2026-12-03 | Approved hour-ending shift convention (`06:00–15:00` = timestamps `07:00–15:00` PDT) | Written into `config.yaml` (`hour_ending_timestamps: [7..15]`, sensitivity `[6..14]` & `[8..16]`) so M2 validation and M3 use identical definitions |
 | 2026-12-03 | CIMIS QC policy (M2 `v002`) | Drop Severe/synthetic/unverified flags (`M, S, I, N, A, E, Q, P, T, H, L`); retain `Y` and `R` subject to physical sanity bounds so Sep 4–9 heat-wave peaks are not dropped; CIMIS #19 (Castroville) disconnected 2019-11-20 |
+| 2026-12-03 | M2 `v003` wind profile (`RURAL_EXP`) & 1-pass `month × local_hour` linear-scaling bias correction | `0.62 m/s` 10 m floor -> `RURAL_EXP [0.07,0.07,0.10,0.15,0.35,0.55]` (EPA ISC3 / Liljegren `wbgt.c`) -> `0.13 m/s` 2 m floor -> `thermofeel.liljegren.wbgt`; nearest active station offsets (`EPSG:3310`) for WBGT & T2m; `rural_corrected` = station-referenced primary (irrigated grass), `rural_uncorrected` = upper bound (plastic-mulch sensitivity) |
 
 ## Open decisions (each needs evidence + Denise's call)
 | Decision | Options | Settled by | Status |
 |---|---|---|---|
 | Field-map path | A / B / C / DWR 2022 Final | Best F1 + crop-report check | closed (DWR 2022 Final `MAIN_CROP == T20`, v005) |
-| Weather path / M2 bias correction | Accept v001 with irrigated-grass caveat vs bias-correct ERA5-Land vs RTMA/stations | M2 v002 CIMIS validation (pooled shift WBGT bias +1.585 °C > ±1.0 °C STOP rule) | open (Denise's decision) |
-| Wind exponent (10 m -> 2 m) | Keep `thermofeel` `URBAN_EXP` vs switch to Liljegren `RURAL_EXP` | M2 v002 diagnostic comparison (`RURAL_EXP` cuts coastal shift bias to -0.03/-0.06 m/s; Salinas valley still -1.12/-1.93 m/s) | open (Denise's decision) |
-| Shift window | `06:00–15:00` PDT (`[7..15]` hour-ending; sensitivity `[6..14]`, `[8..16]`) | Approved by Denise for M2 v002 & M3 | closed (`config.yaml` updated) |
+| Weather path / M2 bias correction | `v003` rural corrected (primary) + rural uncorrected (upper bound) | M2 `v003` LOSO validation (`+0.006 °C` pooled, all 4 stations within `±0.67 °C`) | closed (`v003`, pending M2 checkpoint) |
+| Wind exponent (10 m -> 2 m) | `RURAL_EXP` (`[0.07, 0.07, 0.10, 0.15, 0.35, 0.55]`) | Approved by Denise (`EPA95`, `LIL08_CODE`) | closed (`config.yaml` updated) |
+| Shift window | `06:00–15:00` PDT (`[7..15]` hour-ending; sensitivity `[6..14]`, `[8..16]`) | Approved by Denise for M2 v002/v003 & M3 | closed (`config.yaml` updated) |
 | Resting metabolic rate M_rest | TODO | NIOSH/OSHA source | open |
-| Direct-beam fraction method | TODO | Literature | open |
+| Direct-beam fraction method | Erbs (1982) mid-hour zenith + `85°` cutoff (`pvlib` `max_zenith=87` precedent) | Approved in `v001`–`v003` (`PVLIB_ERBS`) | closed (`config.yaml` updated) |
 | CDL confidence cut-off, block size, min patch | TODO | Agent proposal + approval | closed (archived — AlphaEarth/CDL retired TDD §6) |
 | Zones | HUC10 / distance bands | Separation of station afternoon temperatures | open |
 
@@ -85,9 +86,8 @@ Last updated: 2026-12-03 03:06 PT by Denise / agent
 | `outputs/m1_fields/v003/` | v003 | Merged labels, A_h table, CV curves, 4-model test accuracy table, Olofsson area estimate (3,434 ha), land-only agreement, 6-class overnight PNG map | Complete (archived TDD §6) |
 | `outputs/m2_wbgt/v001/` | v001 | 2022 hourly WBGT Parquet, 13-cell NIOSH 300/415 W summary, 3-cell shoreline-gradient plot | Validated in v002 (pooled shift bias +1.585 °C; STOP pending Denise's call) |
 | `outputs/m2_wbgt/v002/` | v002 | 2022 CIMIS validation: station metadata, QC flag tables (overall + Sep 4–9), completeness, lag correlation, input bias, hourly bias, WBGT validation & exceedance summary, 4 PNG figures (`fig1`–`fig4`), `cimis_hourly_2022.parquet` (local) | Complete (STOP rule triggered: +1.585 °C > ±1.0 °C) |
+| `outputs/m2_wbgt/v003/` | v003 | **M2 Step 8 (`RURAL_EXP` + station-referenced linear-scaling bias correction):** `weather_wbgt_2022.parquet` (local, keeps `v001`, `v003` rural uncorrected upper bound, & `v003` rural corrected primary for WBGT + T2m), `cell_to_station_mapping_2022.csv`, `month_hour_offsets_2022.csv`, `bias_correction_validation_2022.csv` (in-sample + LOSO), `heatwave_sep4_9_residuals_2022.csv`, `cell_exceedance_comparison_3versions_2022.csv`, `fig1`–`fig2` PNGs | Ready for M2 checkpoint approval |
 
 ## Blockers / questions for Denise
-- **M2 v002 STOP rule triggered:** Pooled shift-hour (`07:00–15:00` PDT) ERA5-Land WBGT bias is **`+1.585 °C`** (RMSE `2.684 °C`), exceeding the pre-set `±1.0 °C` threshold (3 of 4 stations flagged: `209` `+1.15 °C`, `116` `+2.42 °C`, `214` `+2.25 °C`; only `129` Pajaro passes at `+0.50 °C`). Decisions needed from Denise before proceeding:
-  1. **Bias correction / weather path:** Keep `v001` as-is (noting irrigated-grass vs plastic-mulch caveat), apply month × hour (or station-gradient) bias correction, or test Path B (`NOAA/NWS/RTMA` + ERA5 radiation)?
-  2. **Wind exponent:** Keep `thermofeel` `URBAN_EXP` or switch to Liljegren `RURAL_EXP`?
-- **Module 3 open inputs:** Resting metabolic rate `M_rest` (and PyWBGT Colab cross-check for M2).
+- **M2 `v003` complete — ready for Module 2 checkpoint review** (note: Pajaro #129 has a `-0.32 °C` September offset, so `cell_02/03/04` show slightly higher corrected than uncorrected September REL hours; Salinas Valley cells drop sharply toward station observations; Sep 4–9 heat-wave residual is `+0.89 °C` in-sample / `+0.97 °C` LOSO).
+- **Remaining M2/M3 items before Module 3 build:** PyWBGT Colab cross-check (if desired at M2 checkpoint), resting metabolic rate `M_rest` (sourced options), and final zone definition (`zones.method`).

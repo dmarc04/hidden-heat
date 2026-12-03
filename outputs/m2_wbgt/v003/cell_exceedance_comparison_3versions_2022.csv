@@ -1,0 +1,14 @@
+cell_id,nearest_place,distance_to_coast_km,zone,assigned_station_id,v001_rel_300,v001_ral_300,v001_rel_415,v001_ral_415,v003_uncorr_rel_300,v003_uncorr_ral_300,v003_uncorr_rel_415,v003_uncorr_ral_415,v003_corr_rel_300,v003_corr_ral_300,v003_corr_rel_415,v003_corr_ral_415
+cell_01,Aptos Hills-Larkin Valley CDP,2.05,coastal,209,0,21,3,82,0,18,2,66,0,3,0,40
+cell_03,Las Lomas CDP,4.87,coastal,129,5,58,18,199,2,48,15,160,12,66,32,195
+cell_10,Del Rey Oaks city,6.13,coastal,116,0,0,0,28,0,0,0,23,0,0,0,0
+cell_07,Marina city,6.41,coastal,116,0,39,15,130,0,30,10,105,0,6,0,28
+cell_02,Interlaken CDP,9.75,coastal,129,5,61,22,227,3,55,17,186,12,73,33,214
+cell_11,Carmel Valley Village CDP,11.72,mid_valley,116,0,28,6,93,0,26,2,76,0,0,0,21
+cell_04,Aromas CDP,13.11,mid_valley,129,14,100,43,360,11,87,36,298,22,114,53,311
+cell_05,Prunedale CDP,13.37,mid_valley,116,10,87,37,309,9,73,30,262,0,20,6,70
+cell_08,Spreckels CDP,14.96,mid_valley,116,10,74,30,264,8,67,25,224,0,14,4,58
+cell_12,Spreckels CDP,19.12,mid_valley,214,15,88,41,297,12,76,36,259,3,33,12,83
+cell_06,Salinas city,21.97,inland,116,27,159,63,479,16,134,56,432,4,36,10,108
+cell_09,Salinas city,23.67,inland,214,22,156,59,454,20,125,53,399,5,44,19,123
+cell_13,Chualar CDP,27.16,inland,214,35,198,72,492,27,168,65,443,8,52,25,167
