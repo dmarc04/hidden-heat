@@ -1,14 +1,14 @@
 # PROJECT_STATE (single source of progress: the agent reads this first every session)
 
-Last updated: 2026-12-03 14:29 PT by Denise / agent
+Last updated: 2026-12-03 22:06 PT by Denise / agent
 
 ## Module status
 | Module | Stage | Current version | Last checkpoint | Notes |
 |---|---|---|---|---|
 | Setup | Approved | v001 | 2026-11-23 | env, auth, catalog verification, export smoke test passed |
 | M1 Fields | Approved | v005 | 2026-12-03 | Approved field map = DWR 2022 Final `MAIN_CROP == T20` (1,459 fields, 6,227.29 ha; stratum-w F1 0.743 [0.541, 0.882], w-prec 0.902, w-rec 0.632); any-col T20 (9,968 ha) kept as sensitivity note only; v005 M3 lookup, full-county check, & 4-class map complete |
-| M2 WBGT | Step 8 Complete (`v003`, pending M2 checkpoint) | v003 | — | Switched grid wind to verified `RURAL_EXP` (`0.62 m/s` 10 m floor -> `RURAL_EXP` -> `0.13 m/s` 2 m floor -> `thermofeel.liljegren.wbgt`); applied 1-pass `month x local_hour` linear-scaling offsets (WBGT & T2m, 0 fallback bins, `min n=21`). Shift WBGT bias: `+1.375 °C` (uncorrected upper bound) -> `0.000 °C` in-sample (`RMSE 1.85 °C`) / `+0.006 °C` LOSO (`RMSE 2.12 °C`, all 4 stations within `±0.67 °C`); Sep 4–9 HW residual `+0.89 °C` in-sample / `+0.97 °C` LOSO. Ready for M2 checkpoint + PyWBGT Colab cross-check |
-| M3 Rules | Not started | — | — | shift hour-ending convention `[7..15]` PDT in `config.yaml`; M1 `v005` lookup & M2 `v003` Parquet ready; waits on M2 checkpoint & `M_rest` |
+| M2 WBGT | Approved (`c78b209`) | v003 | 2026-12-03 | Approved at `c78b209`. Framing: `v003` corrected = **"station-referenced estimate"** (primary); `v003` rural uncorrected = **"grid estimate"** (report `[min, max]` range; NOT an upper bound because Pajaro cells 02/03/04 rise after correction). Logged limitations: `E0=1` in Erbs, Sep 4–9 heat-wave residual `+0.9 °C` WBGT after correction, coastal LOSO `±0.65 °C` |
+| M3 Rules | Fast Track `v001` Complete (pending checkpoint) | v001 | — | 6/6 unit tests passed before aggregation; 11 strawberry cells (`6,227.29 ha`; `cell_10`/`cell_11` 0 ha excluded); headline `REL 300 W` (`[5.5, 7.2]` hrs/season, exceedance-day headline gap `[24.2, 48.4]` min above IWC Order 14 20 min + §3395 net); `cell_07` Marina sensitivity + 2 figures complete; deferred Prompt 4b items pending |
 | Lit review | Seeded + M1/M2 methods verified | — | — | see docs/LIT_REVIEW.md (`DWR22`, `NASS22`, `LIL08_CODE`, `TS12`/`TS13`, `EPA95`, `PVLIB_ERBS`, `BRI22`, `SPE71`) |
 
 ## Approved decisions (don't change without Denise's OK)
@@ -36,16 +36,17 @@ Last updated: 2026-12-03 14:29 PT by Denise / agent
 | 2026-12-03 | M1 checkpoint approved: final field map = DWR 2022 Final `MAIN_CROP == T20` (`v005`) | 1,459 fields (6,227.29 ha), stratum-w F1 0.743 (w-prec 0.902, w-rec 0.632); full-county DWR/report ratio 0.905 (Santa Cruz), 1.196 (Monterey), 1.141 combined (gross field vs net harvested area); any-col T20 (9,968 ha) kept as sensitivity note only |
 | 2026-12-03 | Approved hour-ending shift convention (`06:00–15:00` = timestamps `07:00–15:00` PDT) | Written into `config.yaml` (`hour_ending_timestamps: [7..15]`, sensitivity `[6..14]` & `[8..16]`) so M2 validation and M3 use identical definitions |
 | 2026-12-03 | CIMIS QC policy (M2 `v002`) | Drop Severe/synthetic/unverified flags (`M, S, I, N, A, E, Q, P, T, H, L`); retain `Y` and `R` subject to physical sanity bounds so Sep 4–9 heat-wave peaks are not dropped; CIMIS #19 (Castroville) disconnected 2019-11-20 |
-| 2026-12-03 | M2 `v003` wind profile (`RURAL_EXP`) & 1-pass `month × local_hour` linear-scaling bias correction | `0.62 m/s` 10 m floor -> `RURAL_EXP [0.07,0.07,0.10,0.15,0.35,0.55]` (EPA ISC3 / Liljegren `wbgt.c`) -> `0.13 m/s` 2 m floor -> `thermofeel.liljegren.wbgt`; nearest active station offsets (`EPSG:3310`) for WBGT & T2m; `rural_corrected` = station-referenced primary (irrigated grass), `rural_uncorrected` = upper bound (plastic-mulch sensitivity) |
+| 2026-12-03 | M2 checkpoint approved (`c78b209`) & output framing revised | `v003` corrected = **"station-referenced estimate"** (primary); `v003` rural uncorrected = **"grid estimate"**; report `[min, max]` range (do NOT call grid an upper bound because Pajaro cells 02/03/04 rise after correction). Limitations logged: `E0=1` in Erbs; `+0.9 °C` Sep 4–9 heat-wave residual; `±0.65 °C` coastal LOSO |
+| 2026-12-03 | M3 rules parameters & baseline rest locked (`v001`) | `M_work = 300 W` (OSHA picking = headline REL) & `415 W` (heavy = upper end), `M_rest = 115 W` (OSHA rest sitting); IWC Order 14 baseline = `20 min/day` in 9-h shift + `§3395(e)` net (`10 min` at end of hr 8 if any shift hr `>= 35.0 °C`); headline gap = `max(0, WBGT rest - current_rules)`; strict estimate pairing; daily totals ignore afternoon break timing |
 
 ## Open decisions (each needs evidence + Denise's call)
 | Decision | Options | Settled by | Status |
 |---|---|---|---|
 | Field-map path | A / B / C / DWR 2022 Final | Best F1 + crop-report check | closed (DWR 2022 Final `MAIN_CROP == T20`, v005) |
-| Weather path / M2 bias correction | `v003` rural corrected (primary) + rural uncorrected (upper bound) | M2 `v003` LOSO validation (`+0.006 °C` pooled, all 4 stations within `±0.67 °C`) | closed (`v003`, pending M2 checkpoint) |
+| Weather path / M2 bias correction | `v003` station-referenced (primary) + grid estimate (`[min, max]` range) | M2 checkpoint approved (`c78b209`) | closed (`v003` approved) |
 | Wind exponent (10 m -> 2 m) | `RURAL_EXP` (`[0.07, 0.07, 0.10, 0.15, 0.35, 0.55]`) | Approved by Denise (`EPA95`, `LIL08_CODE`) | closed (`config.yaml` updated) |
 | Shift window | `06:00–15:00` PDT (`[7..15]` hour-ending; sensitivity `[6..14]`, `[8..16]`) | Approved by Denise for M2 v002/v003 & M3 | closed (`config.yaml` updated) |
-| Resting metabolic rate M_rest | TODO | NIOSH/OSHA source | open |
+| Resting metabolic rate M_rest | `115 W` (OSHA workload table, rest sitting) | Approved by Denise (`M3 v001`) | closed (`config.yaml` updated) |
 | Direct-beam fraction method | Erbs (1982) mid-hour zenith + `85°` cutoff (`pvlib` `max_zenith=87` precedent) | Approved in `v001`–`v003` (`PVLIB_ERBS`) | closed (`config.yaml` updated) |
 | CDL confidence cut-off, block size, min patch | TODO | Agent proposal + approval | closed (archived — AlphaEarth/CDL retired TDD §6) |
 | Zones | HUC10 / distance bands | Separation of station afternoon temperatures | open |
@@ -86,8 +87,9 @@ Last updated: 2026-12-03 14:29 PT by Denise / agent
 | `outputs/m1_fields/v003/` | v003 | Merged labels, A_h table, CV curves, 4-model test accuracy table, Olofsson area estimate (3,434 ha), land-only agreement, 6-class overnight PNG map | Complete (archived TDD §6) |
 | `outputs/m2_wbgt/v001/` | v001 | 2022 hourly WBGT Parquet, 13-cell NIOSH 300/415 W summary, 3-cell shoreline-gradient plot | Validated in v002 (pooled shift bias +1.585 °C; STOP pending Denise's call) |
 | `outputs/m2_wbgt/v002/` | v002 | 2022 CIMIS validation: station metadata, QC flag tables (overall + Sep 4–9), completeness, lag correlation, input bias, hourly bias, WBGT validation & exceedance summary, 4 PNG figures (`fig1`–`fig4`), `cimis_hourly_2022.parquet` (local) | Complete (STOP rule triggered: +1.585 °C > ±1.0 °C) |
-| `outputs/m2_wbgt/v003/` | v003 | **M2 Step 8 (`RURAL_EXP` + station-referenced linear-scaling bias correction):** `weather_wbgt_2022.parquet` (local, keeps `v001`, `v003` rural uncorrected upper bound, & `v003` rural corrected primary for WBGT + T2m), `cell_to_station_mapping_2022.csv`, `month_hour_offsets_2022.csv`, `bias_correction_validation_2022.csv` (in-sample + LOSO), `heatwave_sep4_9_residuals_2022.csv`, `cell_exceedance_comparison_3versions_2022.csv`, `fig1`–`fig2` PNGs | Ready for M2 checkpoint approval |
+| `outputs/m2_wbgt/v003/` | v003 | **Approved M2 (`c78b209`):** `weather_wbgt_2022.parquet` (local; station-referenced primary + grid estimate for WBGT & T2m), `cell_to_station_mapping_2022.csv`, `month_hour_offsets_2022.csv`, `bias_correction_validation_2022.csv`, `heatwave_sep4_9_residuals_2022.csv`, `cell_exceedance_comparison_3versions_2022.csv`, `fig1`–`fig2` PNGs | Approved (2026-12-03) |
+| `outputs/m3_rules/v001/` | v001 | **M3 Fast Track (`v001`):** `cell_summary_m3_2022.csv`, `band_summary_m3_2022.csv`, `presentation_headline_table_2022.csv`, `cell07_marina_sensitivity_2022.csv`, `fig1_rel415_exceedance_map.png`, `fig2_rest_by_band_grouped_bars.png` | Pending M3 checkpoint (6/6 unit tests pass) |
 
 ## Blockers / questions for Denise
-- **M2 `v003` complete — ready for Module 2 checkpoint review** (note: Pajaro #129 has a `-0.32 °C` September offset, so `cell_02/03/04` show slightly higher corrected than uncorrected September REL hours; Salinas Valley cells drop sharply toward station observations; Sep 4–9 heat-wave residual is `+0.89 °C` in-sample / `+0.97 °C` LOSO).
-- **Remaining M2/M3 items before Module 3 build:** PyWBGT Colab cross-check (if desired at M2 checkpoint), resting metabolic rate `M_rest` (sourced options), and final zone definition (`zones.method`).
+- **Module 3 Fast Track (`v001`) ready for presentation and checkpoint review.**
+- **Deferred to Prompt 4b (post-presentation):** shift-window `[6..14]`/`[8..16]` & DWR any-column sensitivity, full zone-matched correction, gap-vs-distance & Sep 6 figures, PyWBGT Colab cross-check, and 2017–2025 scaling (only after 2022 prototype approval).

@@ -114,33 +114,44 @@ module2_wbgt:
     method: "linear_scaling_month_by_local_hour"  # additive mean offset (grid - station) for WBGT & T2m; Teutschbein & Seibert (2012) [TS12]
     min_bin_n: 10                               # pool bins with n < 10 to station's hour-of-day mean
     cell_assignment: "nearest_active_cimis_station_epsg3310"
-    primary_series: "rural_corrected"           # station-referenced (irrigated-grass conditions; conservative/primary)
-    upper_bound_series: "rural_uncorrected"     # upper bound (plastic-mulch beds may run warmer than irrigated grass)
-    non_stationarity_note: "Mean offset under-corrects extreme heat waves (Teutschbein & Seibert 2013 HESS); report heat-wave residuals separately."
+    primary_series: "station_referenced"        # v003 rural_corrected (irrigated-grass conditions; primary)
+    grid_series: "grid_estimate"                # v003 rural_uncorrected (report [min, max] range of the two estimates; NOT an upper bound because Pajaro cells 02/03/04 rise after correction)
+    non_stationarity_note: "Mean offset under-corrects extreme heat waves (+0.9 C Sep 4-9 WBGT residual; Teutschbein & Seibert 2013 HESS); coastal LOSO +/-0.65 C; E0=1 in Erbs."
   coastal_null_cells: "use nearest valid cell; report the count"
 
 module3_rules:
-  workloads_W: {moderate: 300, heavy: 415}      # OSHA workload table; heavy = primary case
-  metabolic_rest_W: TODO                        # needed for time-weighted rest; agent proposes with source
+  workloads_W:
+    moderate: 300                               # OSHA workload table (picking fruit/vegetables = moderate; headline limit); https://www.osha.gov/heat-exposure/hazards
+    heavy: 415                                  # OSHA workload table (heavy = upper end of range)
+  metabolic_rest_W: 115                         # OSHA workload table (rest sitting = 115 W); https://www.osha.gov/heat-exposure/hazards
+  headline_limit: "REL_300W"                    # acclimatized picking (300 W REL = 28.2 C); 415 W & RAL = upper end of range
   niosh:
-    REL_equation: "56.7 - 11.5*log10(M)"        # acclimatized
-    RAL_equation: "59.9 - 14.1*log10(M)"        # unacclimatized
+    REL_equation: "56.7 - 11.5*log10(M)"        # acclimatized; NIOSH Pub. 2016-106
+    RAL_equation: "59.9 - 14.1*log10(M)"        # unacclimatized; NIOSH Pub. 2016-106
+    twa_source: "Bernard, Flach & Ashley (2023), Ann. Work Expo. Health 67(3), doi:10.1093/annweh/wxac083"
     expected_values_C:                          # assertion targets (TDD §5.1)
       moderate: {REL: 28.2, RAL: 25.0}
       heavy: {REL: 26.6, RAL: 23.0}
-    clothing_adjustment_C: 0                    # base case
+    clothing_adjustment_C: 0                    # single-layer clothing; rest in same conditions (no shade credit)
   rest_minutes_method: >
-    Time-weighted average metabolic rate over the hour:
-    M_twa = f*M_work + (1-f)*M_rest. Find the largest work fraction f in [0,1]
-    with WBGT <= limit(M_twa). For REL this gives
-    f = (10**((56.7 - WBGT)/11.5) - M_rest) / (M_work - M_rest), clipped to [0,1].
-    Rest minutes = 60*(1 - f). Assumes rest is taken in the same WBGT (no shade).
-    Agent: derive this, confirm it against the NIOSH/Bernard et al. 2023 text, and test it on hand cases.
+    Time-weighted average metabolic rate over the hour (Bernard, Flach & Ashley 2023):
+    M_allow = 10^((56.7 - WBGT)/11.5) [REL] or 10^((59.9 - WBGT)/14.1) [RAL].
+    f = clip((M_allow - M_rest) / (M_work - M_rest), 0, 1); rest = 60*(1 - f).
+    WBGT <= limit -> 0 min; M_allow <= M_rest -> 60 min. Assumes rest in same WBGT (no shade credit).
+  baseline_rest_iwc_order_14:
+    rest_minutes_per_4h: 10                     # CA IWC Wage Order 14-2001 §12 (Agricultural Occupations): 10 min paid rest per 4 h worked
+    daily_minutes_9h_shift: 20                  # 20 min/day in 9-h shift window (8 work hrs; unpaid meal period excluded)
+    source: "California IWC Order 14-2001, Section 12 (8 CCR §11140)"
   baseline_rule_3395:
-    trigger_air_temp_F: 95
+    trigger_air_temp_F: 95                      # 35.0 C exact trigger (>= 35.0 C)
+    trigger_air_temp_C: 35.0
     cooldown_minutes: 10
-    every_hours: 2                              # = 5 min/h nominal
-    report: ["nominal", "net_additional"]       # may coincide with regular breaks in the first 8 h
+    every_hours: 2                              # = 5 min/triggered hour nominal
+    net_additional_at_hour8_min: 10             # 0 in first 8 h (coincides with IWC Order 14 breaks) + 10 min at end of hr 8 if any shift hr triggered
+    current_rules_daily_formula: "iwc_order_14_20min + calosha_3395_net_additional"
+    headline_gap_formula: "max(0, sum_shift_wbgt_rest - current_rules_rest)"
+    report: ["headline_vs_current_rules", "nominal", "net_additional"]
+    timing_limitation: "Daily totals ignore break timing (heat peaks in afternoon while IWC Order 14 splits rest across morning and afternoon)."
     swappable: "AB 2243 revised draft (Aug 2026): add as a second rule block"
   shift_window_local:
     default: "06:00-15:00"                      # approved hour-ending convention (2026-12-03, M2 v002 & M3)

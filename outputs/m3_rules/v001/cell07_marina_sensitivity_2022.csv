@@ -1,0 +1,5 @@
+cell_id,strawberry_ha,scenario,limit_key,season_exc_hrs,season_exc_days,season_3395_days,season_mean_headline_gap_min,season_p90_headline_gap_min,exceed_day_mean_headline_gap_min,season_mean_gap_vs_nominal_min,season_mean_gap_vs_net_min
+cell_07,680.36,default_stn116_SalinasNorth (9.11 km),rel_415,0,0,0,0.0,0.0,0.0,0.0,0.0
+cell_07,680.36,default_stn116_SalinasNorth (9.11 km),ral_415,28,7,0,1.27,0.0,33.4,1.9,1.9
+cell_07,680.36,sensitivity_stn129_Pajaro (28.09 km),rel_415,23,7,0,1.2,0.0,31.6,1.79,1.79
+cell_07,680.36,sensitivity_stn129_Pajaro (28.09 km),ral_415,145,42,0,12.16,21.09,53.3,15.69,15.69
