@@ -12,3 +12,4 @@ timestamp_pt,module,stage,iteration,model,turns,tool_calls,files_read,ee_tasks_s
 2026-12-03 03:07,M2,Validation v002,1,Gemini 4,8,33,14,0,M,,,[TDD §7.2] 2022 CIMIS validation (4 active stations): pooled shift WBGT bias +1.585 C -> STOP rule triggered
 2026-12-03 14:30,M2,Step 8 v003,1,Gemini 4,4,21,6,0,S,,,[TDD §7.2][TDD §6] RURAL_EXP wind + 1-pass month x hour bias correction + LOSO & heat-wave checks + LIT_REVIEW updates
 2026-12-03 22:07,M3,Fast Track v001,1,Gemini 4,4,19,6,0,S,,,[TDD §5.1][TDD §7.3] M2 checkpoint approved; M3 v001 NIOSH vs IWC14+Cal/OSHA 3395 gap, 6/6 tests, Marina sensitivity, 2 figures
+2026-12-03 22:29,M3,Reconcile v001,2,Gemini 4,2,12,2,0,S,,,[TDD §7.2] Common-day Fig2b + REL 300 W km map + season unmet rest + metric dictionary + independent REL 300 W check
