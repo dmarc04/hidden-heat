@@ -32,6 +32,19 @@ PHYSICAL_BOUNDS = {
 }
 
 
+def cimis_pst_to_utc_and_local(
+    cimis_date: pd.Series,
+    cimis_hour: pd.Series,
+    tz_local: str = "America/Los_Angeles",
+) -> Tuple[pd.Series, pd.Series]:
+    """Convert year-round CIMIS PST (UTC-8) hour-ending timestamps to UTC and local tz (PDT in summer)."""
+    hour_int = pd.to_numeric(cimis_hour, errors="raise").astype(int) // 100
+    base_utc = pd.to_datetime(cimis_date, format="%Y-%m-%d", utc=True)
+    time_utc = base_utc + pd.to_timedelta(hour_int + 8, unit="h")
+    time_local = time_utc.dt.tz_convert(tz_local)
+    return time_utc, time_local
+
+
 def load_cached_cimis(
     hourly_parquet: Path,
     metadata_csv: Path,
@@ -109,10 +122,9 @@ def fetch_cimis_season(year: int, cfg: Dict[str, Any]) -> pd.DataFrame:
     out = pd.DataFrame(rows)
     if out.empty:
         return out
-    hour_int = pd.to_numeric(out["cimis_hour"], errors="raise").astype(int) // 100
-    base_utc = pd.to_datetime(out["cimis_date"], format="%Y-%m-%d", utc=True)
-    out["time_utc"] = base_utc + pd.to_timedelta(hour_int + 8, unit="h")
-    out["time_local"] = out["time_utc"].dt.tz_convert(tz_local)
+    out["time_utc"], out["time_local"] = cimis_pst_to_utc_and_local(
+        out["cimis_date"], out["cimis_hour"], tz_local=tz_local
+    )
     t0 = pd.Timestamp(f"{year}-05-01 00:00:00", tz=tz_local)
     t1 = pd.Timestamp(f"{year}-10-31 23:00:00", tz=tz_local)
     out["in_season_may_oct"] = (out["time_local"] >= t0) & (out["time_local"] <= t1)

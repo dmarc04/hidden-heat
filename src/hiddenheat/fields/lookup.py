@@ -37,6 +37,13 @@ def native_era5land_pixel_center(lat_deg: float, lon_deg: float) -> Tuple[float,
     return lat_c, lon_c
 
 
+def format_native_cell_id(lat_c: float, lon_c: float) -> str:
+    """Format a deterministic native ERA5-Land cell ID from its exact 0.1-deg centre, e.g. 'N36.9_W121.8'."""
+    ns = "N" if float(lat_c) >= 0.0 else "S"
+    ew = "E" if float(lon_c) >= 0.0 else "W"
+    return f"{ns}{abs(float(lat_c)):.1f}_{ew}{abs(float(lon_c)):.1f}"
+
+
 def build_native_cell_polygon(lat_c: float, lon_c: float) -> Polygon:
     """Build exact native 0.1-deg ERA5-Land cell polygon from native pixel edges in EPSG:4326."""
     return box(

@@ -20,6 +20,7 @@ from shapely.geometry import shape
 from hiddenheat.fields.lookup import (
     NATIVE_ERA5LAND_TRANSFORM,
     build_native_cell_polygon,
+    format_native_cell_id,
     native_era5land_pixel_center,
 )
 
@@ -105,8 +106,11 @@ def select_native_era5land_cells(
 
     audit_df = pd.DataFrame(candidates).sort_values(["lat_c", "lon_c"], ascending=[False, True]).reset_index(drop=True)
     valid_df = audit_df[audit_df["has_valid_data"]].copy().reset_index(drop=True)
-    # Deterministic cell IDs ordered north->south, west->east matching prototype convention
-    valid_df["cell_id"] = [f"cell_{i + 1:02d}" for i in range(len(valid_df))]
+    # Deterministic native-centre cell IDs, e.g. N36.9_W121.8
+    valid_df["cell_id"] = [
+        format_native_cell_id(float(r["lat_c"]), float(r["lon_c"]))
+        for _, r in valid_df.iterrows()
+    ]
     valid_df = valid_df.rename(columns={"lat_c": "latitude", "lon_c": "longitude"})
     return valid_df, audit_df
 
@@ -187,3 +191,51 @@ def extract_era5land_native_hourly(
         f"Row count mismatch: got {len(df)}, expected {len(valid_cells_df) * expected_hrs}"
     )
     return df.sort_values(["cell_id", "time_utc"]).reset_index(drop=True)
+
+
+def pair_stations_to_native_cells(
+    active_meta: pd.DataFrame,
+    valid_cells_df: pd.DataFrame,
+    crs: str,
+) -> pd.DataFrame:
+    """Pair each active CIMIS station to its containing native 0.1-deg pixel (or nearest valid pixel)."""
+    from pyproj import Transformer
+
+    to_3310 = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
+    cx, cy = to_3310.transform(
+        valid_cells_df["longitude"].to_numpy(dtype=float),
+        valid_cells_df["latitude"].to_numpy(dtype=float),
+    )
+    vc = valid_cells_df.reset_index(drop=True)
+    coord_to_idx: Dict[tuple, int] = {
+        (round(float(r["latitude"]), 1), round(float(r["longitude"]), 1)): i
+        for i, r in vc.iterrows()
+    }
+
+    rows: List[dict] = []
+    for _, st in active_meta.iterrows():
+        lat = float(st["latitude"])
+        lon = float(st["longitude"])
+        sx, sy = to_3310.transform(lon, lat)
+        nlat, nlon = native_era5land_pixel_center(lat, lon)
+        key = (round(nlat, 1), round(nlon, 1))
+        if key in coord_to_idx:
+            idx = coord_to_idx[key]
+            in_containing = True
+        else:
+            dists = np.hypot(cx - sx, cy - sy) / 1000.0
+            idx = int(np.argmin(dists))
+            in_containing = False
+        dist_km = float(np.hypot(cx[idx] - sx, cy[idx] - sy) / 1000.0)
+        rec = dict(st)
+        rec["native_pixel_lat"] = nlat
+        rec["native_pixel_lon"] = nlon
+        rec["paired_cell_id"] = str(vc.iloc[idx]["cell_id"])
+        rec["paired_cell_lat"] = float(vc.iloc[idx]["latitude"])
+        rec["paired_cell_lon"] = float(vc.iloc[idx]["longitude"])
+        rec["paired_cell_place"] = str(vc.iloc[idx]["nearest_place"])
+        rec["paired_in_containing_pixel"] = in_containing
+        rec["dist_to_cell_km"] = round(dist_km, 2)
+        rows.append(rec)
+
+    return pd.DataFrame(rows).sort_values("distance_to_coast_km").reset_index(drop=True)

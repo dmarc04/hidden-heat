@@ -35,6 +35,9 @@ CELL_LABEL_NUDGE = {
     "cell_01": (0.0,  2100.0),
     "cell_04": (0.0, -2100.0),
     "cell_12": (0.0,  2300.0),
+    "N37.0_W121.9": (0.0,  2100.0),
+    "N36.9_W121.8": (0.0, -2100.0),
+    "N36.7_W121.6": (0.0,  2300.0),
 }
 
 
@@ -108,7 +111,7 @@ def render_exceedance_basemap(
             ("val_grid", "Grid Estimate\n(Native ERA5-Land rural uncorrected)"),
         ]
         fs_title, fs_axis, fs_tick = 10.8, 9.5, 8.8
-        fs_cell, fs_nosc, fs_city = 7.4, 6.6, 8.2
+        fs_cell, fs_nosc, fs_city = 6.3, 5.8, 8.2
         fs_bay, fs_leg, fs_sb, fs_na, fs_cbar, fs_footer = 10.5, 8.0, 8.5, 12.0, 9.4, 7.8
 
     halo = [pe.withStroke(linewidth=3.0 if slide_mode else 2.4, foreground="white", alpha=0.92)]
@@ -149,28 +152,37 @@ def render_exceedance_basemap(
                 ndx, ndy = CELL_LABEL_NUDGE[str(r["cell_id"])]
                 lx += ndx
                 ly += ndy
-            short_id = r["cell_id"].replace("cell_", "C")
+            raw_id = str(r["cell_id"])
+            if raw_id.startswith("cell_"):
+                short_id = raw_id.replace("cell_", "C")
+                slide_id = short_id
+            elif "_" in raw_id:
+                short_id = raw_id
+                slide_id = raw_id.replace("_", "\n")
+            else:
+                short_id = raw_id
+                slide_id = raw_id
             if r["has_strawberries"]:
                 hrs = int(round(r[col]))
                 ha = int(round(r["strawberry_ha"]))
-                txt = f"{short_id}\n{hrs} h" if slide_mode else f"{short_id}: {hrs} h\n({ha:,} ha)"
+                txt = f"{slide_id}\n{hrs} h" if slide_mode else f"{short_id}\n{hrs} h ({ha:,} ha)"
                 txt_col = "white" if hrs >= vmax * 0.65 else "#111111"
                 ax.text(
                     lx, ly, txt, ha="center", va="center",
-                    fontsize=fs_cell, fontweight="bold", color=txt_col, linespacing=1.06,
+                    fontsize=fs_cell, fontweight="bold", color=txt_col, linespacing=0.94 if slide_mode else 1.06,
                     bbox=dict(
-                        boxstyle="round,pad=0.14" if slide_mode else "round,pad=0.16",
+                        boxstyle="round,pad=0.10" if slide_mode else "round,pad=0.14",
                         facecolor="#111111" if txt_col == "white" else "white",
-                        alpha=0.52 if txt_col == "white" else 0.78, edgecolor="none",
+                        alpha=0.56 if txt_col == "white" else 0.80, edgecolor="none",
                     ),
                     zorder=6.0,
                 )
             else:
-                txt = f"{short_id}\n0 ha" if slide_mode else f"{short_id}\nno\nstrawberries"
+                txt = f"{slide_id}\n0 ha" if slide_mode else f"{short_id}\n0 ha"
                 ax.text(
                     lx, ly, txt, ha="center", va="center",
-                    fontsize=fs_nosc, fontweight="bold", color="#2b2b2b", linespacing=1.05,
-                    bbox=dict(boxstyle="round,pad=0.13", facecolor="white", alpha=0.84, edgecolor="#666666", linewidth=0.6),
+                    fontsize=fs_nosc, fontweight="bold", color="#2b2b2b", linespacing=0.94 if slide_mode else 1.05,
+                    bbox=dict(boxstyle="round,pad=0.10" if slide_mode else "round,pad=0.12", facecolor="white", alpha=0.84, edgecolor="#666666", linewidth=0.6),
                     zorder=6.0,
                 )
 
@@ -317,8 +329,9 @@ def render_grid_overlay_v003_vs_v004(
             ndx, ndy = CELL_LABEL_NUDGE[str(r["cell_id"])]
             lx += ndx
             ly += ndy
-        cid = r["cell_id"].replace("cell_", "N")
-        ax.text(lx, ly, f"{cid}\n({r['latitude']:.1f},{r['longitude']:.1f})", ha="center", va="center", fontsize=6.4, fontweight="bold", color="#08306b", path_effects=halo, zorder=6.0)
+        cid = str(r["cell_id"])
+        lbl = cid.replace("_", "\n") if "_" in cid else f"{cid}\n({r['latitude']:.1f},{r['longitude']:.1f})"
+        ax.text(lx, ly, lbl, ha="center", va="center", fontsize=6.8, fontweight="bold", color="#08306b", linespacing=1.02, path_effects=halo, zorder=6.0)
 
     # Towns
     for _, pr in basemap["places_df"].iterrows():

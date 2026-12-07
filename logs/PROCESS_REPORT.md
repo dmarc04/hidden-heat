@@ -205,3 +205,15 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - Denise's quota reading: ____
 - Denise's decision & reason: ____
 - Learning note: Pairing automated numeric reconciliation with visual map inspection catches cartographic overlaps that unit tests cannot see, while keeping the frozen prototype tag intact provides a permanent before/after audit trail.
+
+### 2026-12-06 19:52 PT · M2/M3 · Checkpoint · iter 1
+- Model: Gemini (Antigravity)
+- What & why: Completed Phase D reconciliation with zero EE calls: regenerated `docs/NATIVE_GRID_COMPARISON_v004.md` programmatically from frozen Phase A parity-checked `v003`/`v001` CSVs/Parquets with explicit `file :: column` provenance, corrected Phase C prose/chat discrepancies, reframed the ±1.0 °C STOP rule around uncorrected pooled shift-hour bias (+1.375 °C v003 vs +1.756 °C v004) with LOSO as the spatial transfer test, renamed all 23 v004 cells to `Nlat_Wlon` with a bit-exact `v003` C-ID crosswalk, added Sep 4–9 heat-wave residuals & §3395 cell-hours, created `docs/WBGT_ENGINE.md`, moved native-grid logic behind `hiddenheat run`, and added 5 new unit tests (CIMIS PST->PDT/DST, Salinas midsummer solar noon, thermofeel>=2.2 signature guard, golden v002 headline & unmet-rest tables).
+- Files / versions: `docs/NATIVE_GRID_COMPARISON_v004.md`, `docs/WBGT_ENGINE.md`, `docs/README.md`, `CHANGELOG.md`, `src/hiddenheat/cli.py`, `src/hiddenheat/run_native_v004.py`, `src/hiddenheat/fields/lookup.py`, `src/hiddenheat/weather/era5.py`, `src/hiddenheat/weather/cimis.py`, `src/hiddenheat/viz/maps.py`, `figures/*`, `tests/test_time_and_engine.py`, `tests/test_golden_v002.py`, `tests/test_native_grid.py`
+- Checks: `hiddenheat run` v004/v002 reproduction max|diff|=0.000e+00 across all 8 output files; v003<->v004 native pixel crosswalk max|dT|=0.000e+00 K; zero legacy cell_NN IDs in v004/v002; 20/20 unit tests PASS (0.37 s); maps visually inspected via read_file.
+- Errors -> fix: Phase C prose had uncited hand-typed numbers contradicting its own programmatic tables -> replaced all prose scalars with direct DataFrame interpolation and added explicit Reconciliation Note.
+- Performance: Full offline v004/v002 rerun via `hiddenheat run` ~11 s; 20/20 tests 0.37 s [TDD §8.1].
+- Usage proxy: turns 8 · tool calls 22 · files read 12 · cost class S
+- Denise's quota reading: ____
+- Denise's decision & reason: ____
+- Learning note: Never hand-type summary numbers in prose or chat—interpolate every narrative value directly from the verified CSVs so prose and tables can never drift apart, and always test the STOP rule on the uncorrected bias criterion it actually governs.

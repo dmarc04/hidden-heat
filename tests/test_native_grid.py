@@ -23,6 +23,7 @@ from hiddenheat.config import get_project_root
 from hiddenheat.fields.lookup import (
     assign_fields_to_native_cells,
     build_native_cell_polygon,
+    format_native_cell_id,
     native_era5land_pixel_center,
 )
 
@@ -35,6 +36,8 @@ class TestNativeGrid(unittest.TestCase):
         lat_c, lon_c = native_era5land_pixel_center(36.625619, -121.537889)
         self.assertAlmostEqual(lat_c, 36.6, places=6)
         self.assertAlmostEqual(lon_c, -121.5, places=6)
+        self.assertEqual(format_native_cell_id(lat_c, lon_c), "N36.6_W121.5")
+        self.assertEqual(format_native_cell_id(36.9, -121.8), "N36.9_W121.8")
 
         poly = build_native_cell_polygon(lat_c, lon_c)
         minx, miny, maxx, maxy = poly.bounds
