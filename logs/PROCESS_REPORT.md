@@ -247,3 +247,10 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - **Checks:** python -m unittest discover -s tests -v -> 28/28 PASS; all re-rendered maps visually verified; zero remaining 'high end' or prose first-person hits.
 - **Usage proxies:** ~21 tool calls, cost class M.
 
+
+## 2026-12-07 | Final Polish + Prototype Extras (v0.3.3) | Done
+- **What was done:** Polished all 8 maps (slide hours-only 10.5 pt semi-transparent boxes + #129-style leader labels, plain titles with version tags in footers, moderate work (300 W) / heavy work (415 W) terminology); built & tested 
+otebooks/hidden_heat_demo.ipynb (2.65 MB) + equirements-colab.txt + README Colab badge in a fresh clean-clone venv (69.4 s initial / 6.5 s warm, 23 pass / 5 local-output skip,   leaks); parameterized 	ools/gee_labeler/labeling_helper.js + README; wrote one-page docs/PIPELINE.md; replaced all 12 personal GEE project ID hits across PROJECT_STATE.md and rchive/prototype_outputs/ with <YOUR_GEE_PROJECT_ID> (  hits across 196 files); updated solar.py dt.day_of_year, README.md, CHANGELOG.md, PROJECT_STATE.md.
+- **Checks:** python -m unittest discover -s tests -v -> 28/28 PASS (0 skipped); privacy scan -> 0 hits across 196 tracked files + executed notebook.
+- **Usage proxies:** ~26 tool calls, cost class M.
+

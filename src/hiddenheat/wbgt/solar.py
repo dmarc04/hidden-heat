@@ -30,7 +30,7 @@ def compute_solar_zenith(
             - sza_deg: Solar zenith angle [degrees, 0 to 180].
     """
     t_eval = time_utc + pd.Timedelta(minutes=offset_minutes)
-    doy = t_eval.dt.dayofyear.to_numpy(dtype=float)
+    doy = t_eval.dt.day_of_year.to_numpy(dtype=float)
     hour_utc = t_eval.dt.hour.to_numpy(dtype=float) + t_eval.dt.minute.to_numpy(dtype=float) / 60.0
 
     # Solar declination angle (Spencer 1971)

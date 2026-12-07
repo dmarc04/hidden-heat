@@ -20,3 +20,4 @@ timestamp_pt,module,stage,iteration,model,turns,tool_calls,files_read,ee_tasks_s
 2026-12-07,Polish Pass,Pre-TDD polish + QA figure + 25/25 tests,14,M,Gemini,,
 2026-12-07,2023 Station + Maps,v0.3.1 station mode + Items 1-9 + 28/28 tests,24,M,Gemini,,
 2026-12-07,v0.3.2 Polish,Wording + registry (655 rows) + leader-line shared-scale maps,21,M,Gemini,,
+2026-12-07,v0.3.3 Final Polish,Maps + Colab notebook + GEE labeler + PIPELINE.md + privacy scan,26,M,Gemini,,

@@ -2,6 +2,17 @@
 
 All notable changes to **Hidden Heat** are documented in this file.
 
+## [0.3.3] - 2026-12-07 (Final Map Polish, Colab Demo, GEE Labeler, Pipeline Reference & Privacy Scan)
+
+### Added
+- **Colab demo notebook & compatible bounds (`notebooks/hidden_heat_demo.ipynb`, `requirements-colab.txt`):** Offline-first interactive demo (`2.65 MB`, executed cleanly in a fresh clean-clone venv: `69.4 s` initial install + run, `6.5 s` warm rerun; `23/23` offline unit tests PASS, `5` local-output tests skipped), `Open in Colab` badge in `README.md`, and optional `RUN_LIVE_GEE` cell with `google.colab.userdata` secret handling.
+- **One-page pipeline reference (`docs/PIPELINE.md`):** Built directly from `src/hiddenheat/` covering all 6 stages (`fields → weather → WBGT → correction/validation → rules → maps`) with modules, CLI commands, inputs, outputs, and Mermaid diagram.
+
+### Changed
+- **Map polish (`src/hiddenheat/viz/maps.py`, 8 re-rendered maps in `figures/`):** Slide versions now show hours-only cell labels (`10.5 pt`, semi-transparent boxes so fields stay visible) with `#129`-style leader-line station labels; titles use plain language only (version tags moved to footers); terminology standardized to `moderate work (300 W)` and `heavy work (415 W)` across maps and `README.md`.
+- **GEE hand-labeling tool (`tools/gee_labeler/labeling_helper.js`, `tools/gee_labeler/README.md`):** Parameterized `GEE_PROJECT_ID`, `AOI`, `YEAR`, `CLASSES`, and `EXPORT_NAME` at top of file with zero personal paths; documented independent labeling protocol, export format, and DWR pipeline status.
+- **Privacy scan & pandas 4 compatibility:** Replaced all 12 personal GEE project ID hits across `PROJECT_STATE.md` and `archive/prototype_outputs/` with `<YOUR_GEE_PROJECT_ID>` (`0` privacy hits across 196 tracked files and executed notebook outputs); updated `solar.py` `dt.dayofyear` → `dt.day_of_year`.
+
 ## [0.3.2] - 2026-12-07 (Wording, Provenance Registry, Leader-Line Maps & Shared REL 300 W Scale)
 
 ### Added

@@ -1,6 +1,6 @@
 # PROJECT_STATE (single source of progress: the agent reads this first every session)
 
-Last updated: 2026-12-07 02:02 PT by Denise / agent
+Last updated: 2026-12-07 04:14 PT by Denise / agent
 
 ## Module status
 | Module | Stage | Current version | Last checkpoint | Notes |
@@ -95,8 +95,9 @@ Last updated: 2026-12-07 02:02 PT by Denise / agent
 | `outputs/m1_fields/v006_2023/`, `outputs/m2_wbgt/v005_2023_grid/`, `outputs/m3_rules/v003_2023_grid/` | Step 4 (2023 grid) | **2023 season (May–Oct 2023; DWR 2023 crop map), Grid-Only (`Uncorrected`):** DWR 2023 Final `MAIN_CROP == 'T20'` (`1,538` fields, `6,754.86 ha` — cell-zone bands: `3,832.53 / 2,418.87 / 503.46 ha`, `15` active native cells, `95` borrowed = `517.91 ha`); ERA5-Land May–Oct 2023 (`4,416/4,416` hrs); grid-only headline (`0.7 / 9.3 / 16.1 / 4.9` hrs; on 2022 fields: `0.68 / 8.97 / 15.73 / 5.05` hrs) & unmet-rest tables; hottest 6-day spell `2023-10-03`–`2023-10-08`; 1-panel standard + slide maps with sea-mask hatching & `"How to read"` box | Approved (`3d87704`) + Polish Pass complete |
 | `outputs/m2_wbgt/v006_2023_station/`, `outputs/m3_rules/v004_2023_station/` | 2023 station | **2023 season (May–Oct 2023; DWR 2023 crop map), Station Mode:** 4 active CIMIS stations (`0` fallback bins, `min_n_wbgt = 19`); pooled uncorrected shift-hour WBGT bias **`+1.898 °C`** (`RMSE = 2.836 °C`, trips `±1.0 °C` STOP rule → correction applied); LOSO transfer `209 +0.388 / 129 −0.358 / 116 −0.048 / 214 +0.046 / pooled +0.002 °C`; Oct 3–8 corrected pooled residual `+0.622 °C` (vs. `v004` 2022 Sep 4–9 `+1.225 °C`); SR vs grid `REL 300 W` hrs: Coastal `[0.0, 0.7]`, Mid-Valley `[1.0, 9.3]`, Inland `[1.6, 16.1]`, Study `[0.5, 4.9]`; 2-panel standard + slide maps (shared `0–36 h` scale) | Approved (`b661af0`) + `v0.3.2` wording/maps/registry complete |
 | `docs/numbers_registry.csv`, `docs/worked_example_2022-09-06_1400.csv` | `v0.3.2` | **Provenance registry & worked example:** `655` output-derived numbers (`scripts/build_numbers_registry.py`); complete grid & station inputs + `thermofeel` `Tnwb`/`Tg`/`Ta` components for `2022-09-06 14:00 PDT` (`214 ↔ N36.6_W121.5`, `209 ↔ N36.9_W121.8`) | Verified (`28/28` unit tests PASS) |
+| `notebooks/hidden_heat_demo.ipynb`, `requirements-colab.txt`, `docs/PIPELINE.md`, `tools/gee_labeler/` | `v0.3.3` | **Colab demo, pipeline reference & GEE labeler:** Executed demo notebook (`2.65 MB`, clean-clone fresh-venv verified: `69.4 s` initial / `6.5 s` warm, `23` pass / `5` local-output skip, `0` leaks); one-page `docs/PIPELINE.md`; parameterized `tools/gee_labeler/labeling_helper.js` + README; 8 polished maps (slide hours-only `10.5 pt`, plain titles, `moderate work (300 W)` / `heavy work (415 W)`) | Verified (`28/28` local tests PASS, `0` privacy hits across 196 files) |
 | `docs/figures/qa_native_grid_stations_2022.png` | Polish Pass | **Half-cell fix QA figure:** 23 valid native ERA5-Land `0.1°` pixels (`Nlat_Wlon`), 4 sea-masked hatched pixels (all 4 hatched; 2 hold fields), 2022 DWR fields (direct vs borrowed), 4 CIMIS stations + containing-pixel centre links (`2.00–4.42 km`) | Visually verified; `28/28` unit tests PASS |
 
 ## Blockers / questions for Denise
-- **`v0.3.2` wording, leader-line maps, shared `0–36 h` REL 300 W scale, worked-example CSV, and 655-row numbers registry complete and committed locally (NO remote push); licenses confirmed (MIT code, CC BY 4.0 docs/figures); stopped for Denise's review.**
+- **`v0.3.3` final polish + prototype extras complete and committed locally (NO remote push); privacy scan 0 hits; 28/28 tests PASS; ready for Denise's push approval.**
 - **Deferred to post-approval:** shift-window `[6..14]`/`[8..16]` & DWR any-column sensitivity, PyWBGT Colab cross-check, and 2017–2025 scaling.
