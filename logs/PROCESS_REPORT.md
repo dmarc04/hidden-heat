@@ -182,3 +182,14 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - Denise's quota reading: ____ (from /usage or the desktop usage panel)
 - Denise's decision & reason: M3 calculations accepted; required common-day Fig 2b, REL 300 W map in km, season total unmet rest table, metric dictionary, and standalone zero-import reconciliation check.
 - Learning note: Conditioning multiple workload bars on a single common day set (the REL 415 W exceedance superset) prevents conditional-mean inversion, and checking outputs with an independent zero-import script separates true calculation bugs from harmless CSV display rounding.
+### 2026-12-06 19:01 PT · M2/M3 · Build · iter 1
+- Model: Gemini (Antigravity)
+- What & why: Restructured repo into installable `hiddenheat` package (Phase A, 0.000e+00 offline parity vs M2 v003/M3 v001) and executed Phase B native-grid ERA5-Land fix (M2 v004 / M3 v002) using exact crsTransform=[0.1,0,-180.05,0,-0.1,90.05], selecting all 23 valid 2022 pixels intersecting study_geom or containing DWR MAIN_CROP==T20 centroids, and logging 92 sea-masked-borrowed fields (471.31 ha).
+- Files / versions: `src/hiddenheat/`, `config/pajaro_salinas.yaml`, `outputs/m2_wbgt/v004/`, `outputs/m3_rules/v002/` (v003/v001 untouched)
+- Checks: Phase A parity PASS (max|diff|=0.000e+00 across 57,408 hourly rows & all M2/M3 tables); Station 214 native center (36.6,-121.5) PASS; M2 v004 STOP rule (+/-1.0 C) PASS in-sample (0.000 C) & LOSO (pooled +0.007 C, max station 0.847 C); M3 v002 independent REL 300 W reconciliation 14/14 MATCH.
+- Errors -> fix: init_ee() signature & build_study_area() 3-tuple unpack -> fixed in run_native_v004.py; get_niosh_thresholds key `rel_415_C` & pooled station_id==0 -> fixed cleanly.
+- Performance: 23 cells x 4,416 hrs = 101,568 hourly rows extracted from GEE in 13.5 s [TDD §8.1].
+- Usage proxy: turns 12 · tool calls 35 · files read 12 · cost class M
+- Denise's quota reading: ____
+- Denise's decision & reason: ____
+- Learning note: Calling Earth Engine `getRegion(..., 11132)` without the dataset's native affine `crsTransform` silently resamples onto a shifted pixel grid (-0.05 deg S, +0.05 deg E); passing exact `crs` and `crsTransform` guarantees bit-exact native pixels and brought every CIMIS station inside its true containing pixel and within the +/-1.0 C LOSO threshold.

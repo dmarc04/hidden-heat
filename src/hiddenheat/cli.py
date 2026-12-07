@@ -45,6 +45,17 @@ def run_cached_pipeline(
 
     out_dir.mkdir(parents=True, exist_ok=True)
     era5 = pd.read_parquet(era5_input_pq)
+    drop_corr = [
+        c for c in era5.columns
+        if c in {
+            "assigned_station_id", "assigned_station_name", "dist_to_assigned_station_km",
+            "dist_cell_to_station_km", "wbgt_offset_C", "temp_offset_C", "t2m_offset_C",
+            "offset_source", "used_fallback", "wbgt_rural_corrected_degC",
+            "temperature_2m_corrected_degC", "station_id",
+        } or c.endswith("_x") or c.endswith("_y")
+    ]
+    if drop_corr:
+        era5 = era5.drop(columns=drop_corr)
     era5["time_utc"] = pd.to_datetime(era5["time_utc"], utc=True)
     era5["time_local"] = era5["time_utc"].dt.tz_convert(tz_local)
     era5["month"] = era5["time_local"].dt.month
