@@ -14,3 +14,4 @@ timestamp_pt,module,stage,iteration,model,turns,tool_calls,files_read,ee_tasks_s
 2026-12-03 22:07,M3,Fast Track v001,1,Gemini 4,4,19,6,0,S,,,[TDD ยง5.1][TDD ยง7.3] M2 checkpoint approved; M3 v001 NIOSH vs IWC14+Cal/OSHA 3395 gap, 6/6 tests, Marina sensitivity, 2 figures
 2026-12-03 22:29,M3,Reconcile v001,2,Gemini 4,2,12,2,0,S,,,[TDD ยง7.2] Common-day Fig2b + REL 300 W km map + season unmet rest + metric dictionary + independent REL 300 W check
 2026-12-06 19:01,M2/M3,Restructure + Native-Grid v004/v002,1,Gemini,12,35,12,4,M,,,[TDD ง7.2] Phase A hiddenheat restructure (0.000e+00 offline parity) + Phase B native crsTransform ERA5-Land M2 v004 (23 valid cells, 4/4 stations containing, LOSO PASS <=0.85 C) + M3 v002
+2026-12-06 19:07,M2/M3,Phase C Report+Figures+Tests,1,Gemini,7,20,10,2,S,,,[TDD ง7.2] Before/after comparison docs/NATIVE_GRID_COMPARISON_v004.md, overlay + 4 redrawn basemap maps, CHANGELOG.md, 5 new native-grid & parity unit tests (15/15 OK)

@@ -23,12 +23,18 @@ def _plot_geom(ax, geom, crs: str, **kwargs) -> None:
 
 
 CITY_STYLE_STD = {
-    "Aptos":        (-900,  1100, "right", "bottom"),
-    "Watsonville":  (-1100, -900, "right", "top"),
-    "Moss Landing": (-1100,  200, "right", "center"),
-    "Castroville":  (-1100, -500, "right", "top"),
-    "Marina":       (-1100,  200, "right", "center"),
-    "Salinas":      (0,      850, "center", "bottom"),
+    "Aptos":        (-1700, -1400, "right", "top"),
+    "Watsonville":  (-2100,  1500, "right", "bottom"),
+    "Moss Landing": (-1100,   200, "right", "center"),
+    "Castroville":  (-1100,  -500, "right", "top"),
+    "Marina":       (-1100,   200, "right", "center"),
+    "Salinas":      (0,     -1300, "center", "top"),
+}
+
+CELL_LABEL_NUDGE = {
+    "cell_01": (0.0,  2100.0),
+    "cell_04": (0.0, -2100.0),
+    "cell_12": (0.0,  2300.0),
 }
 
 
@@ -139,11 +145,10 @@ def render_exceedance_basemap(
             # Keep label inside map frame if cell extends slightly past frame edge
             lx = float(np.clip(c.x, xmin + 3200, xmax - 3200))
             ly = float(np.clip(c.y, ymin + 3200, ymax - 3200))
-            # Nudge away from any city dot within 2.8 km
-            for px, py in city_pts:
-                if np.hypot(lx - px, ly - py) < 2800.0:
-                    ly += 2100.0 if ly >= py else -2100.0
-                    break
+            if str(r["cell_id"]) in CELL_LABEL_NUDGE:
+                ndx, ndy = CELL_LABEL_NUDGE[str(r["cell_id"])]
+                lx += ndx
+                ly += ndy
             short_id = r["cell_id"].replace("cell_", "C")
             if r["has_strawberries"]:
                 hrs = int(round(r[col]))
@@ -308,6 +313,10 @@ def render_grid_overlay_v003_vs_v004(
         c = r.geometry.centroid
         lx = float(np.clip(c.x, xmin + 2600, xmax - 2600))
         ly = float(np.clip(c.y, ymin + 2600, ymax - 2600))
+        if str(r["cell_id"]) in CELL_LABEL_NUDGE:
+            ndx, ndy = CELL_LABEL_NUDGE[str(r["cell_id"])]
+            lx += ndx
+            ly += ndy
         cid = r["cell_id"].replace("cell_", "N")
         ax.text(lx, ly, f"{cid}\n({r['latitude']:.1f},{r['longitude']:.1f})", ha="center", va="center", fontsize=6.4, fontweight="bold", color="#08306b", path_effects=halo, zorder=6.0)
 

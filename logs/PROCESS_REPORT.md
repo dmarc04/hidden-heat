@@ -193,3 +193,15 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - Denise's quota reading: ____
 - Denise's decision & reason: ____
 - Learning note: Calling Earth Engine `getRegion(..., 11132)` without the dataset's native affine `crsTransform` silently resamples onto a shifted pixel grid (-0.05 deg S, +0.05 deg E); passing exact `crs` and `crsTransform` guarantees bit-exact native pixels and brought every CIMIS station inside its true containing pixel and within the +/-1.0 C LOSO threshold.
+
+### 2026-12-06 19:07 PT · M2/M3 · Checkpoint · iter 1
+- Model: Gemini (Antigravity)
+- What & why: Generated Phase C before/after comparison report (`docs/NATIVE_GRID_COMPARISON_v004.md`), `v003`-vs-`v004` grid overlay figure, 4 redrawn `M3 v002` basemap maps with sea-masked-borrowed coastal fields marked, updated `CHANGELOG.md`, and added 5 new unit tests covering native ERA5-Land pixel centers (including Station 214 -> (36.6,-121.5)), valid-vs-sea-masked field assignment, and offline WBGT/rules parity.
+- Files / versions: `docs/NATIVE_GRID_COMPARISON_v004.md`, `CHANGELOG.md`, `figures/v003_vs_v004_grid_overlay.png`, `figures/m3_v002_*`, `figures/m2_v004_*`, `src/hiddenheat/viz/maps.py`, `tests/test_native_grid.py`, `tests/test_parity.py`
+- Checks: 15/15 unit tests PASS (0.40 s); visual inspection via read_file PASS after polishing Aptos/Watsonville/Salinas label offsets; frozen v003/v001 outputs untouched.
+- Errors -> fix: Town/cell label collisions on Aptos/Watsonville/Salinas -> added explicit `CELL_LABEL_NUDGE` and updated `CITY_STYLE_STD` in `maps.py`.
+- Performance: 5 high-DPI vector basemaps rendered offline in ~18 s; unit test suite 0.40 s [TDD §8.1].
+- Usage proxy: turns 7 · tool calls 20 · files read 10 · cost class S
+- Denise's quota reading: ____
+- Denise's decision & reason: ____
+- Learning note: Pairing automated numeric reconciliation with visual map inspection catches cartographic overlaps that unit tests cannot see, while keeping the frozen prototype tag intact provides a permanent before/after audit trail.

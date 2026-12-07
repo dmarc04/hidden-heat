@@ -2,20 +2,26 @@
 
 All notable changes to **Hidden Heat** are documented in this file.
 
-## [0.2.0] - 2026-12-06 (Restructure & Native-Grid Fix)
+## [0.2.0] - 2026-12-06 (Package Restructure & Native ERA5-Land Grid Fix)
 
 ### Added
-- Installable Python package `src/hiddenheat/` (`fields`, `weather`, `wbgt`, `correct`, `rules`, `viz`) with CLI entrypoint `hiddenheat run --year YYYY --mode grid|station`.
+- Installable Python package `src/hiddenheat/` (`fields`, `weather`, `wbgt`, `correct`, `rules`, `viz`, `run_native_v004`) with CLI entrypoint `hiddenheat run --year YYYY --mode grid|station`.
 - Region-parameterized configuration at `config/pajaro_salinas.yaml` (adds `time.year`, `fields.field_definition`, and `datasets.era5_land.native_transform`; removes hard-coded personal `GEE_PROJECT_ID`).
 - `LICENSE` (MIT for code), `ATTRIBUTIONS.md` (third-party data/software terms & CC BY 4.0 notice), `pyproject.toml`, `data/sample/`, `figures/`, and `archive/`.
-- Offline parity verification gate confirming verbatim parity between the restructured package and frozen `M2 v003` / `M3 v001` outputs prior to native-grid extraction.
+- Offline parity verification gate (`Phase A`) confirming bit-exact parity (`max|diff| = 0.000e+00` across all 57,408 hourly rows and every M2/M3 CSV) between the restructured package and frozen `M2 v003` / `M3 v001` outputs prior to native-grid extraction.
+- Native-grid comparison report ([docs/NATIVE_GRID_COMPARISON_v004.md](docs/NATIVE_GRID_COMPARISON_v004.md)), `v003`-vs-`v004` grid overlay figure, and redrawn M3 `v002` basemap figures marking sea-masked-borrowed coastal fields.
+- Unit tests for native ERA5-Land pixel centers (including Station `214` → `(36.6, -121.5)`), valid-vs-sea-masked field assignment (`tests/test_native_grid.py`), and offline WBGT/rules parity (`tests/test_parity.py`).
+
+### Fixed (`M2 v004` / `M3 v002`; frozen `v003` / `v001` untouched)
+- **Eliminated half-cell ERA5-Land resampling shift (`preview_pipeline.py:120`):** The frozen prototype called `ImageCollection.getRegion(cells_geom, 11132)` without the dataset's native affine transform, silently shifting extracted cell coordinates by **`−0.05°` south and `+0.05°` east** (`~7.1 km` SE). `src/hiddenheat/weather/era5.py` now extracts `ECMWF/ERA5_LAND/HOURLY` strictly at native `crs="EPSG:4326"` and `crsTransform=[0.1, 0, -180.05, 0, -0.1, 90.05]` (`max_lat_err < 1e-4`, `max_lon_err < 1e-4`), building cell polygons directly from native `±0.05°` pixel edges.
+- **Fixed incomplete cell-selection rule (`preview_pipeline.py:53`):** The frozen prototype's `clip(study_geom).sample(region=study_geom, scale=11132)` dropped valid border cells whose centers lay just outside `study_geom` (including Station `214`'s containing cell `(36.6, -121.5)`). `v004` selects all **23 valid native 0.1° pixels** (`14` active with strawberries, `9` with `0 ha`) intersecting `study_geom` or containing any DWR `MAIN_CROP == 'T20'` field centroid.
+- **Explicit containing-pixel assignment & sea-masked coastal fallback:** Fields are assigned to the native pixel containing their centroid (`1,367` fields, `5,755.98 ha`, `92.4%`); fields inside genuinely sea-masked ERA5-Land coastal pixels (`(36.9, -121.9)` and `(36.8, -121.8)`: `92` fields, `471.31 ha`, `7.6%`) borrow from the nearest valid native pixel (`EPSG:3310`), logged in `sea_masked_borrowed_fields_log_2022.csv` and distinctly marked on `M3 v002` maps.
+- **Improved station pairing & LOSO validation:** All 4 active CIMIS stations (`209`, `129`, `116`, `214`) now pair to their true containing native pixel (`2.00–4.42 km` from center). Uncorrected pooled shift-hour WBGT bias drops from `+2.201 °C` (`v003`) to **`+1.756 °C`** (`v004`), and **every individual station now passes the `±1.0 °C` STOP rule in both in-sample (`0.000 °C`) and LOSO validation** (`pooled +0.007 °C`, max per-station `0.847 °C` vs `1.158 °C` in `v003`).
 
 ### Changed
 - Renamed WBGT wrapper module to `src/hiddenheat/wbgt/engine.py` (wrapping `thermofeel.liljegren.wbgt`).
-- Moved `GEE_PROJECT_ID` out of tracked source code and YAML config into `.env` (user-supplied).
+- Moved `GEE_PROJECT_ID` out of tracked code and YAML config into `.env` (user-supplied).
 - Ignored `outputs/` in `.gitignore` while preserving presentation figures in `figures/` and prototype CSV/JSON/MD provenance in `archive/prototype_outputs/`.
-
-*(Native-grid `M2 v004` / `M3 v002` fix details appended upon Phase B/C completion.)*
 
 ## [0.1.0] - 2026-12-04 (`presentation-2026-12-04` freeze)
 
