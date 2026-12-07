@@ -235,3 +235,9 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - **Checks:** python -m unittest discover -s tests -v -> 25/25 PASS; QA & 2023 maps visually verified.
 - **Usage proxies:** ~14 tool calls (across compaction), cost class M.
 
+
+## 2026-12-07 | 2023 Station Mode, Guards & Self-Explanatory Maps (v0.3.1) | Done
+- **What was done:** Applied cli.py config_name merge fix, removed alidate.py 003 default, updated config 	ime.years_supported to [2022, 2023] with clear ValueError for unwired years; proved 2022 --mode station bit-exact parity (+1.756 C, LOSO,  .00/7.29/5.42/3.22); ran 2023 --mode station into 006_2023_station / 004_2023_station (+1.898 C uncorrected bias, LOSO within +/-0.4 C, Oct 3-8 residual +0.622 C, SR vs grid REL 300 W [0.0, 0.7] / [1.0, 9.3] / [1.6, 16.1] / [0.5, 4.9]); audited band definitions (cell-zone 3,832.53/2,418.87/503.46 = 56.74% coastal in M3 everywhere), station edge distances, ERA5-Land sea mask (wc_v200 <=0.438 masked vs >=0.612 valid) + borrowing rule, and Sep 6 2022 14:00 PDT worked example; updated all standard + slide maps with sea-mask hatching, CIMIS stars, plain titles, and 'How to read this map' boxes; updated README.md, PROJECT_STATE.md, CHANGELOG.md.
+- **Checks:** python -m unittest discover -s tests -v -> 28/28 PASS; all standard + slide + QA maps visually verified.
+- **Usage proxies:** ~24 tool calls, cost class M.
+

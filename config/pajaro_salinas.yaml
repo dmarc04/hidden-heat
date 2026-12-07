@@ -22,7 +22,7 @@ study_area:
 
 time:
   year: 2022                                    # CLI --year YYYY overrides this value
-  years_supported: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  years_supported: [2022, 2023]                 # Wired & tested; add 2019–2021 URL to fields.dwr_rest_urls to enable (untested)
   prototype_year: 2022                          # kept for backward compatibility with prototype helpers
   season_start: "05-01"                         # TDD §1.3 (May–Oct)
   season_end: "10-31"

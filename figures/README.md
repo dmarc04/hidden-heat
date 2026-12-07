@@ -16,4 +16,6 @@ Curated figures exported from Hidden Heat (licensed under CC BY 4.0; underlying 
   - `m3_v002_rest_common_days.png`
 - **2023 season (May–Oct 2023; DWR 2023 crop map) — Grid-Only (`M2 v005 / M3 v003` — Uncorrected):**
   - `m3_2023_grid_rel300_exceedance_map_basemap.png` (+ `_slide.png`)
+- **2023 season (May–Oct 2023; DWR 2023 crop map) — Station Mode (`M2 v006 / M3 v004` — Adjusted vs. Raw Grid):**
+  - `m3_2023_station_rel300_exceedance_map_basemap.png` (+ `_slide.png`)
 - `claude/` — Directory reserved for external diagram / slide-companion graphics.

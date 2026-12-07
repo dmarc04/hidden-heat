@@ -46,7 +46,7 @@ def run_insample_and_loso_validation(
     year: int,
     shift_hours: List[int],
     thresholds: Dict[str, float],
-    mode_prefix: str = "v003",
+    mode_prefix: str,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Evaluate uncorrected, in-sample corrected, and LOSO corrected shift-hour WBGT & T2m."""
     to_3310 = Transformer.from_crs("EPSG:4326", crs, always_xy=True)

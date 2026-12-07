@@ -51,9 +51,11 @@ def get_dwr_rest_url(year: int, cfg: Dict[str, Any]) -> str:
     urls = cfg.get("fields", {}).get("dwr_rest_urls", {})
     url = urls.get(int(year)) or urls.get(str(year))
     if not url:
-        raise KeyError(
-            f"No DWR Final REST URL configured for year {year} in config['fields']['dwr_rest_urls']. "
-            f"Configured years: {sorted(urls.keys())}"
+        wired = sorted(int(k) for k in urls.keys())
+        raise ValueError(
+            f"Year {year} is not wired in config['fields']['dwr_rest_urls'] (wired and tested: {wired}). "
+            "DWR MAIN_CROP also exists for 2019–2021 — add the year's REST URL to config "
+            "fields.dwr_rest_urls (and time.years_supported) to enable (untested)."
         )
     return str(url)
 

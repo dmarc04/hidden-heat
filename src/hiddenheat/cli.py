@@ -201,8 +201,10 @@ def run_cached_pipeline(
             active_meta = pair_stations_to_native_cells(active_meta, cells_df, crs)
             active_meta.to_csv(m2_out / f"cimis_station_metadata_native_{year}.csv", index=False)
 
-        cimis_season = cimis_full[cimis_full["in_season_may_oct"]].merge(
-            active_meta[["station_id", "config_name", "latitude", "longitude", "distance_to_coast_km", "zone", "paired_cell_id", "dist_to_cell_km"]],
+        meta_cols = ["station_id", "config_name", "latitude", "longitude", "distance_to_coast_km", "zone", "paired_cell_id", "dist_to_cell_km"]
+        overlap = [c for c in meta_cols if c != "station_id" and c in cimis_full.columns]
+        cimis_season = cimis_full[cimis_full["in_season_may_oct"]].drop(columns=overlap).merge(
+            active_meta[meta_cols],
             on="station_id",
             how="inner",
         )
@@ -337,6 +339,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     root = get_project_root()
 
     if args.command == "run":
+        supported_years = [int(y) for y in cfg.get("time", {}).get("years_supported", [])]
+        if supported_years and int(args.year) not in supported_years:
+            raise ValueError(
+                f"Year {args.year} is not wired in config (wired and tested: {sorted(supported_years)}). "
+                "DWR MAIN_CROP also exists for 2019–2021 — add the year's REST URL to config "
+                "fields.dwr_rest_urls and time.years_supported to enable (untested)."
+            )
         region = cfg.get("project", {}).get("region_id", "pajaro_salinas")
         out_dir = Path(args.out_dir) if args.out_dir else root / "outputs" / region / str(args.year) / args.mode
         m3_out_dir = Path(args.m3_out_dir) if args.m3_out_dir else None

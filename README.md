@@ -70,6 +70,7 @@ Requires an Earth Engine account and a Google Cloud project registered for Earth
 | **Station mode (`--mode station`)** | `hiddenheat run --year 2022 --mode station` | Earth Engine + `CIMIS_APPKEY` in `.env` | Produces dual estimates: station-referenced (primary, bias-corrected to CIMIS) and uncorrected grid. |
 | **Grid mode (`--mode grid`)** | `hiddenheat run --year 2023 --mode grid` | Earth Engine only (no CIMIS key needed) | Uncorrected (grid-only) — warm end of the range (`+1.76 °C` pooled shift-hour bias vs CIMIS stations in 2022). |
 
+- **Supported Years:** Wired and tested: **2022, 2023** (`time.years_supported: [2022, 2023]`). DWR `MAIN_CROP` also exists for **2019–2021** — add the year's REST URL to `config/pajaro_salinas.yaml` (`fields.dwr_rest_urls` and `time.years_supported`) to enable (untested). Requesting an unwired year raises a clear `ValueError` rather than `KeyError`.
 - **`--live-gee`:** Fetches CA DWR Final strawberry fields via ArcGIS REST (when no local GeoParquet is present) and extracts monthly `ECMWF/ERA5_LAND/HOURLY` directly from Earth Engine at native `crsTransform` with pre-month image-count and band availability checks. Without `--live-gee`, `hiddenheat run` executes offline against cached inputs (defaulting to `outputs/m2_wbgt/v004/`).
 
 Run the unit test suite:
@@ -85,7 +86,23 @@ python -m unittest discover -s tests -v
 - **Fields (Module 1 — Main vs. Cycling Crop):** A field counts as strawberry when DWR's main crop is strawberries (`MAIN_CROP == 'T20'`): **1,459 fields, 6,227 ha** in 2022 (F1 = 0.869 [0.808, 0.922] on 183 blind NAIP test labels). Counting a field if strawberries appear in any crop slot (fields cycling in and out of strawberries) gives **2,056 fields, 9,968 ha** — kept as an upper-bound sensitivity (`field_definition: any_col_t20`).
 - **AlphaEarth & CDL Fallback:** AlphaEarth satellite embeddings were benchmarked for field mapping (F1 = 0.654) and retired (see [docs/M1_ALPHAEARTH_METHOD.md](docs/M1_ALPHAEARTH_METHOD.md)). They are annual summaries, so a field rotated mid-year blends both crops. USDA CDL is the suggested fallback outside California (not implemented).
 - **Weather & WBGT Engine (Module 2):** Hourly `ECMWF/ERA5_LAND/HOURLY` (May 1–Oct 31, 4,416 hours) extracted month-by-month at native `crsTransform` with pre-month availability checks, mid-hour (`t − 30 min`) Erbs (1982) diffuse/direct decomposition, and EPA ISC3 rural wind-height scaling (`10 m → 2 m`, 0.13 m/s floor). *(For larger study areas or multi-year runs, Earth Engine batch export via `toAsset` is the recommended scaling route.)* WBGT uses `thermofeel.liljegren.wbgt` from `thermofeel 2.2.0` — an internal function, pinned exactly; a test checks the version and 7-argument signature. See [docs/WBGT_ENGINE.md](docs/WBGT_ENGINE.md), [docs/WBGT_PROVENANCE.md](docs/WBGT_PROVENANCE.md), and [CHANGELOG.md](CHANGELOG.md).
+- **Distance-Band Definition (Cell Zone vs. Field Centroid):** All Module 3 exposure and rest-gap summaries (`band_summary_m3_*.csv`, `presentation_headline_table_*.csv`, `season_total_unmet_rest_*.csv`) group strawberry hectares by the distance band (`Coastal <10 km`, `Mid-Valley 10–20 km`, `Inland >=20 km` from the ESA WorldCover v200 open-ocean shoreline) of each field's **assigned native ERA5-Land `0.1°` pixel centre** (`strawberry_ha_per_native_cell_*.csv :: zone`), because weather and exceedance hours are defined at the pixel level. (By contrast, the standalone Module 1 field-inventory summary `dwr_main_2022_area_by_band_and_county.csv` classifies each field polygon by its own centroid distance to the shoreline.)
 - **Regulatory Rest-Gap Engine (Module 3):** Evaluates 06:00–15:00 PDT shifts (hour-ending 07:00–15:00, 9 h) under NIOSH (2016) REL/RAL time-weighted average work/rest equations versus Cal/OSHA Title 8 §3395 (≥ 95 °F / 35.0 °C trigger: +10 min net / +5 min nominal per 2 h) plus IWC Order 14 baseline breaks (20 min).
+
+---
+
+## How to Read the Maps
+
+### Single-Panel Raw Grid Maps (e.g., 2023 Grid-Only)
+- Each square = one ERA5-Land weather pixel (~9 × 11 km). Colour = hours over the NIOSH moderate-work limit (WBGT ≥ 28.2 °C), 7 am–3 pm, May–Oct.
+- Hatched blue squares: no weather data — ERA5-Land treats these pixels as mostly water. Blue fields there use the nearest land pixel's weather.
+- Raw grid, not adjusted to ground stations: in 2022 it ran ~1.8 °C warmer than CIMIS stations (and ~1.9 °C warmer in 2023), so read these hours as the high end.
+- Small-acreage cells carry little weight — check the `ha` label.
+
+### Two-Panel Comparison Maps (Station-Adjusted vs. Raw Grid)
+- **Adjusted panel (`Adjusted to ground stations (station-referenced)`):** Each pixel is shifted by its nearest CIMIS station's typical grid-minus-station gap for that month and hour (e.g., `+0.2 to +2.5 °C` on September 14:00 afternoons in 2022; `+1.0 to +1.7 °C` in 2023). This fixes the grid's average error, not extremes. Red stars mark the four active CIMIS stations.
+- **Read the two panels as a range:** adjusted = lower end, raw grid = high end.
+- **Hatched blue:** no weather data (mostly water); blue fields use the nearest land pixel.
 
 ---
 

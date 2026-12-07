@@ -2,6 +2,18 @@
 
 All notable changes to **Hidden Heat** are documented in this file.
 
+## [0.3.1] - 2026-12-07 (2023 Station Mode, Guards & Self-Explanatory Maps)
+
+### Added
+- **2023 season (May–Oct 2023; DWR 2023 crop map) station mode (`outputs/m2_wbgt/v006_2023_station/`, `outputs/m3_rules/v004_2023_station/`):** Pooled uncorrected shift-hour WBGT bias `+1.898 °C` (`RMSE = 2.836 °C`, trips `±1.0 °C` STOP rule → correction applied); LOSO transfer bias within `±0.4 °C` at every station (`209 +0.388`, `129 −0.358`, `116 −0.048`, `214 +0.046`, pooled `+0.002 °C`); Oct 3–8 hottest-spell pooled corrected residual `+0.622 °C`; station-referenced vs raw-grid `REL 300 W` exceedance hours (`Coastal [0.0, 0.7]`, `Mid-Valley [1.0, 9.3]`, `Inland [1.6, 16.1]`, `Study [0.5, 4.9]`); independent REL 300 W reconciliation `14/14 MATCH`.
+- **Self-explanatory maps (`src/hiddenheat/viz/maps.py`, `figures/`):** Added sea-mask hatching (`n = 4`), labelled CIMIS station stars on adjusted panels, plain-language panel titles (`Adjusted to ground stations (station-referenced)` / `Raw grid — high end (uncorrected)`), and `"How to read this map"` boxes (standard + 2-line `>= 14 pt` slide) across 2022 `v002` (`REL 300 W`, `REL 415 W`), 2023 grid-only (`REL 300 W`), and 2023 station-mode (`REL 300 W`) maps; updated QA figure legend and added `"How to read the maps"` + band-definition sections to `README.md`.
+- **Unit tests (`tests/test_station_parity_and_guards.py`):** Added 2022 `--mode station` exact parity guard (including pre-existing `config_name` column), unwired-year `ValueError` check, and required `mode_prefix` check (`28/28` tests passing).
+
+### Fixed
+- **`cli.py` `config_name` merge collision:** Drop overlapping station metadata columns from `cimis_full` before merging with `active_meta` in `run_cached_pipeline` (verified exact parity on 2022 `v004`/`v002`).
+- **`validate.py` required `mode_prefix`:** Removed legacy `"v003"` default from `run_insample_and_loso_validation`.
+- **Wired years guardrail:** Updated `config/pajaro_salinas.yaml` `time.years_supported` to `[2022, 2023]` and made unwired years raise a clear `ValueError` (not `KeyError`) in `dwr.py` and `cli.py`.
+
 ## [0.3.0] - 2026-12-07 (2023 Season Grid-Only Run & Pre-TDD Polish Pass)
 
 ### Added
