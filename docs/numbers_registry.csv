@@ -1,0 +1,656 @@
+key,value,unit,decimals,source_file,column,row_filter
+niosh_rel_300w_C,28.21,degC,2,config/pajaro_salinas.yaml,module3_rules.workloads_W / metabolic_rest_W,56.7 - 11.5*log10(300)
+niosh_ral_300w_C,24.97,degC,2,config/pajaro_salinas.yaml,module3_rules.workloads_W / metabolic_rest_W,59.9 - 14.1*log10(300)
+niosh_rel_415w_C,26.59,degC,2,config/pajaro_salinas.yaml,module3_rules.workloads_W / metabolic_rest_W,56.7 - 11.5*log10(415)
+niosh_ral_415w_C,22.99,degC,2,config/pajaro_salinas.yaml,module3_rules.workloads_W / metabolic_rest_W,59.9 - 14.1*log10(415)
+niosh_rel_115w_rest_C,33.0,degC,2,config/pajaro_salinas.yaml,module3_rules.workloads_W / metabolic_rest_W,56.7 - 11.5*log10(115)
+niosh_ral_115w_rest_C,30.84,degC,2,config/pajaro_salinas.yaml,module3_rules.workloads_W / metabolic_rest_W,59.9 - 14.1*log10(115)
+calosha_3395_trigger_C,35.0,degC,1,config/pajaro_salinas.yaml,module3_rules.baseline_rule_3395.trigger_air_temp_C,config
+iwc_order14_baseline_rest_min,20.0,min/day,0,config/pajaro_salinas.yaml,module3_rules.baseline_rest_iwc_order_14.daily_minutes_9h_shift,config
+fields_2022_count_total,1459.0,fields,0,outputs/m2_wbgt/v004/dwr_fields_with_native_cell_v004.geoparquet,field_id,all MAIN_CROP==T20
+fields_2022_ha_total,6227.29,ha,2,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,strawberry_ha,all cells
+fields_2022_active_cells,14.0,cells,0,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,cell_id,strawberry_ha>0
+fields_2022_borrowed_count,92.0,fields,0,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,borrowed_field_count,all cells
+fields_2022_borrowed_ha,471.3,ha,2,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,borrowed_ha,all cells
+fields_2022_cellzone_coastal_ha,3348.43,ha,2,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,strawberry_ha,zone==coastal
+fields_2022_cellzone_coastal_pct,53.77,pct,2,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,strawberry_ha,zone==coastal / total
+fields_2022_cellzone_mid_valley_ha,2380.38,ha,2,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,strawberry_ha,zone==mid_valley
+fields_2022_cellzone_mid_valley_pct,38.22,pct,2,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,strawberry_ha,zone==mid_valley / total
+fields_2022_cellzone_inland_ha,498.48,ha,2,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,strawberry_ha,zone==inland
+fields_2022_cellzone_inland_pct,8.0,pct,2,outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,strawberry_ha,zone==inland / total
+fields_2023_count_total,1538.0,fields,0,outputs/m2_wbgt/v005_2023_grid/dwr_fields_with_native_cell_2023.geoparquet,field_id,all MAIN_CROP==T20
+fields_2023_ha_total,6754.86,ha,2,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,strawberry_ha,all cells
+fields_2023_active_cells,15.0,cells,0,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,cell_id,strawberry_ha>0
+fields_2023_borrowed_count,95.0,fields,0,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,borrowed_field_count,all cells
+fields_2023_borrowed_ha,517.91,ha,2,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,borrowed_ha,all cells
+fields_2023_cellzone_coastal_ha,3832.53,ha,2,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,strawberry_ha,zone==coastal
+fields_2023_cellzone_coastal_pct,56.74,pct,2,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,strawberry_ha,zone==coastal / total
+fields_2023_cellzone_mid_valley_ha,2418.87,ha,2,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,strawberry_ha,zone==mid_valley
+fields_2023_cellzone_mid_valley_pct,35.81,pct,2,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,strawberry_ha,zone==mid_valley / total
+fields_2023_cellzone_inland_ha,503.46,ha,2,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,strawberry_ha,zone==inland
+fields_2023_cellzone_inland_pct,7.45,pct,2,outputs/m2_wbgt/v005_2023_grid/strawberry_ha_per_native_cell_2023.csv,strawberry_ha,zone==inland / total
+fields_2022_anycol_count,2056.0,fields,0,outputs/m1_fields/v004/m1_fields_dwr_2022.geoparquet,geometry,any crop col == T20
+fields_2022_anycol_ha,9967.82,ha,2,outputs/m1_fields/v004/m1_fields_dwr_2022.geoparquet,geometry.area,any crop col == T20
+fields_2022_centroid_coastal_ha,3193.64,ha,2,outputs/m1_fields/v005/dwr_main_2022_area_by_band_and_county.csv,dwr_main_ha,region==Coastal (<10 km)
+fields_2022_centroid_mid_valley_ha,2342.26,ha,2,outputs/m1_fields/v005/dwr_main_2022_area_by_band_and_county.csv,dwr_main_ha,region==Mid-Valley (10-20 km)
+fields_2022_centroid_inland_ha,691.39,ha,2,outputs/m1_fields/v005/dwr_main_2022_area_by_band_and_county.csv,dwr_main_ha,region==Inland (>=20 km)
+m3_2022_v002_station_referenced_coastal_rel_300_exc_hrs,0.0,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==coastal & limit_key==rel_300
+m3_2022_v002_station_referenced_coastal_rel_300_exc_days,0.0,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==coastal & limit_key==rel_300
+m3_2022_v002_station_referenced_coastal_3395_days,0.0,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_3395_trigger_days,estimate==station_referenced & group_id==coastal & limit_key==rel_300
+m3_2022_v002_station_referenced_coastal_rel300_exc_day_gap_min,0.0,min/day,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,exceed_day_mean_headline_gap_min,estimate==station_referenced & group_id==coastal & limit_key==rel_300
+m3_2022_v002_station_referenced_coastal_ral_300_exc_hrs,13.6,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==coastal & limit_key==ral_300
+m3_2022_v002_station_referenced_coastal_ral_300_exc_days,4.5,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==coastal & limit_key==ral_300
+m3_2022_v002_station_referenced_coastal_rel_415_exc_hrs,4.0,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==coastal & limit_key==rel_415
+m3_2022_v002_station_referenced_coastal_rel_415_exc_days,1.3,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==coastal & limit_key==rel_415
+m3_2022_v002_station_referenced_coastal_ral_415_exc_hrs,56.8,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==coastal & limit_key==ral_415
+m3_2022_v002_station_referenced_coastal_ral_415_exc_days,13.6,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==coastal & limit_key==ral_415
+m3_2022_v002_station_referenced_mid_valley_rel_300_exc_hrs,7.3,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==mid_valley & limit_key==rel_300
+m3_2022_v002_station_referenced_mid_valley_rel_300_exc_days,3.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==mid_valley & limit_key==rel_300
+m3_2022_v002_station_referenced_mid_valley_3395_days,0.3,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_3395_trigger_days,estimate==station_referenced & group_id==mid_valley & limit_key==rel_300
+m3_2022_v002_station_referenced_mid_valley_rel300_exc_day_gap_min,23.7,min/day,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,exceed_day_mean_headline_gap_min,estimate==station_referenced & group_id==mid_valley & limit_key==rel_300
+m3_2022_v002_station_referenced_mid_valley_ral_300_exc_hrs,54.4,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==mid_valley & limit_key==ral_300
+m3_2022_v002_station_referenced_mid_valley_ral_300_exc_days,14.5,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==mid_valley & limit_key==ral_300
+m3_2022_v002_station_referenced_mid_valley_rel_415_exc_hrs,19.6,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==mid_valley & limit_key==rel_415
+m3_2022_v002_station_referenced_mid_valley_rel_415_exc_days,5.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==mid_valley & limit_key==rel_415
+m3_2022_v002_station_referenced_mid_valley_ral_415_exc_hrs,147.7,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==mid_valley & limit_key==ral_415
+m3_2022_v002_station_referenced_mid_valley_ral_415_exc_days,39.8,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==mid_valley & limit_key==ral_415
+m3_2022_v002_station_referenced_inland_rel_300_exc_hrs,5.4,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==inland & limit_key==rel_300
+m3_2022_v002_station_referenced_inland_rel_300_exc_days,2.0,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==inland & limit_key==rel_300
+m3_2022_v002_station_referenced_inland_3395_days,1.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_3395_trigger_days,estimate==station_referenced & group_id==inland & limit_key==rel_300
+m3_2022_v002_station_referenced_inland_rel300_exc_day_gap_min,27.4,min/day,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,exceed_day_mean_headline_gap_min,estimate==station_referenced & group_id==inland & limit_key==rel_300
+m3_2022_v002_station_referenced_inland_ral_300_exc_hrs,43.3,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==inland & limit_key==ral_300
+m3_2022_v002_station_referenced_inland_ral_300_exc_days,10.8,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==inland & limit_key==ral_300
+m3_2022_v002_station_referenced_inland_rel_415_exc_hrs,20.5,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==inland & limit_key==rel_415
+m3_2022_v002_station_referenced_inland_rel_415_exc_days,5.3,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==inland & limit_key==rel_415
+m3_2022_v002_station_referenced_inland_ral_415_exc_hrs,122.0,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==inland & limit_key==ral_415
+m3_2022_v002_station_referenced_inland_ral_415_exc_days,33.6,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==inland & limit_key==ral_415
+m3_2022_v002_station_referenced_all_study_area_rel_300_exc_hrs,3.2,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==all_study_area & limit_key==rel_300
+m3_2022_v002_station_referenced_all_study_area_rel_300_exc_days,1.4,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==all_study_area & limit_key==rel_300
+m3_2022_v002_station_referenced_all_study_area_3395_days,0.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_3395_trigger_days,estimate==station_referenced & group_id==all_study_area & limit_key==rel_300
+m3_2022_v002_station_referenced_all_study_area_rel300_exc_day_gap_min,24.2,min/day,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,exceed_day_mean_headline_gap_min,estimate==station_referenced & group_id==all_study_area & limit_key==rel_300
+m3_2022_v002_station_referenced_all_study_area_ral_300_exc_hrs,31.6,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==all_study_area & limit_key==ral_300
+m3_2022_v002_station_referenced_all_study_area_ral_300_exc_days,8.8,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==all_study_area & limit_key==ral_300
+m3_2022_v002_station_referenced_all_study_area_rel_415_exc_hrs,11.3,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==all_study_area & limit_key==rel_415
+m3_2022_v002_station_referenced_all_study_area_rel_415_exc_days,3.1,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==all_study_area & limit_key==rel_415
+m3_2022_v002_station_referenced_all_study_area_ral_415_exc_hrs,96.8,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==station_referenced & group_id==all_study_area & limit_key==ral_415
+m3_2022_v002_station_referenced_all_study_area_ral_415_exc_days,25.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==station_referenced & group_id==all_study_area & limit_key==ral_415
+m3_2022_v002_grid_coastal_rel_300_exc_hrs,4.7,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2022_v002_grid_coastal_rel_300_exc_days,1.3,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2022_v002_grid_coastal_3395_days,0.0,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_3395_trigger_days,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2022_v002_grid_coastal_rel300_exc_day_gap_min,30.5,min/day,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2022_v002_grid_coastal_ral_300_exc_hrs,55.9,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==ral_300
+m3_2022_v002_grid_coastal_ral_300_exc_days,13.7,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==ral_300
+m3_2022_v002_grid_coastal_rel_415_exc_hrs,20.1,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==rel_415
+m3_2022_v002_grid_coastal_rel_415_exc_days,5.7,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==rel_415
+m3_2022_v002_grid_coastal_ral_415_exc_hrs,191.6,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==ral_415
+m3_2022_v002_grid_coastal_ral_415_exc_days,45.6,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==ral_415
+m3_2022_v002_grid_mid_valley_rel_300_exc_hrs,15.9,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2022_v002_grid_mid_valley_rel_300_exc_days,3.8,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2022_v002_grid_mid_valley_3395_days,1.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_3395_trigger_days,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2022_v002_grid_mid_valley_rel300_exc_day_gap_min,63.0,min/day,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2022_v002_grid_mid_valley_ral_300_exc_hrs,110.6,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==ral_300
+m3_2022_v002_grid_mid_valley_ral_300_exc_days,29.1,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==ral_300
+m3_2022_v002_grid_mid_valley_rel_415_exc_hrs,46.8,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==rel_415
+m3_2022_v002_grid_mid_valley_rel_415_exc_days,12.1,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==rel_415
+m3_2022_v002_grid_mid_valley_ral_415_exc_hrs,361.2,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==ral_415
+m3_2022_v002_grid_mid_valley_ral_415_exc_days,86.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==ral_415
+m3_2022_v002_grid_inland_rel_300_exc_hrs,28.7,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2022_v002_grid_inland_rel_300_exc_days,8.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2022_v002_grid_inland_3395_days,2.4,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_3395_trigger_days,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2022_v002_grid_inland_rel300_exc_day_gap_min,55.0,min/day,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2022_v002_grid_inland_ral_300_exc_hrs,182.7,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==ral_300
+m3_2022_v002_grid_inland_ral_300_exc_days,44.0,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==ral_300
+m3_2022_v002_grid_inland_rel_415_exc_hrs,70.2,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==rel_415
+m3_2022_v002_grid_inland_rel_415_exc_days,16.9,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==rel_415
+m3_2022_v002_grid_inland_ral_415_exc_hrs,464.3,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==ral_415
+m3_2022_v002_grid_inland_ral_415_exc_days,102.2,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==ral_415
+m3_2022_v002_grid_all_study_area_rel_300_exc_hrs,10.9,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2022_v002_grid_all_study_area_rel_300_exc_days,2.8,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2022_v002_grid_all_study_area_3395_days,0.7,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_3395_trigger_days,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2022_v002_grid_all_study_area_rel300_exc_day_gap_min,52.8,min/day,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2022_v002_grid_all_study_area_ral_300_exc_hrs,87.0,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==ral_300
+m3_2022_v002_grid_all_study_area_ral_300_exc_days,22.0,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==ral_300
+m3_2022_v002_grid_all_study_area_rel_415_exc_hrs,34.3,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==rel_415
+m3_2022_v002_grid_all_study_area_rel_415_exc_days,9.0,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==rel_415
+m3_2022_v002_grid_all_study_area_ral_415_exc_hrs,278.2,hrs/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==ral_415
+m3_2022_v002_grid_all_study_area_ral_415_exc_days,65.7,days/season,1,outputs/m3_rules/v002/band_summary_m3_2022.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==ral_415
+m3_2022_v002_sr_coastal_rel_300_w_unmet_min,0.0,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Coastal (<10 km) & limit==REL 300 W (Headline)
+m3_2022_v002_grid_coastal_rel_300_w_unmet_min,40.8,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==REL 300 W (Headline)
+m3_2022_v002_sr_coastal_rel_415_w_unmet_min,10.0,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Coastal (<10 km) & limit==REL 415 W
+m3_2022_v002_grid_coastal_rel_415_w_unmet_min,232.5,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==REL 415 W
+m3_2022_v002_sr_coastal_ral_415_w_unmet_min,688.7,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Coastal (<10 km) & limit==RAL 415 W
+m3_2022_v002_grid_coastal_ral_415_w_unmet_min,2563.0,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==RAL 415 W
+m3_2022_v002_sr_mid_valley_rel_300_w_unmet_min,75.0,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Mid-Valley (10–20 km) & limit==REL 300 W (Headline)
+m3_2022_v002_grid_mid_valley_rel_300_w_unmet_min,237.6,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==REL 300 W (Headline)
+m3_2022_v002_sr_mid_valley_rel_415_w_unmet_min,296.8,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Mid-Valley (10–20 km) & limit==REL 415 W
+m3_2022_v002_grid_mid_valley_rel_415_w_unmet_min,683.3,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==REL 415 W
+m3_2022_v002_sr_mid_valley_ral_415_w_unmet_min,2271.4,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Mid-Valley (10–20 km) & limit==RAL 415 W
+m3_2022_v002_grid_mid_valley_ral_415_w_unmet_min,5198.2,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==RAL 415 W
+m3_2022_v002_sr_inland_rel_300_w_unmet_min,54.7,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Inland (>=20 km) & limit==REL 300 W (Headline)
+m3_2022_v002_grid_inland_rel_300_w_unmet_min,450.6,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==REL 300 W (Headline)
+m3_2022_v002_sr_inland_rel_415_w_unmet_min,239.9,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Inland (>=20 km) & limit==REL 415 W
+m3_2022_v002_grid_inland_rel_415_w_unmet_min,1190.9,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==REL 415 W
+m3_2022_v002_sr_inland_ral_415_w_unmet_min,1917.2,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Inland (>=20 km) & limit==RAL 415 W
+m3_2022_v002_grid_inland_ral_415_w_unmet_min,7729.5,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==RAL 415 W
+m3_2022_v002_sr_study_area_total_rel_300_w_unmet_min,33.0,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Study Area Total (14 cells) & limit==REL 300 W (Headline)
+m3_2022_v002_grid_study_area_total_rel_300_w_unmet_min,148.9,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Study Area Total (14 cells) & limit==REL 300 W (Headline)
+m3_2022_v002_sr_study_area_total_rel_415_w_unmet_min,138.0,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Study Area Total (14 cells) & limit==REL 415 W
+m3_2022_v002_grid_study_area_total_rel_415_w_unmet_min,481.5,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Study Area Total (14 cells) & limit==REL 415 W
+m3_2022_v002_sr_study_area_total_ral_415_w_unmet_min,1392.0,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_sr_min,band==Study Area Total (14 cells) & limit==RAL 415 W
+m3_2022_v002_grid_study_area_total_ral_415_w_unmet_min,3983.9,min/season,1,outputs/m3_rules/v002/season_total_unmet_rest_2022.csv,unmet_rest_grid_min,band==Study Area Total (14 cells) & limit==RAL 415 W
+m3_2023_station_station_referenced_coastal_rel_300_exc_hrs,0.0,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==coastal & limit_key==rel_300
+m3_2023_station_station_referenced_coastal_rel_300_exc_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==coastal & limit_key==rel_300
+m3_2023_station_station_referenced_coastal_3395_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==station_referenced & group_id==coastal & limit_key==rel_300
+m3_2023_station_station_referenced_coastal_rel300_exc_day_gap_min,0.0,min/day,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==station_referenced & group_id==coastal & limit_key==rel_300
+m3_2023_station_station_referenced_coastal_ral_300_exc_hrs,11.7,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==coastal & limit_key==ral_300
+m3_2023_station_station_referenced_coastal_ral_300_exc_days,5.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==coastal & limit_key==ral_300
+m3_2023_station_station_referenced_coastal_rel_415_exc_hrs,1.6,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==coastal & limit_key==rel_415
+m3_2023_station_station_referenced_coastal_rel_415_exc_days,1.3,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==coastal & limit_key==rel_415
+m3_2023_station_station_referenced_coastal_ral_415_exc_hrs,40.6,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==coastal & limit_key==ral_415
+m3_2023_station_station_referenced_coastal_ral_415_exc_days,10.2,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==coastal & limit_key==ral_415
+m3_2023_station_station_referenced_mid_valley_rel_300_exc_hrs,1.0,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==mid_valley & limit_key==rel_300
+m3_2023_station_station_referenced_mid_valley_rel_300_exc_days,0.9,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==mid_valley & limit_key==rel_300
+m3_2023_station_station_referenced_mid_valley_3395_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==station_referenced & group_id==mid_valley & limit_key==rel_300
+m3_2023_station_station_referenced_mid_valley_rel300_exc_day_gap_min,0.4,min/day,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==station_referenced & group_id==mid_valley & limit_key==rel_300
+m3_2023_station_station_referenced_mid_valley_ral_300_exc_hrs,28.9,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==mid_valley & limit_key==ral_300
+m3_2023_station_station_referenced_mid_valley_ral_300_exc_days,8.2,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==mid_valley & limit_key==ral_300
+m3_2023_station_station_referenced_mid_valley_rel_415_exc_hrs,11.0,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==mid_valley & limit_key==rel_415
+m3_2023_station_station_referenced_mid_valley_rel_415_exc_days,5.6,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==mid_valley & limit_key==rel_415
+m3_2023_station_station_referenced_mid_valley_ral_415_exc_hrs,96.9,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==mid_valley & limit_key==ral_415
+m3_2023_station_station_referenced_mid_valley_ral_415_exc_days,26.6,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==mid_valley & limit_key==ral_415
+m3_2023_station_station_referenced_inland_rel_300_exc_hrs,1.6,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==inland & limit_key==rel_300
+m3_2023_station_station_referenced_inland_rel_300_exc_days,1.4,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==inland & limit_key==rel_300
+m3_2023_station_station_referenced_inland_3395_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==station_referenced & group_id==inland & limit_key==rel_300
+m3_2023_station_station_referenced_inland_rel300_exc_day_gap_min,0.0,min/day,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==station_referenced & group_id==inland & limit_key==rel_300
+m3_2023_station_station_referenced_inland_ral_300_exc_hrs,43.8,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==inland & limit_key==ral_300
+m3_2023_station_station_referenced_inland_ral_300_exc_days,13.1,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==inland & limit_key==ral_300
+m3_2023_station_station_referenced_inland_rel_415_exc_hrs,16.1,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==inland & limit_key==rel_415
+m3_2023_station_station_referenced_inland_rel_415_exc_days,6.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==inland & limit_key==rel_415
+m3_2023_station_station_referenced_inland_ral_415_exc_hrs,136.3,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==inland & limit_key==ral_415
+m3_2023_station_station_referenced_inland_ral_415_exc_days,36.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==inland & limit_key==ral_415
+m3_2023_station_station_referenced_all_study_area_rel_300_exc_hrs,0.5,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==all_study_area & limit_key==rel_300
+m3_2023_station_station_referenced_all_study_area_rel_300_exc_days,0.4,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==all_study_area & limit_key==rel_300
+m3_2023_station_station_referenced_all_study_area_3395_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==station_referenced & group_id==all_study_area & limit_key==rel_300
+m3_2023_station_station_referenced_all_study_area_rel300_exc_day_gap_min,0.3,min/day,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==station_referenced & group_id==all_study_area & limit_key==rel_300
+m3_2023_station_station_referenced_all_study_area_ral_300_exc_hrs,20.2,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==all_study_area & limit_key==ral_300
+m3_2023_station_station_referenced_all_study_area_ral_300_exc_days,6.7,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==all_study_area & limit_key==ral_300
+m3_2023_station_station_referenced_all_study_area_rel_415_exc_hrs,6.0,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==all_study_area & limit_key==rel_415
+m3_2023_station_station_referenced_all_study_area_rel_415_exc_days,3.2,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==all_study_area & limit_key==rel_415
+m3_2023_station_station_referenced_all_study_area_ral_415_exc_hrs,67.9,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==station_referenced & group_id==all_study_area & limit_key==ral_415
+m3_2023_station_station_referenced_all_study_area_ral_415_exc_days,18.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==station_referenced & group_id==all_study_area & limit_key==ral_415
+m3_2023_station_grid_coastal_rel_300_exc_hrs,0.7,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2023_station_grid_coastal_rel_300_exc_days,0.5,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2023_station_grid_coastal_3395_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2023_station_grid_coastal_rel300_exc_day_gap_min,0.0,min/day,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2023_station_grid_coastal_ral_300_exc_hrs,58.5,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==ral_300
+m3_2023_station_grid_coastal_ral_300_exc_days,14.8,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==ral_300
+m3_2023_station_grid_coastal_rel_415_exc_hrs,16.1,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==rel_415
+m3_2023_station_grid_coastal_rel_415_exc_days,6.4,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==rel_415
+m3_2023_station_grid_coastal_ral_415_exc_hrs,196.6,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==ral_415
+m3_2023_station_grid_coastal_ral_415_exc_days,47.5,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==ral_415
+m3_2023_station_grid_mid_valley_rel_300_exc_hrs,9.3,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2023_station_grid_mid_valley_rel_300_exc_days,4.6,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2023_station_grid_mid_valley_3395_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2023_station_grid_mid_valley_rel300_exc_day_gap_min,3.3,min/day,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2023_station_grid_mid_valley_ral_300_exc_hrs,123.1,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==ral_300
+m3_2023_station_grid_mid_valley_ral_300_exc_days,30.1,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==ral_300
+m3_2023_station_grid_mid_valley_rel_415_exc_hrs,47.5,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==rel_415
+m3_2023_station_grid_mid_valley_rel_415_exc_days,13.4,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==rel_415
+m3_2023_station_grid_mid_valley_ral_415_exc_hrs,319.6,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==ral_415
+m3_2023_station_grid_mid_valley_ral_415_exc_days,72.3,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==ral_415
+m3_2023_station_grid_inland_rel_300_exc_hrs,16.1,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2023_station_grid_inland_rel_300_exc_days,6.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2023_station_grid_inland_3395_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2023_station_grid_inland_rel300_exc_day_gap_min,11.1,min/day,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2023_station_grid_inland_ral_300_exc_hrs,175.9,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==ral_300
+m3_2023_station_grid_inland_ral_300_exc_days,37.8,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==ral_300
+m3_2023_station_grid_inland_rel_415_exc_hrs,80.5,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==rel_415
+m3_2023_station_grid_inland_rel_415_exc_days,21.7,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==rel_415
+m3_2023_station_grid_inland_ral_415_exc_hrs,387.5,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==ral_415
+m3_2023_station_grid_inland_ral_415_exc_days,79.7,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==ral_415
+m3_2023_station_grid_all_study_area_rel_300_exc_hrs,4.9,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2023_station_grid_all_study_area_rel_300_exc_days,2.4,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2023_station_grid_all_study_area_3395_days,0.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2023_station_grid_all_study_area_rel300_exc_day_gap_min,4.4,min/day,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2023_station_grid_all_study_area_ral_300_exc_hrs,90.4,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==ral_300
+m3_2023_station_grid_all_study_area_ral_300_exc_days,22.0,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==ral_300
+m3_2023_station_grid_all_study_area_rel_415_exc_hrs,32.1,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==rel_415
+m3_2023_station_grid_all_study_area_rel_415_exc_days,10.1,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==rel_415
+m3_2023_station_grid_all_study_area_ral_415_exc_hrs,254.9,hrs/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==ral_415
+m3_2023_station_grid_all_study_area_ral_415_exc_days,58.8,days/season,1,outputs/m3_rules/v004_2023_station/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==ral_415
+m3_2023_station_sr_coastal_rel_300_w_unmet_min,0.0,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Coastal (<10 km) & limit==REL 300 W (Headline)
+m3_2023_station_grid_coastal_rel_300_w_unmet_min,0.0,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==REL 300 W (Headline)
+m3_2023_station_sr_coastal_rel_415_w_unmet_min,2.1,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Coastal (<10 km) & limit==REL 415 W
+m3_2023_station_grid_coastal_rel_415_w_unmet_min,76.6,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==REL 415 W
+m3_2023_station_sr_coastal_ral_415_w_unmet_min,509.6,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Coastal (<10 km) & limit==RAL 415 W
+m3_2023_station_grid_coastal_ral_415_w_unmet_min,2527.9,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==RAL 415 W
+m3_2023_station_sr_mid_valley_rel_300_w_unmet_min,0.4,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Mid-Valley (10–20 km) & limit==REL 300 W (Headline)
+m3_2023_station_grid_mid_valley_rel_300_w_unmet_min,15.0,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==REL 300 W (Headline)
+m3_2023_station_sr_mid_valley_rel_415_w_unmet_min,45.5,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Mid-Valley (10–20 km) & limit==REL 415 W
+m3_2023_station_grid_mid_valley_rel_415_w_unmet_min,389.9,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==REL 415 W
+m3_2023_station_sr_mid_valley_ral_415_w_unmet_min,1197.8,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Mid-Valley (10–20 km) & limit==RAL 415 W
+m3_2023_station_grid_mid_valley_ral_415_w_unmet_min,5102.0,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==RAL 415 W
+m3_2023_station_sr_inland_rel_300_w_unmet_min,0.0,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Inland (>=20 km) & limit==REL 300 W (Headline)
+m3_2023_station_grid_inland_rel_300_w_unmet_min,67.3,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==REL 300 W (Headline)
+m3_2023_station_sr_inland_rel_415_w_unmet_min,75.4,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Inland (>=20 km) & limit==REL 415 W
+m3_2023_station_grid_inland_rel_415_w_unmet_min,835.8,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==REL 415 W
+m3_2023_station_sr_inland_ral_415_w_unmet_min,1866.6,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Inland (>=20 km) & limit==RAL 415 W
+m3_2023_station_grid_inland_ral_415_w_unmet_min,7253.0,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==RAL 415 W
+m3_2023_station_sr_study_area_total_rel_300_w_unmet_min,0.1,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Study Area Total (15 cells) & limit==REL 300 W (Headline)
+m3_2023_station_grid_study_area_total_rel_300_w_unmet_min,10.4,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==REL 300 W (Headline)
+m3_2023_station_sr_study_area_total_rel_415_w_unmet_min,23.1,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Study Area Total (15 cells) & limit==REL 415 W
+m3_2023_station_grid_study_area_total_rel_415_w_unmet_min,245.4,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==REL 415 W
+m3_2023_station_sr_study_area_total_ral_415_w_unmet_min,857.2,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_sr_min,band==Study Area Total (15 cells) & limit==RAL 415 W
+m3_2023_station_grid_study_area_total_ral_415_w_unmet_min,3801.8,min/season,1,outputs/m3_rules/v004_2023_station/season_total_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==RAL 415 W
+m3_2023_grid_only_grid_coastal_rel_300_exc_hrs,0.7,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2023_grid_only_grid_coastal_rel_300_exc_days,0.5,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2023_grid_only_grid_coastal_3395_days,0.0,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2023_grid_only_grid_coastal_rel300_exc_day_gap_min,0.0,min/day,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==coastal & limit_key==rel_300
+m3_2023_grid_only_grid_coastal_ral_300_exc_hrs,58.5,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==ral_300
+m3_2023_grid_only_grid_coastal_ral_300_exc_days,14.8,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==ral_300
+m3_2023_grid_only_grid_coastal_rel_415_exc_hrs,16.1,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==rel_415
+m3_2023_grid_only_grid_coastal_rel_415_exc_days,6.4,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==rel_415
+m3_2023_grid_only_grid_coastal_ral_415_exc_hrs,196.6,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==coastal & limit_key==ral_415
+m3_2023_grid_only_grid_coastal_ral_415_exc_days,47.5,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==coastal & limit_key==ral_415
+m3_2023_grid_only_grid_mid_valley_rel_300_exc_hrs,9.3,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2023_grid_only_grid_mid_valley_rel_300_exc_days,4.6,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2023_grid_only_grid_mid_valley_3395_days,0.0,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2023_grid_only_grid_mid_valley_rel300_exc_day_gap_min,3.3,min/day,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==mid_valley & limit_key==rel_300
+m3_2023_grid_only_grid_mid_valley_ral_300_exc_hrs,123.1,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==ral_300
+m3_2023_grid_only_grid_mid_valley_ral_300_exc_days,30.1,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==ral_300
+m3_2023_grid_only_grid_mid_valley_rel_415_exc_hrs,47.5,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==rel_415
+m3_2023_grid_only_grid_mid_valley_rel_415_exc_days,13.4,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==rel_415
+m3_2023_grid_only_grid_mid_valley_ral_415_exc_hrs,319.6,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==mid_valley & limit_key==ral_415
+m3_2023_grid_only_grid_mid_valley_ral_415_exc_days,72.3,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==mid_valley & limit_key==ral_415
+m3_2023_grid_only_grid_inland_rel_300_exc_hrs,16.1,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2023_grid_only_grid_inland_rel_300_exc_days,6.0,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2023_grid_only_grid_inland_3395_days,0.0,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2023_grid_only_grid_inland_rel300_exc_day_gap_min,11.1,min/day,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==inland & limit_key==rel_300
+m3_2023_grid_only_grid_inland_ral_300_exc_hrs,175.9,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==ral_300
+m3_2023_grid_only_grid_inland_ral_300_exc_days,37.8,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==ral_300
+m3_2023_grid_only_grid_inland_rel_415_exc_hrs,80.5,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==rel_415
+m3_2023_grid_only_grid_inland_rel_415_exc_days,21.7,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==rel_415
+m3_2023_grid_only_grid_inland_ral_415_exc_hrs,387.5,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==inland & limit_key==ral_415
+m3_2023_grid_only_grid_inland_ral_415_exc_days,79.7,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==inland & limit_key==ral_415
+m3_2023_grid_only_grid_all_study_area_rel_300_exc_hrs,4.9,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2023_grid_only_grid_all_study_area_rel_300_exc_days,2.4,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2023_grid_only_grid_all_study_area_3395_days,0.0,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_3395_trigger_days,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2023_grid_only_grid_all_study_area_rel300_exc_day_gap_min,4.4,min/day,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,exceed_day_mean_headline_gap_min,estimate==grid & group_id==all_study_area & limit_key==rel_300
+m3_2023_grid_only_grid_all_study_area_ral_300_exc_hrs,90.4,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==ral_300
+m3_2023_grid_only_grid_all_study_area_ral_300_exc_days,22.0,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==ral_300
+m3_2023_grid_only_grid_all_study_area_rel_415_exc_hrs,32.1,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==rel_415
+m3_2023_grid_only_grid_all_study_area_rel_415_exc_days,10.1,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==rel_415
+m3_2023_grid_only_grid_all_study_area_ral_415_exc_hrs,254.9,hrs/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_hrs,estimate==grid & group_id==all_study_area & limit_key==ral_415
+m3_2023_grid_only_grid_all_study_area_ral_415_exc_days,58.8,days/season,1,outputs/m3_rules/v003_2023_grid/band_summary_m3_2023.csv,season_exc_days,estimate==grid & group_id==all_study_area & limit_key==ral_415
+m3_2023_grid_only_grid_coastal_rel_300_w_unmet_min,0.0,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==REL 300 W (Headline)
+m3_2023_grid_only_grid_coastal_rel_415_w_unmet_min,76.6,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==REL 415 W
+m3_2023_grid_only_grid_coastal_ral_415_w_unmet_min,2527.9,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Coastal (<10 km) & limit==RAL 415 W
+m3_2023_grid_only_grid_mid_valley_rel_300_w_unmet_min,15.0,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==REL 300 W (Headline)
+m3_2023_grid_only_grid_mid_valley_rel_415_w_unmet_min,389.9,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==REL 415 W
+m3_2023_grid_only_grid_mid_valley_ral_415_w_unmet_min,5102.0,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Mid-Valley (10–20 km) & limit==RAL 415 W
+m3_2023_grid_only_grid_inland_rel_300_w_unmet_min,67.3,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==REL 300 W (Headline)
+m3_2023_grid_only_grid_inland_rel_415_w_unmet_min,835.8,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==REL 415 W
+m3_2023_grid_only_grid_inland_ral_415_w_unmet_min,7253.0,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Inland (>=20 km) & limit==RAL 415 W
+m3_2023_grid_only_grid_study_area_total_rel_300_w_unmet_min,10.4,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==REL 300 W (Headline)
+m3_2023_grid_only_grid_study_area_total_rel_415_w_unmet_min,245.4,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==REL 415 W
+m3_2023_grid_only_grid_study_area_total_ral_415_w_unmet_min,3801.8,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==RAL 415 W
+m3_2023_weather_on_2022_fields_coastal_rel300_hrs,0.68,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,wbgt_rural_uncorrected_degC * strawberry_ha,zone==coastal
+m3_2023_weather_on_2022_fields_mid_valley_rel300_hrs,8.3,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,wbgt_rural_uncorrected_degC * strawberry_ha,zone==mid_valley
+m3_2023_weather_on_2022_fields_inland_rel300_hrs,14.96,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,wbgt_rural_uncorrected_degC * strawberry_ha,zone==inland
+m3_2023_weather_on_2022_fields_all_study_area_rel300_hrs,4.74,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,wbgt_rural_uncorrected_degC * strawberry_ha,zone==all_study_area
+m3_2022_v002_station_referenced_coastal_rel300_hrs_exact2d,0.0,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==station_referenced & zone==coastal
+m3_2022_v002_station_referenced_mid_valley_rel300_hrs_exact2d,7.29,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==station_referenced & zone==mid_valley
+m3_2022_v002_station_referenced_inland_rel300_hrs_exact2d,5.42,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==station_referenced & zone==inland
+m3_2022_v002_station_referenced_all_study_area_rel300_hrs_exact2d,3.22,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==station_referenced & zone==all_study_area
+m3_2022_v002_grid_coastal_rel300_hrs_exact2d,4.73,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==grid & zone==coastal
+m3_2022_v002_grid_mid_valley_rel300_hrs_exact2d,15.93,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==grid & zone==mid_valley
+m3_2022_v002_grid_inland_rel300_hrs_exact2d,28.73,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==grid & zone==inland
+m3_2022_v002_grid_all_study_area_rel300_hrs_exact2d,10.93,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==grid & zone==all_study_area
+val_2022_uncorr_stn209_n,1640.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_rural_uncorrected & station_id==209
+val_2022_uncorr_stn209_wbgt_bias_C,1.698,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_rural_uncorrected & station_id==209
+val_2022_uncorr_stn209_wbgt_rmse_C,2.611,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_rural_uncorrected & station_id==209
+val_2022_uncorr_stn209_wbgt_r,0.867,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_rural_uncorrected & station_id==209
+val_2022_uncorr_stn209_temp_bias_C,2.283,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_rural_uncorrected & station_id==209
+val_2022_uncorr_stn129_n,1618.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_rural_uncorrected & station_id==129
+val_2022_uncorr_stn129_wbgt_bias_C,0.863,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_rural_uncorrected & station_id==129
+val_2022_uncorr_stn129_wbgt_rmse_C,2.495,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_rural_uncorrected & station_id==129
+val_2022_uncorr_stn129_wbgt_r,0.8684,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_rural_uncorrected & station_id==129
+val_2022_uncorr_stn129_temp_bias_C,0.874,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_rural_uncorrected & station_id==129
+val_2022_uncorr_stn116_n,1642.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_rural_uncorrected & station_id==116
+val_2022_uncorr_stn116_wbgt_bias_C,1.992,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_rural_uncorrected & station_id==116
+val_2022_uncorr_stn116_wbgt_rmse_C,2.787,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_rural_uncorrected & station_id==116
+val_2022_uncorr_stn116_wbgt_r,0.8842,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_rural_uncorrected & station_id==116
+val_2022_uncorr_stn116_temp_bias_C,2.599,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_rural_uncorrected & station_id==116
+val_2022_uncorr_stn214_n,1652.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_rural_uncorrected & station_id==214
+val_2022_uncorr_stn214_wbgt_bias_C,2.455,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_rural_uncorrected & station_id==214
+val_2022_uncorr_stn214_wbgt_rmse_C,3.347,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_rural_uncorrected & station_id==214
+val_2022_uncorr_stn214_wbgt_r,0.8933,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_rural_uncorrected & station_id==214
+val_2022_uncorr_stn214_temp_bias_C,3.004,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_rural_uncorrected & station_id==214
+val_2022_uncorr_pooled_n,6552.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_rural_uncorrected & station_id==0
+val_2022_uncorr_pooled_wbgt_bias_C,1.756,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_rural_uncorrected & station_id==0
+val_2022_uncorr_pooled_wbgt_rmse_C,2.831,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_rural_uncorrected & station_id==0
+val_2022_uncorr_pooled_wbgt_r,0.867,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_rural_uncorrected & station_id==0
+val_2022_uncorr_pooled_temp_bias_C,2.196,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_rural_uncorrected & station_id==0
+val_2022_insample_stn209_n,1640.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_insample_corrected & station_id==209
+val_2022_insample_stn209_wbgt_bias_C,0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_insample_corrected & station_id==209
+val_2022_insample_stn209_wbgt_rmse_C,1.804,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_insample_corrected & station_id==209
+val_2022_insample_stn209_wbgt_r,0.8701,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_insample_corrected & station_id==209
+val_2022_insample_stn209_temp_bias_C,0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_insample_corrected & station_id==209
+val_2022_insample_stn129_n,1618.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_insample_corrected & station_id==129
+val_2022_insample_stn129_wbgt_bias_C,0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_insample_corrected & station_id==129
+val_2022_insample_stn129_wbgt_rmse_C,2.183,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_insample_corrected & station_id==129
+val_2022_insample_stn129_wbgt_r,0.8916,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_insample_corrected & station_id==129
+val_2022_insample_stn129_temp_bias_C,-0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_insample_corrected & station_id==129
+val_2022_insample_stn116_n,1642.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_insample_corrected & station_id==116
+val_2022_insample_stn116_wbgt_bias_C,-0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_insample_corrected & station_id==116
+val_2022_insample_stn116_wbgt_rmse_C,1.85,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_insample_corrected & station_id==116
+val_2022_insample_stn116_wbgt_r,0.8905,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_insample_corrected & station_id==116
+val_2022_insample_stn116_temp_bias_C,-0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_insample_corrected & station_id==116
+val_2022_insample_stn214_n,1652.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_insample_corrected & station_id==214
+val_2022_insample_stn214_wbgt_bias_C,-0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_insample_corrected & station_id==214
+val_2022_insample_stn214_wbgt_rmse_C,2.005,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_insample_corrected & station_id==214
+val_2022_insample_stn214_wbgt_r,0.905,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_insample_corrected & station_id==214
+val_2022_insample_stn214_temp_bias_C,0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_insample_corrected & station_id==214
+val_2022_insample_pooled_n,6552.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_insample_corrected & station_id==0
+val_2022_insample_pooled_wbgt_bias_C,0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_insample_corrected & station_id==0
+val_2022_insample_pooled_wbgt_rmse_C,1.965,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_insample_corrected & station_id==0
+val_2022_insample_pooled_wbgt_r,0.8927,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_insample_corrected & station_id==0
+val_2022_insample_pooled_temp_bias_C,0.0,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_insample_corrected & station_id==0
+val_2022_loso_stn209_n,1640.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_loso_corrected & station_id==209
+val_2022_loso_stn209_wbgt_bias_C,0.847,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_loso_corrected & station_id==209
+val_2022_loso_stn209_wbgt_rmse_C,2.406,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_loso_corrected & station_id==209
+val_2022_loso_stn209_wbgt_r,0.8627,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_loso_corrected & station_id==209
+val_2022_loso_stn209_temp_bias_C,1.433,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_loso_corrected & station_id==209
+val_2022_loso_stn129_n,1618.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_loso_corrected & station_id==129
+val_2022_loso_stn129_wbgt_bias_C,-0.826,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_loso_corrected & station_id==129
+val_2022_loso_stn129_wbgt_rmse_C,2.704,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_loso_corrected & station_id==129
+val_2022_loso_stn129_wbgt_r,0.838,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_loso_corrected & station_id==129
+val_2022_loso_stn129_temp_bias_C,-1.405,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_loso_corrected & station_id==129
+val_2022_loso_stn116_n,1642.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_loso_corrected & station_id==116
+val_2022_loso_stn116_wbgt_bias_C,-0.472,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_loso_corrected & station_id==116
+val_2022_loso_stn116_wbgt_rmse_C,2.022,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_loso_corrected & station_id==116
+val_2022_loso_stn116_wbgt_r,0.8719,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_loso_corrected & station_id==116
+val_2022_loso_stn116_temp_bias_C,-0.402,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_loso_corrected & station_id==116
+val_2022_loso_stn214_n,1652.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_loso_corrected & station_id==214
+val_2022_loso_stn214_wbgt_bias_C,0.467,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_loso_corrected & station_id==214
+val_2022_loso_stn214_wbgt_rmse_C,2.165,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_loso_corrected & station_id==214
+val_2022_loso_stn214_wbgt_r,0.9018,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_loso_corrected & station_id==214
+val_2022_loso_stn214_temp_bias_C,0.405,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_loso_corrected & station_id==214
+val_2022_loso_pooled_n,6552.0,hrs,0,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,n_wbgt,mode==v004_loso_corrected & station_id==0
+val_2022_loso_pooled_wbgt_bias_C,0.007,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_bias_C,mode==v004_loso_corrected & station_id==0
+val_2022_loso_pooled_wbgt_rmse_C,2.337,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_rmse_C,mode==v004_loso_corrected & station_id==0
+val_2022_loso_pooled_wbgt_r,0.8486,dimensionless,4,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,wbgt_r,mode==v004_loso_corrected & station_id==0
+val_2022_loso_pooled_temp_bias_C,0.012,degC,3,outputs/m2_wbgt/v004/bias_correction_validation_2022.csv,temp_bias_C,mode==v004_loso_corrected & station_id==0
+val_2023_uncorr_stn209_n,1567.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_rural_uncorrected & station_id==209
+val_2023_uncorr_stn209_wbgt_bias_C,1.97,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==209
+val_2023_uncorr_stn209_wbgt_rmse_C,2.732,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==209
+val_2023_uncorr_stn209_wbgt_r,0.8821,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_rural_uncorrected & station_id==209
+val_2023_uncorr_stn209_temp_bias_C,2.185,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_rural_uncorrected & station_id==209
+val_2023_uncorr_stn129_n,1650.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_rural_uncorrected & station_id==129
+val_2023_uncorr_stn129_wbgt_bias_C,1.575,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==129
+val_2023_uncorr_stn129_wbgt_rmse_C,2.57,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==129
+val_2023_uncorr_stn129_wbgt_r,0.8863,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_rural_uncorrected & station_id==129
+val_2023_uncorr_stn129_temp_bias_C,1.567,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_rural_uncorrected & station_id==129
+val_2023_uncorr_stn116_n,1649.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_rural_uncorrected & station_id==116
+val_2023_uncorr_stn116_wbgt_bias_C,2.004,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==116
+val_2023_uncorr_stn116_wbgt_rmse_C,2.833,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==116
+val_2023_uncorr_stn116_wbgt_r,0.8833,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_rural_uncorrected & station_id==116
+val_2023_uncorr_stn116_temp_bias_C,2.21,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_rural_uncorrected & station_id==116
+val_2023_uncorr_stn214_n,1653.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_rural_uncorrected & station_id==214
+val_2023_uncorr_stn214_wbgt_bias_C,2.046,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==214
+val_2023_uncorr_stn214_wbgt_rmse_C,3.169,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==214
+val_2023_uncorr_stn214_wbgt_r,0.885,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_rural_uncorrected & station_id==214
+val_2023_uncorr_stn214_temp_bias_C,2.16,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_rural_uncorrected & station_id==214
+val_2023_uncorr_pooled_n,6519.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_rural_uncorrected & station_id==0
+val_2023_uncorr_pooled_wbgt_bias_C,1.898,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==0
+val_2023_uncorr_pooled_wbgt_rmse_C,2.836,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==0
+val_2023_uncorr_pooled_wbgt_r,0.8832,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_rural_uncorrected & station_id==0
+val_2023_uncorr_pooled_temp_bias_C,2.03,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_rural_uncorrected & station_id==0
+val_2023_insample_stn209_n,1567.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_insample_corrected & station_id==209
+val_2023_insample_stn209_wbgt_bias_C,-0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==209
+val_2023_insample_stn209_wbgt_rmse_C,1.654,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==209
+val_2023_insample_stn209_wbgt_r,0.8882,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_insample_corrected & station_id==209
+val_2023_insample_stn209_temp_bias_C,0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_insample_corrected & station_id==209
+val_2023_insample_stn129_n,1650.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_insample_corrected & station_id==129
+val_2023_insample_stn129_wbgt_bias_C,-0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==129
+val_2023_insample_stn129_wbgt_rmse_C,1.844,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==129
+val_2023_insample_stn129_wbgt_r,0.9004,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_insample_corrected & station_id==129
+val_2023_insample_stn129_temp_bias_C,-0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_insample_corrected & station_id==129
+val_2023_insample_stn116_n,1649.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_insample_corrected & station_id==116
+val_2023_insample_stn116_wbgt_bias_C,-0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==116
+val_2023_insample_stn116_wbgt_rmse_C,1.724,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==116
+val_2023_insample_stn116_wbgt_r,0.8949,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_insample_corrected & station_id==116
+val_2023_insample_stn116_temp_bias_C,0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_insample_corrected & station_id==116
+val_2023_insample_stn214_n,1653.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_insample_corrected & station_id==214
+val_2023_insample_stn214_wbgt_bias_C,0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==214
+val_2023_insample_stn214_wbgt_rmse_C,2.007,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==214
+val_2023_insample_stn214_wbgt_r,0.9032,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_insample_corrected & station_id==214
+val_2023_insample_stn214_temp_bias_C,-0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_insample_corrected & station_id==214
+val_2023_insample_pooled_n,6519.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_insample_corrected & station_id==0
+val_2023_insample_pooled_wbgt_bias_C,0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==0
+val_2023_insample_pooled_wbgt_rmse_C,1.814,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==0
+val_2023_insample_pooled_wbgt_r,0.8983,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_insample_corrected & station_id==0
+val_2023_insample_pooled_temp_bias_C,0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_insample_corrected & station_id==0
+val_2023_loso_stn209_n,1567.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_loso_corrected & station_id==209
+val_2023_loso_stn209_wbgt_bias_C,0.388,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==209
+val_2023_loso_stn209_wbgt_rmse_C,1.772,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==209
+val_2023_loso_stn209_wbgt_r,0.894,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_loso_corrected & station_id==209
+val_2023_loso_stn209_temp_bias_C,0.618,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_loso_corrected & station_id==209
+val_2023_loso_stn129_n,1650.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_loso_corrected & station_id==129
+val_2023_loso_stn129_wbgt_bias_C,-0.358,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==129
+val_2023_loso_stn129_wbgt_rmse_C,1.947,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==129
+val_2023_loso_stn129_wbgt_r,0.8846,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_loso_corrected & station_id==129
+val_2023_loso_stn129_temp_bias_C,-0.618,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_loso_corrected & station_id==129
+val_2023_loso_stn116_n,1649.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_loso_corrected & station_id==116
+val_2023_loso_stn116_wbgt_bias_C,-0.048,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==116
+val_2023_loso_stn116_wbgt_rmse_C,1.803,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==116
+val_2023_loso_stn116_wbgt_r,0.8871,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_loso_corrected & station_id==116
+val_2023_loso_stn116_temp_bias_C,0.049,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_loso_corrected & station_id==116
+val_2023_loso_stn214_n,1653.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_loso_corrected & station_id==214
+val_2023_loso_stn214_wbgt_bias_C,0.046,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==214
+val_2023_loso_stn214_wbgt_rmse_C,2.075,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==214
+val_2023_loso_stn214_wbgt_r,0.8962,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_loso_corrected & station_id==214
+val_2023_loso_stn214_temp_bias_C,-0.049,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_loso_corrected & station_id==214
+val_2023_loso_pooled_n,6519.0,hrs,0,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,n_wbgt,mode==v006_2023_loso_corrected & station_id==0
+val_2023_loso_pooled_wbgt_bias_C,0.002,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==0
+val_2023_loso_pooled_wbgt_rmse_C,1.905,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==0
+val_2023_loso_pooled_wbgt_r,0.8875,dimensionless,4,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,wbgt_r,mode==v006_2023_loso_corrected & station_id==0
+val_2023_loso_pooled_temp_bias_C,-0.0,degC,3,outputs/m2_wbgt/v006_2023_station/bias_correction_validation_2023.csv,temp_bias_C,mode==v006_2023_loso_corrected & station_id==0
+hw_2022_sep4_9_uncorr_stn209_wbgt_bias_C,2.482,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==209
+hw_2022_sep4_9_uncorr_stn209_wbgt_rmse_C,2.776,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==209
+hw_2022_sep4_9_uncorr_stn129_wbgt_bias_C,1.732,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==129
+hw_2022_sep4_9_uncorr_stn129_wbgt_rmse_C,2.684,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==129
+hw_2022_sep4_9_uncorr_stn116_wbgt_bias_C,3.177,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==116
+hw_2022_sep4_9_uncorr_stn116_wbgt_rmse_C,3.51,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==116
+hw_2022_sep4_9_uncorr_stn214_wbgt_bias_C,3.956,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==214
+hw_2022_sep4_9_uncorr_stn214_wbgt_rmse_C,4.236,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==214
+hw_2022_sep4_9_uncorr_pooled_wbgt_bias_C,2.906,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==0
+hw_2022_sep4_9_uncorr_pooled_wbgt_rmse_C,3.407,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_rural_uncorrected & station_id==0
+hw_2022_sep4_9_insample_stn209_wbgt_bias_C,0.884,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==209
+hw_2022_sep4_9_insample_stn209_wbgt_rmse_C,1.403,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==209
+hw_2022_sep4_9_insample_stn129_wbgt_bias_C,1.291,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==129
+hw_2022_sep4_9_insample_stn129_wbgt_rmse_C,1.919,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==129
+hw_2022_sep4_9_insample_stn116_wbgt_bias_C,1.003,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==116
+hw_2022_sep4_9_insample_stn116_wbgt_rmse_C,1.704,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==116
+hw_2022_sep4_9_insample_stn214_wbgt_bias_C,1.705,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==214
+hw_2022_sep4_9_insample_stn214_wbgt_rmse_C,2.13,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==214
+hw_2022_sep4_9_insample_pooled_wbgt_bias_C,1.225,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==0
+hw_2022_sep4_9_insample_pooled_wbgt_rmse_C,1.812,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_insample_corrected & station_id==0
+hw_2022_sep4_9_loso_stn209_wbgt_bias_C,2.161,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==209
+hw_2022_sep4_9_loso_stn209_wbgt_rmse_C,2.846,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==209
+hw_2022_sep4_9_loso_stn129_wbgt_bias_C,0.252,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==129
+hw_2022_sep4_9_loso_stn129_wbgt_rmse_C,2.663,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==129
+hw_2022_sep4_9_loso_stn116_wbgt_bias_C,0.926,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==116
+hw_2022_sep4_9_loso_stn116_wbgt_rmse_C,2.032,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==116
+hw_2022_sep4_9_loso_stn214_wbgt_bias_C,1.782,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==214
+hw_2022_sep4_9_loso_stn214_wbgt_rmse_C,2.292,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==214
+hw_2022_sep4_9_loso_pooled_wbgt_bias_C,1.315,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_bias_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==0
+hw_2022_sep4_9_loso_pooled_wbgt_rmse_C,2.458,degC,3,outputs/m2_wbgt/v004/heatwave_sep4_9_residuals_2022.csv,wbgt_rmse_C,window==heatwave_sep4_9_shift_07_15 & mode==v004_loso_corrected & station_id==0
+hw_2023_oct3_8_uncorr_stn209_wbgt_bias_C,1.08,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==209
+hw_2023_oct3_8_uncorr_stn209_wbgt_rmse_C,2.015,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==209
+hw_2023_oct3_8_uncorr_stn129_wbgt_bias_C,1.511,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==129
+hw_2023_oct3_8_uncorr_stn129_wbgt_rmse_C,2.317,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==129
+hw_2023_oct3_8_uncorr_stn116_wbgt_bias_C,2.48,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==116
+hw_2023_oct3_8_uncorr_stn116_wbgt_rmse_C,3.113,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==116
+hw_2023_oct3_8_uncorr_stn214_wbgt_bias_C,2.546,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==214
+hw_2023_oct3_8_uncorr_stn214_wbgt_rmse_C,3.304,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==214
+hw_2023_oct3_8_uncorr_pooled_wbgt_bias_C,1.909,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_rural_uncorrected & station_id==0
+hw_2023_oct3_8_uncorr_pooled_wbgt_rmse_C,2.744,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_rural_uncorrected & station_id==0
+hw_2023_oct3_8_insample_stn209_wbgt_bias_C,-0.07,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==209
+hw_2023_oct3_8_insample_stn209_wbgt_rmse_C,1.648,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==209
+hw_2023_oct3_8_insample_stn129_wbgt_bias_C,0.491,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==129
+hw_2023_oct3_8_insample_stn129_wbgt_rmse_C,1.765,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==129
+hw_2023_oct3_8_insample_stn116_wbgt_bias_C,0.823,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==116
+hw_2023_oct3_8_insample_stn116_wbgt_rmse_C,1.615,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==116
+hw_2023_oct3_8_insample_stn214_wbgt_bias_C,1.224,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==214
+hw_2023_oct3_8_insample_stn214_wbgt_rmse_C,1.707,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==214
+hw_2023_oct3_8_insample_pooled_wbgt_bias_C,0.622,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_insample_corrected & station_id==0
+hw_2023_oct3_8_insample_pooled_wbgt_rmse_C,1.685,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_insample_corrected & station_id==0
+hw_2023_oct3_8_loso_stn209_wbgt_bias_C,0.088,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==209
+hw_2023_oct3_8_loso_stn209_wbgt_rmse_C,1.87,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==209
+hw_2023_oct3_8_loso_stn129_wbgt_bias_C,0.349,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==129
+hw_2023_oct3_8_loso_stn129_wbgt_rmse_C,1.915,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==129
+hw_2023_oct3_8_loso_stn116_wbgt_bias_C,1.139,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==116
+hw_2023_oct3_8_loso_stn116_wbgt_rmse_C,1.826,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==116
+hw_2023_oct3_8_loso_stn214_wbgt_bias_C,0.898,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==214
+hw_2023_oct3_8_loso_stn214_wbgt_rmse_C,1.744,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==214
+hw_2023_oct3_8_loso_pooled_wbgt_bias_C,0.621,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_bias_C,mode==v006_2023_loso_corrected & station_id==0
+hw_2023_oct3_8_loso_pooled_wbgt_rmse_C,1.84,degC,3,outputs/m2_wbgt/v006_2023_station/heatwave_oct3_8_residuals_2023.csv,wbgt_rmse_C,mode==v006_2023_loso_corrected & station_id==0
+cimis_2022_stn116_miss_air_temp_C,5.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,air_temp_C,in_season_may_oct & station_id==116 (isna)
+cimis_2022_stn116_miss_rel_hum_pct,5.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,rel_hum_pct,in_season_may_oct & station_id==116 (isna)
+cimis_2022_stn116_miss_dew_point_C,5.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,dew_point_C,in_season_may_oct & station_id==116 (isna)
+cimis_2022_stn116_miss_sol_rad_W_m2,0.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,sol_rad_W_m2,in_season_may_oct & station_id==116 (isna)
+cimis_2022_stn116_miss_wind_speed_2m_mps,54.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,wind_speed_2m_mps,in_season_may_oct & station_id==116 (isna)
+cimis_2022_stn116_miss_any_wbgt_input,59.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,"T,RH,sol,wind",in_season_may_oct & station_id==116 (any isna)
+cimis_2022_stn129_miss_air_temp_C,40.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,air_temp_C,in_season_may_oct & station_id==129 (isna)
+cimis_2022_stn129_miss_rel_hum_pct,40.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,rel_hum_pct,in_season_may_oct & station_id==129 (isna)
+cimis_2022_stn129_miss_dew_point_C,40.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,dew_point_C,in_season_may_oct & station_id==129 (isna)
+cimis_2022_stn129_miss_sol_rad_W_m2,0.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,sol_rad_W_m2,in_season_may_oct & station_id==129 (isna)
+cimis_2022_stn129_miss_wind_speed_2m_mps,43.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,wind_speed_2m_mps,in_season_may_oct & station_id==129 (isna)
+cimis_2022_stn129_miss_any_wbgt_input,83.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,"T,RH,sol,wind",in_season_may_oct & station_id==129 (any isna)
+cimis_2022_stn209_miss_air_temp_C,20.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,air_temp_C,in_season_may_oct & station_id==209 (isna)
+cimis_2022_stn209_miss_rel_hum_pct,20.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,rel_hum_pct,in_season_may_oct & station_id==209 (isna)
+cimis_2022_stn209_miss_dew_point_C,20.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,dew_point_C,in_season_may_oct & station_id==209 (isna)
+cimis_2022_stn209_miss_sol_rad_W_m2,0.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,sol_rad_W_m2,in_season_may_oct & station_id==209 (isna)
+cimis_2022_stn209_miss_wind_speed_2m_mps,15.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,wind_speed_2m_mps,in_season_may_oct & station_id==209 (isna)
+cimis_2022_stn209_miss_any_wbgt_input,35.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,"T,RH,sol,wind",in_season_may_oct & station_id==209 (any isna)
+cimis_2022_stn214_miss_air_temp_C,34.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,air_temp_C,in_season_may_oct & station_id==214 (isna)
+cimis_2022_stn214_miss_rel_hum_pct,34.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,rel_hum_pct,in_season_may_oct & station_id==214 (isna)
+cimis_2022_stn214_miss_dew_point_C,34.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,dew_point_C,in_season_may_oct & station_id==214 (isna)
+cimis_2022_stn214_miss_sol_rad_W_m2,0.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,sol_rad_W_m2,in_season_may_oct & station_id==214 (isna)
+cimis_2022_stn214_miss_wind_speed_2m_mps,1.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,wind_speed_2m_mps,in_season_may_oct & station_id==214 (isna)
+cimis_2022_stn214_miss_any_wbgt_input,35.0,hrs,0,outputs/m2_wbgt/v002/cimis_hourly_2022.parquet,"T,RH,sol,wind",in_season_may_oct & station_id==214 (any isna)
+offsets_2022_wbgt_fallback_bins,0.0,bins,0,outputs/m2_wbgt/v004/month_hour_offsets_2022.csv,wbgt_used_fallback,all 576 bins
+offsets_2022_wbgt_min_n,21.0,hrs/bin,0,outputs/m2_wbgt/v004/month_hour_offsets_2022.csv,n_wbgt,all 576 bins
+offset_2022_sep14_stn116_wbgt_C,2.4842,degC,4,outputs/m2_wbgt/v004/month_hour_offsets_2022.csv,wbgt_offset_C,month==9 & local_hour==14 & station_id==116
+offset_2022_sep14_stn129_wbgt_C,0.2045,degC,4,outputs/m2_wbgt/v004/month_hour_offsets_2022.csv,wbgt_offset_C,month==9 & local_hour==14 & station_id==129
+offset_2022_sep14_stn209_wbgt_C,2.262,degC,4,outputs/m2_wbgt/v004/month_hour_offsets_2022.csv,wbgt_offset_C,month==9 & local_hour==14 & station_id==209
+offset_2022_sep14_stn214_wbgt_C,2.1456,degC,4,outputs/m2_wbgt/v004/month_hour_offsets_2022.csv,wbgt_offset_C,month==9 & local_hour==14 & station_id==214
+offset_2022_sep14_min_wbgt_C,0.2,degC,2,outputs/m2_wbgt/v004/month_hour_offsets_2022.csv,wbgt_offset_C,month==9 & local_hour==14 (min)
+offset_2022_sep14_max_wbgt_C,2.48,degC,2,outputs/m2_wbgt/v004/month_hour_offsets_2022.csv,wbgt_offset_C,month==9 & local_hour==14 (max)
+cimis_2023_stn116_miss_air_temp_C,5.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,air_temp_C,in_season_may_oct & station_id==116 (isna)
+cimis_2023_stn116_miss_rel_hum_pct,5.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,rel_hum_pct,in_season_may_oct & station_id==116 (isna)
+cimis_2023_stn116_miss_dew_point_C,5.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,dew_point_C,in_season_may_oct & station_id==116 (isna)
+cimis_2023_stn116_miss_sol_rad_W_m2,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,sol_rad_W_m2,in_season_may_oct & station_id==116 (isna)
+cimis_2023_stn116_miss_wind_speed_2m_mps,45.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,in_season_may_oct & station_id==116 (isna)
+cimis_2023_stn116_miss_any_wbgt_input,50.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,"T,RH,sol,wind",in_season_may_oct & station_id==116 (any isna)
+cimis_2023_stn129_miss_air_temp_C,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,air_temp_C,in_season_may_oct & station_id==129 (isna)
+cimis_2023_stn129_miss_rel_hum_pct,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,rel_hum_pct,in_season_may_oct & station_id==129 (isna)
+cimis_2023_stn129_miss_dew_point_C,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,dew_point_C,in_season_may_oct & station_id==129 (isna)
+cimis_2023_stn129_miss_sol_rad_W_m2,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,sol_rad_W_m2,in_season_may_oct & station_id==129 (isna)
+cimis_2023_stn129_miss_wind_speed_2m_mps,73.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,in_season_may_oct & station_id==129 (isna)
+cimis_2023_stn129_miss_any_wbgt_input,73.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,"T,RH,sol,wind",in_season_may_oct & station_id==129 (any isna)
+cimis_2023_stn209_miss_air_temp_C,1.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,air_temp_C,in_season_may_oct & station_id==209 (isna)
+cimis_2023_stn209_miss_rel_hum_pct,1.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,rel_hum_pct,in_season_may_oct & station_id==209 (isna)
+cimis_2023_stn209_miss_dew_point_C,1.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,dew_point_C,in_season_may_oct & station_id==209 (isna)
+cimis_2023_stn209_miss_sol_rad_W_m2,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,sol_rad_W_m2,in_season_may_oct & station_id==209 (isna)
+cimis_2023_stn209_miss_wind_speed_2m_mps,325.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,in_season_may_oct & station_id==209 (isna)
+cimis_2023_stn209_miss_any_wbgt_input,326.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,"T,RH,sol,wind",in_season_may_oct & station_id==209 (any isna)
+cimis_2023_stn214_miss_air_temp_C,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,air_temp_C,in_season_may_oct & station_id==214 (isna)
+cimis_2023_stn214_miss_rel_hum_pct,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,rel_hum_pct,in_season_may_oct & station_id==214 (isna)
+cimis_2023_stn214_miss_dew_point_C,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,dew_point_C,in_season_may_oct & station_id==214 (isna)
+cimis_2023_stn214_miss_sol_rad_W_m2,0.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,sol_rad_W_m2,in_season_may_oct & station_id==214 (isna)
+cimis_2023_stn214_miss_wind_speed_2m_mps,14.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,in_season_may_oct & station_id==214 (isna)
+cimis_2023_stn214_miss_any_wbgt_input,14.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,"T,RH,sol,wind",in_season_may_oct & station_id==214 (any isna)
+offsets_2023_wbgt_fallback_bins,0.0,bins,0,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,wbgt_used_fallback,all 576 bins
+offsets_2023_wbgt_min_n,19.0,hrs/bin,0,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,n_wbgt,all 576 bins
+offset_2023_sep14_stn116_wbgt_C,1.64,degC,4,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,wbgt_offset_C,month==9 & local_hour==14 & station_id==116
+offset_2023_sep14_stn129_wbgt_C,1.0028,degC,4,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,wbgt_offset_C,month==9 & local_hour==14 & station_id==129
+offset_2023_sep14_stn209_wbgt_C,1.718,degC,4,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,wbgt_offset_C,month==9 & local_hour==14 & station_id==209
+offset_2023_sep14_stn214_wbgt_C,1.1215,degC,4,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,wbgt_offset_C,month==9 & local_hour==14 & station_id==214
+offset_2023_sep14_min_wbgt_C,1.0,degC,2,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,wbgt_offset_C,month==9 & local_hour==14 (min)
+offset_2023_sep14_max_wbgt_C,1.72,degC,2,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,wbgt_offset_C,month==9 & local_hour==14 (max)
+cimis_2023_stn209_m05_miss_wind_hrs,47.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,station_id==209 & month==5
+offsets_2023_stn209_m05_min_n_wbgt,21.0,hrs/bin,0,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,n_wbgt,station_id==209 & month==5
+cimis_2023_stn209_m06_miss_wind_hrs,22.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,station_id==209 & month==6
+offsets_2023_stn209_m06_min_n_wbgt,25.0,hrs/bin,0,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,n_wbgt,station_id==209 & month==6
+cimis_2023_stn209_m07_miss_wind_hrs,79.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,station_id==209 & month==7
+offsets_2023_stn209_m07_min_n_wbgt,19.0,hrs/bin,0,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,n_wbgt,station_id==209 & month==7
+cimis_2023_stn209_m08_miss_wind_hrs,71.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,station_id==209 & month==8
+offsets_2023_stn209_m08_min_n_wbgt,20.0,hrs/bin,0,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,n_wbgt,station_id==209 & month==8
+cimis_2023_stn209_m09_miss_wind_hrs,63.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,station_id==209 & month==9
+offsets_2023_stn209_m09_min_n_wbgt,21.0,hrs/bin,0,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,n_wbgt,station_id==209 & month==9
+cimis_2023_stn209_m10_miss_wind_hrs,43.0,hrs,0,outputs/m2_wbgt/v005_2023_station/cimis_hourly_2023.parquet,wind_speed_2m_mps,station_id==209 & month==10
+offsets_2023_stn209_m10_min_n_wbgt,24.0,hrs/bin,0,outputs/m2_wbgt/v006_2023_station/month_hour_offsets_2023.csv,n_wbgt,station_id==209 & month==10
+worked_a_214_N36.6_W121.5_grid_raw_air_temp_C,38.3737,degC,4,docs/worked_example_2022-09-06_1400.csv,air_temp_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_rel_hum_pct,20.1497,pct,4,docs/worked_example_2022-09-06_1400.csv,rel_hum_pct,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_wind_2m_mps,1.4904,m/s,4,docs/worked_example_2022-09-06_1400.csv,wind_2m_mps,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_solar_global_W_m2,882.3183,W/m2,4,docs/worked_example_2022-09-06_1400.csv,solar_global_W_m2,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_fdir,0.818339,dimensionless,6,docs/worked_example_2022-09-06_1400.csv,fdir,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_solar_direct_W_m2,722.0352,W/m2,4,docs/worked_example_2022-09-06_1400.csv,solar_direct_W_m2,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_cos_zenith,0.862399,dimensionless,6,docs/worked_example_2022-09-06_1400.csv,cos_zenith,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_pressure_hPa,976.4351,hPa,4,docs/worked_example_2022-09-06_1400.csv,pressure_hPa,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_engine_Tnwb_C,23.4061,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Tnwb_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_engine_Tg_C,54.4685,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Tg_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_engine_Ta_C,38.3737,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Ta_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_wbgt_C,31.1153,degC,4,docs/worked_example_2022-09-06_1400.csv,wbgt_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_sep14_wbgt_offset_C,2.1456,degC,4,docs/worked_example_2022-09-06_1400.csv,sep14_wbgt_offset_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_wbgt_corrected_C,28.9698,degC,4,docs/worked_example_2022-09-06_1400.csv,wbgt_corrected_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_hour_gap_grid_minus_stn_C,5.9509,degC,4,docs/worked_example_2022-09-06_1400.csv,hour_gap_grid_minus_stn_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_grid_raw_residual_corr_minus_stn_C,3.8053,degC,4,docs/worked_example_2022-09-06_1400.csv,residual_corr_minus_stn_C,pair==a_214_N36.6_W121.5 & side==grid_raw
+worked_a_214_N36.6_W121.5_station_cimis_air_temp_C,29.5,degC,4,docs/worked_example_2022-09-06_1400.csv,air_temp_C,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_rel_hum_pct,41.0,pct,4,docs/worked_example_2022-09-06_1400.csv,rel_hum_pct,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_wind_2m_mps,6.74,m/s,4,docs/worked_example_2022-09-06_1400.csv,wind_2m_mps,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_solar_global_W_m2,825.0,W/m2,4,docs/worked_example_2022-09-06_1400.csv,solar_global_W_m2,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_fdir,0.760654,dimensionless,6,docs/worked_example_2022-09-06_1400.csv,fdir,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_solar_direct_W_m2,627.5396,W/m2,4,docs/worked_example_2022-09-06_1400.csv,solar_direct_W_m2,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_cos_zenith,0.862236,dimensionless,6,docs/worked_example_2022-09-06_1400.csv,cos_zenith,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_pressure_hPa,976.4351,hPa,4,docs/worked_example_2022-09-06_1400.csv,pressure_hPa,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_engine_Tnwb_C,20.7496,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Tnwb_C,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_engine_Tg_C,38.4487,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Tg_C,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_engine_Ta_C,29.5,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Ta_C,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_wbgt_C,25.1644,degC,4,docs/worked_example_2022-09-06_1400.csv,wbgt_C,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_sep14_wbgt_offset_C,2.1456,degC,4,docs/worked_example_2022-09-06_1400.csv,sep14_wbgt_offset_C,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_hour_gap_grid_minus_stn_C,5.9509,degC,4,docs/worked_example_2022-09-06_1400.csv,hour_gap_grid_minus_stn_C,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_a_214_N36.6_W121.5_station_cimis_residual_corr_minus_stn_C,3.8053,degC,4,docs/worked_example_2022-09-06_1400.csv,residual_corr_minus_stn_C,pair==a_214_N36.6_W121.5 & side==station_cimis
+worked_b_209_N36.9_W121.8_grid_raw_air_temp_C,28.2995,degC,4,docs/worked_example_2022-09-06_1400.csv,air_temp_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_rel_hum_pct,51.326,pct,4,docs/worked_example_2022-09-06_1400.csv,rel_hum_pct,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_wind_2m_mps,2.9902,m/s,4,docs/worked_example_2022-09-06_1400.csv,wind_2m_mps,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_solar_global_W_m2,874.8206,W/m2,4,docs/worked_example_2022-09-06_1400.csv,solar_global_W_m2,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_fdir,0.814506,dimensionless,6,docs/worked_example_2022-09-06_1400.csv,fdir,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_solar_direct_W_m2,712.547,W/m2,4,docs/worked_example_2022-09-06_1400.csv,solar_direct_W_m2,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_cos_zenith,0.860247,dimensionless,6,docs/worked_example_2022-09-06_1400.csv,cos_zenith,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_pressure_hPa,992.0051,hPa,4,docs/worked_example_2022-09-06_1400.csv,pressure_hPa,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_engine_Tnwb_C,22.4793,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Tnwb_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_engine_Tg_C,41.3366,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Tg_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_engine_Ta_C,28.2995,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Ta_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_wbgt_C,26.8328,degC,4,docs/worked_example_2022-09-06_1400.csv,wbgt_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_sep14_wbgt_offset_C,2.262,degC,4,docs/worked_example_2022-09-06_1400.csv,sep14_wbgt_offset_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_wbgt_corrected_C,24.5708,degC,4,docs/worked_example_2022-09-06_1400.csv,wbgt_corrected_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_hour_gap_grid_minus_stn_C,3.2239,degC,4,docs/worked_example_2022-09-06_1400.csv,hour_gap_grid_minus_stn_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_grid_raw_residual_corr_minus_stn_C,0.9618,degC,4,docs/worked_example_2022-09-06_1400.csv,residual_corr_minus_stn_C,pair==b_209_N36.9_W121.8 & side==grid_raw
+worked_b_209_N36.9_W121.8_station_cimis_air_temp_C,27.0,degC,4,docs/worked_example_2022-09-06_1400.csv,air_temp_C,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_rel_hum_pct,42.0,pct,4,docs/worked_example_2022-09-06_1400.csv,rel_hum_pct,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_wind_2m_mps,5.17,m/s,4,docs/worked_example_2022-09-06_1400.csv,wind_2m_mps,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_solar_global_W_m2,820.0,W/m2,4,docs/worked_example_2022-09-06_1400.csv,solar_global_W_m2,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_fdir,0.756706,dimensionless,6,docs/worked_example_2022-09-06_1400.csv,fdir,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_solar_direct_W_m2,620.4985,W/m2,4,docs/worked_example_2022-09-06_1400.csv,solar_direct_W_m2,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_cos_zenith,0.860168,dimensionless,6,docs/worked_example_2022-09-06_1400.csv,cos_zenith,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_pressure_hPa,992.0051,hPa,4,docs/worked_example_2022-09-06_1400.csv,pressure_hPa,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_engine_Tnwb_C,19.3378,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Tnwb_C,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_engine_Tg_C,36.8624,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Tg_C,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_engine_Ta_C,27.0,degC,4,docs/worked_example_2022-09-06_1400.csv,engine_Ta_C,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_wbgt_C,23.6089,degC,4,docs/worked_example_2022-09-06_1400.csv,wbgt_C,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_sep14_wbgt_offset_C,2.262,degC,4,docs/worked_example_2022-09-06_1400.csv,sep14_wbgt_offset_C,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_hour_gap_grid_minus_stn_C,3.2239,degC,4,docs/worked_example_2022-09-06_1400.csv,hour_gap_grid_minus_stn_C,pair==b_209_N36.9_W121.8 & side==station_cimis
+worked_b_209_N36.9_W121.8_station_cimis_residual_corr_minus_stn_C,0.9618,degC,4,docs/worked_example_2022-09-06_1400.csv,residual_corr_minus_stn_C,pair==b_209_N36.9_W121.8 & side==station_cimis

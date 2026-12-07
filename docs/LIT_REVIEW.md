@@ -88,9 +88,9 @@ Entries follow .agents/rules/literature-review.md. Seed list = sources already c
 - Limitations: Low-sun cutoff suppresses spurious twilight beam spikes but depends on accurate mid-hour solar zenith alignment with hourly averaged GHI/SSRD.
 
 ### What Denise should know (2026-12-03 M2 methods verification pass)
-- **Linear-scaling bias correction (`TS12`):** Teutschbein & Seibert (2012) supports additive mean-offset bias correction as a transparent baseline, while their 2013 HESS follow-up explicitly warns against assuming bias stationarity across regimes—directly relevant because our Sep 4–9 heat-wave bias (`+2.39 °C` WBGT) exceeded the seasonal shift mean (`+1.59 °C`).
+- **Linear-scaling bias correction (`TS12`):** Teutschbein & Seibert (2012) supports additive mean-offset bias correction as a transparent baseline, while their 2013 HESS follow-up explicitly warns against assuming bias stationarity across regimes—directly relevant because the Sep 4–9 heat-wave bias exceeded the seasonal shift mean (urban-wind `v002`: `+2.39 °C` vs `+1.59 °C`; native-grid `v004`: `+2.906 °C` uncorrected and `+1.225 °C` after correction vs `+1.756 °C` seasonal uncorrected).
 - **Rural wind exponents (`EPA95`):** EPA ISC3 Vol. II (`EPA-454/B-95-003b`) is the original regulatory source for the rural power-law exponents (`0.07, 0.07, 0.10, 0.15, 0.35, 0.55`) transcribed in Liljegren's `wbgt.c` and omitted from `thermofeel`.
-- **Low-sun beam cutoff (`PVLIB_ERBS`):** `pvlib.irradiance.erbs` defaults to `max_zenith = 87°`, backing our conservative `85°` low-sun `fdir = 0` guard in `v001`/`v002`.
+- **Low-sun beam cutoff (`PVLIB_ERBS`):** `pvlib.irradiance.erbs` defaults to `max_zenith = 87°`, backing the conservative `85°` low-sun `fdir = 0` guard in `v001`/`v002` (retained in `v004`–`v006`).
 - **Verification provenance:** All four URLs/DOIs were opened and verified by Denise's reviewer and are recorded here as VERIFIED.
 - **Decisions / config values affected:** `module2_wbgt.bias_correction` (`TS12`/`TS13`), `module2_wbgt.wind_height_m` / `URBAN_EXP` vs `RURAL_EXP` (`EPA95`), and `module2_wbgt.direct_beam_fraction_method` (`PVLIB_ERBS`).
 

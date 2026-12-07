@@ -241,3 +241,9 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - **Checks:** python -m unittest discover -s tests -v -> 28/28 PASS; all standard + slide + QA maps visually verified.
 - **Usage proxies:** ~24 tool calls, cost class M.
 
+
+## 2026-12-07 | Wording, Provenance Registry, Leader-Line Maps & Shared REL 300 Scale (v0.3.2) | Done
+- **What was done:** Confirmed MIT (code) + CC BY 4.0 (docs/figures) in LICENSE & README.md; replaced 'high end' everywhere with 'the warmer of the two estimates'; removed all first-person pronouns across docs/; updated stale 003 +0.9 C comparison to 004 +1.225 C (vs 2023 +0.622 C); saved complete worked-example inputs & solver components to docs/worked_example_2022-09-06_1400.csv; added 'Station Data Gaps' section to README.md + audited Station 209 2023 monthly missing wind & min n_wbgt; built scripts/build_numbers_registry.py -> docs/numbers_registry.csv (655 unique file-derived entries); updated all 8 REL 300/415 maps (standard + slide) with leader-line CIMIS labels, shared  -36 h REL 300 W colour scale across years, and updated 'How to read' boxes.
+- **Checks:** python -m unittest discover -s tests -v -> 28/28 PASS; all re-rendered maps visually verified; zero remaining 'high end' or prose first-person hits.
+- **Usage proxies:** ~21 tool calls, cost class M.
+

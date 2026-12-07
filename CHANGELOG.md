@@ -2,11 +2,22 @@
 
 All notable changes to **Hidden Heat** are documented in this file.
 
+## [0.3.2] - 2026-12-07 (Wording, Provenance Registry, Leader-Line Maps & Shared REL 300 W Scale)
+
+### Added
+- **Programmatic numbers registry (`scripts/build_numbers_registry.py` → `docs/numbers_registry.csv`):** `655` unique provenance-tracked entries read directly from output files and NIOSH equations (headline & band tables, field counts/ha, validation bias/RMSE/LOSO, 2022 `v004` Sep 4–9 & 2023 Oct 3–8 heat-spell residuals, station missing hours, worked example, and NIOSH thresholds).
+- **Full worked-example inputs & solver components (`docs/worked_example_2022-09-06_1400.csv`):** Complete grid and CIMIS station inputs (`Ta`, `RH`, `2 m wind`, global & direct solar / `fdir`, `cos(SZA)`, pressure) and `thermofeel.liljegren` intermediates (`Tnwb`, `Tg`, `Ta` → `WBGT`) for `2022-09-06 14:00 PDT` (`214 ↔ N36.6_W121.5`, `209 ↔ N36.9_W121.8`).
+- **`README.md` "Station Data Gaps" section & confirmed licenses:** Documented the QC/gap-handling rule (`0` fallback bins in 2022 and 2023; missing station hours affect only correction and validation, not the raw grid), missing-hours table per station × variable × year, and confirmed MIT (code) + CC BY 4.0 (docs & figures) licensing.
+
+### Changed
+- **Standardized wording & third-person style:** Replaced `"high end"` everywhere with `"the warmer of the two estimates"` (and updated 2023 grid-only box text); removed first-person pronouns (`our`, `we`) across `docs/`; updated stale `v003` `+0.9 °C` heat-wave residual references to `v004` `+1.225 °C` (vs. `+0.622 °C` during Oct 3–8, 2023).
+- **Maps (`src/hiddenheat/viz/maps.py`, `figures/`):** Offset all 4 CIMIS station labels into open space with short crimson leader lines (zero overlap with cell labels on standard and slide versions), applied a shared `0–36 h` colour scale across years to all NIOSH REL 300 W maps (`2022 v002`, `2023 station`, `2023 grid-only`; `REL 415 W` retains its own scale), and updated `"How to read this map"` wording.
+
 ## [0.3.1] - 2026-12-07 (2023 Station Mode, Guards & Self-Explanatory Maps)
 
 ### Added
-- **2023 season (May–Oct 2023; DWR 2023 crop map) station mode (`outputs/m2_wbgt/v006_2023_station/`, `outputs/m3_rules/v004_2023_station/`):** Pooled uncorrected shift-hour WBGT bias `+1.898 °C` (`RMSE = 2.836 °C`, trips `±1.0 °C` STOP rule → correction applied); LOSO transfer bias within `±0.4 °C` at every station (`209 +0.388`, `129 −0.358`, `116 −0.048`, `214 +0.046`, pooled `+0.002 °C`); Oct 3–8 hottest-spell pooled corrected residual `+0.622 °C`; station-referenced vs raw-grid `REL 300 W` exceedance hours (`Coastal [0.0, 0.7]`, `Mid-Valley [1.0, 9.3]`, `Inland [1.6, 16.1]`, `Study [0.5, 4.9]`); independent REL 300 W reconciliation `14/14 MATCH`.
-- **Self-explanatory maps (`src/hiddenheat/viz/maps.py`, `figures/`):** Added sea-mask hatching (`n = 4`), labelled CIMIS station stars on adjusted panels, plain-language panel titles (`Adjusted to ground stations (station-referenced)` / `Raw grid — high end (uncorrected)`), and `"How to read this map"` boxes (standard + 2-line `>= 14 pt` slide) across 2022 `v002` (`REL 300 W`, `REL 415 W`), 2023 grid-only (`REL 300 W`), and 2023 station-mode (`REL 300 W`) maps; updated QA figure legend and added `"How to read the maps"` + band-definition sections to `README.md`.
+- **2023 season (May–Oct 2023; DWR 2023 crop map) station mode (`outputs/m2_wbgt/v006_2023_station/`, `outputs/m3_rules/v004_2023_station/`):** Pooled uncorrected shift-hour WBGT bias `+1.898 °C` (`RMSE = 2.836 °C`, trips `±1.0 °C` STOP rule → correction applied); LOSO transfer bias within `±0.4 °C` at every station (`209 +0.388`, `129 −0.358`, `116 −0.048`, `214 +0.046`, pooled `+0.002 °C`); Oct 3–8 hottest-spell pooled corrected residual `+0.622 °C` (vs. `+1.225 °C` in `v004` Sep 4–9, 2022); station-referenced vs raw-grid `REL 300 W` exceedance hours (`Coastal [0.0, 0.7]`, `Mid-Valley [1.0, 9.3]`, `Inland [1.6, 16.1]`, `Study [0.5, 4.9]`); independent REL 300 W reconciliation `14/14 MATCH`.
+- **Self-explanatory maps (`src/hiddenheat/viz/maps.py`, `figures/`):** Added sea-mask hatching (`n = 4`), labelled CIMIS station stars on adjusted panels, plain-language panel titles (`Adjusted to ground stations (station-referenced)` / `Raw grid — the warmer of the two estimates (uncorrected)`), and `"How to read this map"` boxes (standard + 2-line `>= 14 pt` slide) across 2022 `v002` (`REL 300 W`, `REL 415 W`), 2023 grid-only (`REL 300 W`), and 2023 station-mode (`REL 300 W`) maps; updated QA figure legend and added `"How to read the maps"` + band-definition sections to `README.md`.
 - **Unit tests (`tests/test_station_parity_and_guards.py`):** Added 2022 `--mode station` exact parity guard (including pre-existing `config_name` column), unwired-year `ValueError` check, and required `mode_prefix` check (`28/28` tests passing).
 
 ### Fixed

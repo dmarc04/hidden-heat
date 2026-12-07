@@ -36,12 +36,18 @@ def _build_sea_masked_gdf(sea_masked_df: Optional[pd.DataFrame], crs: str) -> Op
     return gpd.GeoDataFrame(sea_masked_df.copy(), geometry=geoms, crs="EPSG:4326").to_crs(crs)
 
 
-# Label offsets (dx, dy, ha, va) in EPSG:3310 m for CIMIS station stars on adjusted panel
-STATION_STAR_OFFSETS = {
-    209: (-1500, -1400, "right", "top"),
-    129: ( 1200,  1800, "left",  "bottom"),
-    116: (-1300,  1700, "right", "bottom"),
-    214: (-1200,  1700, "right", "bottom"),
+# Fixed EPSG:3310 label anchor positions (tx, ty, ha, va) in open space with short leader lines to each CIMIS star
+STATION_LABEL_ANCHORS_STD = {
+    209: (-168800.0, -122500.0, "right",  "center"),  # open Monterey Bay ocean west of 209
+    129: (-152200.0, -118400.0, "center", "bottom"),  # open gap north of N36.9_W121.7
+    116: (-151000.0, -138800.0, "center", "bottom"),  # open gap north of N36.7_W121.7, east of Castroville
+    214: (-134000.0, -150200.0, "center", "bottom"),  # open gap between N36.7_W121.5 and N36.6_W121.5
+}
+STATION_LABEL_ANCHORS_SLIDE = {
+    209: (-168800.0, -124000.0, "right",  "center"),  # open Monterey Bay ocean west of 209
+    129: (-155800.0, -116700.0, "center", "center"),  # open gap between N37.0_W121.8, N37.0_W121.7 & N36.9_W121.7
+    116: (-151200.0, -149900.0, "center", "center"),  # open gap south of N36.7_W121.7, west of Salinas
+    214: (-133800.0, -149800.0, "center", "center"),  # open gap between N36.7_W121.5 and N36.6_W121.5
 }
 
 
@@ -76,9 +82,10 @@ def render_exceedance_basemap(
     year: int = 2022,
     sea_masked_df: Optional[pd.DataFrame] = None,
     stations_df: Optional[pd.DataFrame] = None,
-    sep14_range_txt: str = "+0.2 to +2.5 °C",
+    sep14_range_txt: str = "0.2 to 2.5 °C",
+    vmax_override: Optional[float] = None,
 ) -> None:
-    """Render 2-panel EPSG:3310 exceedance map with sea-mask hatching, CIMIS stars, and 'How to read' box."""
+    """Render 2-panel EPSG:3310 exceedance map with sea-mask hatching, CIMIS stars with leader lines, and 'How to read' box."""
     crs = basemap["crs"]
     xmin, xmax, ymin, ymax = basemap["bounds"]
     dwr_3310 = dwr_gdf.to_crs(crs)
@@ -99,7 +106,8 @@ def render_exceedance_basemap(
     cells_gdf["val_grid"] = cells_gdf["cell_id"].map(gr_map)
     cells_gdf["has_strawberries"] = cells_gdf["strawberry_ha"] > 0
 
-    vmax = float(max(cells_gdf["val_sr"].dropna().max(), cells_gdf["val_grid"].dropna().max(), 1.0))
+    data_vmax = float(max(cells_gdf["val_sr"].dropna().max(), cells_gdf["val_grid"].dropna().max(), 1.0))
+    vmax = float(vmax_override) if vmax_override is not None else data_vmax
     norm = mcolors.Normalize(vmin=0.0, vmax=vmax)
     cmap = plt.get_cmap("YlOrRd")
     km_fmt = mticker.FuncFormatter(lambda val, pos: f"{val / 1000.0:.0f}")
@@ -115,39 +123,40 @@ def render_exceedance_basemap(
     n_flds = len(dwr_3310)
     tot_ha = float(dwr_3310["area_ha"].sum()) if "area_ha" in dwr_3310.columns else float(all_cells_meta["strawberry_ha"].sum())
     season_lbl = f"{year} season (May–Oct {year}; DWR {year} crop map)"
+    scale_note = f"Colour scale shared across years (0–{int(round(vmax))} h)" if vmax_override is not None else "Shared colour scale across panels"
     if limit_key == "rel_300":
-        cbar_lbl_std = f"{year} Season Shift-Hour (07:00–15:00 PDT) NIOSH REL 300 W Exceedance Hours (WBGT ≥ 28.2 °C)"
-        cbar_lbl_slide = f"{year} Shift-Hour NIOSH REL 300 W Exceedance Hours (WBGT ≥ 28.2 °C)"
+        cbar_lbl_std = f"{year} Season Shift-Hour (07:00–15:00 PDT) NIOSH REL 300 W Exceedance Hours (WBGT ≥ 28.2 °C; colour scale shared across years)"
+        cbar_lbl_slide = f"{year} NIOSH REL 300 W Exceedance Hours (WBGT ≥ 28.2 °C; colour scale shared across years)"
         sup_title = (
             f"Hidden Heat {version_tag}: {season_lbl} — NIOSH Moderate Picking (300 W) REL Exceedance Hours\n"
-            f"Shared color scale | DWR {year} Final MAIN_CROP == T20 ({n_flds:,} fields, {tot_ha:,.0f} ha) | EPSG:3310 (km)"
+            f"{scale_note} | DWR {year} Final MAIN_CROP == T20 ({n_flds:,} fields, {tot_ha:,.0f} ha) | EPSG:3310 (km)"
         )
     else:
         cbar_lbl_std = f"{year} Season Shift-Hour (07:00–15:00 PDT) NIOSH REL 415 W Exceedance Hours (WBGT ≥ 26.6 °C)"
         cbar_lbl_slide = f"{year} Shift-Hour NIOSH REL 415 W Exceedance Hours (WBGT ≥ 26.6 °C)"
         sup_title = (
             f"Hidden Heat {version_tag}: {season_lbl} — NIOSH Heavy-Work (415 W) REL Exceedance Hours\n"
-            f"Shared color scale | DWR {year} Final MAIN_CROP == T20 ({n_flds:,} fields, {tot_ha:,.0f} ha) | EPSG:3310 (km)"
+            f"{scale_note} | DWR {year} Final MAIN_CROP == T20 ({n_flds:,} fields, {tot_ha:,.0f} ha) | EPSG:3310 (km)"
         )
 
     if slide_mode:
-        fig, axes = plt.subplots(1, 2, figsize=(13.33, 11.2), sharex=True, sharey=True, dpi=220)
+        fig, axes = plt.subplots(1, 2, figsize=(13.33, 11.4), sharex=True, sharey=True, dpi=220)
         panel_specs = [
             ("val_sr", "Adjusted to ground stations\n(station-referenced)"),
-            ("val_grid", "Raw grid — high end\n(uncorrected)"),
+            ("val_grid", "Raw grid — the warmer of the\ntwo estimates (uncorrected)"),
         ]
-        fs_title, fs_axis, fs_tick = 15.5, 14.0, 14.0
+        fs_title, fs_axis, fs_tick = 15.0, 14.0, 14.0
         fs_cell, fs_nosc, fs_city = 14.0, 14.0, 14.0
         fs_bay, fs_leg, fs_sb, fs_na, fs_cbar, fs_footer = 14.5, 14.0, 14.0, 16.0, 14.0, 14.0
     else:
-        fig, axes = plt.subplots(1, 2, figsize=(14.2, 10.6), sharex=True, sharey=True, dpi=220)
+        fig, axes = plt.subplots(1, 2, figsize=(14.4, 10.7), sharex=True, sharey=True, dpi=220)
         panel_specs = [
             ("val_sr", "Adjusted to ground stations (station-referenced)"),
-            ("val_grid", "Raw grid — high end (uncorrected)"),
+            ("val_grid", "Raw grid — the warmer of the two estimates (uncorrected)"),
         ]
-        fs_title, fs_axis, fs_tick = 10.6, 9.5, 8.8
+        fs_title, fs_axis, fs_tick = 10.2, 9.5, 8.8
         fs_cell, fs_nosc, fs_city = 6.3, 5.8, 8.1
-        fs_bay, fs_leg, fs_sb, fs_na, fs_cbar, fs_footer = 10.5, 8.0, 8.5, 12.0, 9.2, 7.6
+        fs_bay, fs_leg, fs_sb, fs_na, fs_cbar, fs_footer = 10.5, 8.0, 8.5, 12.0, 9.0, 7.6
 
     halo = [pe.withStroke(linewidth=3.0 if slide_mode else 2.4, foreground="white", alpha=0.92)]
     bay_halo = [pe.withStroke(linewidth=2.5, foreground="#d9e8f2", alpha=0.9)]
@@ -221,23 +230,26 @@ def render_exceedance_basemap(
                     zorder=6.0,
                 )
 
-        # CIMIS stations as labelled stars on the Adjusted (left) panel
+        # CIMIS stations as labelled stars on the Adjusted (left) panel with short leader lines into open space
         if idx == 0 and stations_df is not None and len(stations_df) > 0:
-            slide_star_offsets = {
-                209: (-1500, -1400, "right", "top"),
-                129: ( 1200,  1800, "left",  "bottom"),
-                116: ( 1200,  1500, "left",  "bottom"),
-                214: (-1200,  1700, "right", "bottom"),
-            }
+            anchors = STATION_LABEL_ANCHORS_SLIDE if slide_mode else STATION_LABEL_ANCHORS_STD
             for _, sr in stations_df.iterrows():
                 sid = int(sr["station_id"])
                 sx, sy = to_3310.transform(float(sr["longitude"]), float(sr["latitude"]))
                 ax.scatter([sx], [sy], s=190 if slide_mode else 135, facecolor="#cb181d", edgecolor="white", linewidth=1.0, marker="*", zorder=7.8)
-                odx, ody, ha_s, va_s = (slide_star_offsets if slide_mode else STATION_STAR_OFFSETS).get(sid, (1200, 1500, "left", "bottom"))
-                ax.text(
-                    sx + odx, sy + ody, f"#{sid}" if slide_mode else f"CIMIS {sid}",
-                    ha=ha_s, va=va_s, fontsize=14.0 if slide_mode else 7.6,
-                    fontweight="bold", color="#99000d", path_effects=halo, zorder=8.2,
+                tx, ty, ha_s, va_s = anchors.get(sid, (sx + 1500.0, sy + 1500.0, "left", "bottom"))
+                ax.annotate(
+                    f"#{sid}" if slide_mode else f"CIMIS {sid}",
+                    xy=(sx, sy),
+                    xytext=(tx, ty),
+                    ha=ha_s,
+                    va=va_s,
+                    fontsize=14.0 if slide_mode else 7.6,
+                    fontweight="bold",
+                    color="#99000d",
+                    path_effects=halo,
+                    arrowprops=dict(arrowstyle="-", color="#99000d", lw=1.2 if slide_mode else 1.0, shrinkA=1, shrinkB=5),
+                    zorder=8.2,
                 )
 
         for _, pr in places_df.iterrows():
@@ -303,13 +315,13 @@ def render_exceedance_basemap(
 
     how_to_read_std = (
         "How to read this map\n"
-        f"• Adjusted panel: each pixel is shifted by its nearest CIMIS station's typical grid-minus-station gap for that month and hour "
-        f"(e.g., {sep14_range_txt} on September afternoons). This fixes the grid's average error, not extremes.\n"
-        "• Read the two panels as a range: adjusted = lower end, raw = high end.\n"
+        f"• Adjusted panel: each pixel is lowered by its nearest CIMIS station's typical gap (grid minus station) for that month and hour — "
+        f"e.g., {sep14_range_txt} on September afternoons in {year}. This fixes the grid's average error, not extremes.\n"
+        "• Read the two panels as a range: adjusted = lower estimate, raw grid = the warmer of the two estimates.\n"
         "• Hatched blue: no weather data (mostly water); blue fields use the nearest land pixel."
     )
     how_to_read_slide = (
-        f"How to read: Left = adjusted to CIMIS stars (lower end; {sep14_range_txt} Sep 2 pm); right = raw grid (high end).\n"
+        f"How to read: Left = lowered by CIMIS gap ({sep14_range_txt} Sep 2 pm, {year}); right = the warmer of the two estimates.\n"
         "Hatched blue = no weather data (mostly water); blue fields use the nearest land pixel."
     )
 
@@ -639,30 +651,32 @@ def render_exceedance_basemap_grid_only(
         "• Each square = one ERA5-Land weather pixel\n"
         "  (~9 × 11 km). Colour = hours over the NIOSH\n"
         "  moderate-work limit (WBGT ≥ 28.2 °C),\n"
-        "  7 am–3 pm, May–Oct.\n\n"
+        f"  7 am–3 pm, May–Oct (colour scale shared\n"
+        f"  across years: 0–{int(round(vmax))} h).\n\n"
         "• Hatched blue squares: no weather data —\n"
         "  ERA5-Land treats these pixels as mostly water.\n"
         "  Blue fields there use the nearest land\n"
         "  pixel's weather.\n\n"
-        "• Raw grid, not adjusted to ground stations:\n"
-        "  in 2022 it ran ~1.8 °C warmer than CIMIS\n"
-        "  stations, so read these hours as the high end.\n\n"
+        "• Raw grid — not adjusted to ground stations.\n"
+        "  It averaged ~1.8–1.9 °C above nearby CIMIS\n"
+        "  stations (2022: +1.76 °C; 2023: +1.90 °C),\n"
+        "  so these hours are likely on the warm side.\n\n"
         "• Small-acreage cells carry little weight —\n"
         "  check the ha label."
     )
     how_to_read_slide = (
-        "How to read: Squares (~9 × 11 km) show raw grid hours ≥ 28.2 °C (high end; ~1.8 °C warm vs CIMIS in 2022).\n"
+        "How to read: Raw grid hours ≥ 28.2 °C (~1.8–1.9 °C above CIMIS; colour scale shared across years).\n"
         "Hatched blue = no weather data (mostly water); blue fields use the nearest land pixel."
     )
 
     if slide_mode:
         ax.set_title(
             f"{year} season (May–Oct {year}; DWR {year} crop map) — {thresh_txt}\n"
-            "Raw grid — high end (uncorrected; ~1.8 °C warmer than CIMIS in 2022)",
+            f"Raw grid — the warmer of the two estimates (uncorrected; colour scale shared across years: 0–{int(round(vmax))} h)",
             fontsize=14.0, fontweight="bold", pad=10, linespacing=1.18,
         )
         cbar = fig.colorbar(sm, ax=ax, fraction=0.042, pad=0.03)
-        cbar.set_label(f"{year} Shift-Hour Exceedance Hours", fontsize=fs_cbar, fontweight="bold")
+        cbar.set_label(f"{year} Exceedance Hours (shared 0–{int(round(vmax))} h)", fontsize=fs_cbar, fontweight="bold")
         cbar.ax.tick_params(labelsize=fs_tick)
         ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.22, 1.0), fontsize=fs_leg, frameon=True, framealpha=0.95)
         fig.text(
@@ -680,12 +694,12 @@ def render_exceedance_basemap_grid_only(
     else:
         fig.suptitle(
             f"Hidden Heat — {year} season (May–Oct {year}; DWR {year} crop map): {thresh_txt}\n"
-            "Uncorrected (grid-only) — high end of the range (in 2022 raw grid ran +1.76 °C warmer than CIMIS stations)",
+            f"Raw grid — not adjusted to ground stations (colour scale shared across years: 0–{int(round(vmax))} h)",
             fontsize=10.6, fontweight="bold", y=0.975, linespacing=1.22,
         )
-        cbar_ax = fig.add_axes([0.08, 0.078, 0.54, 0.020])
+        cbar_ax = fig.add_axes([0.11, 0.078, 0.56, 0.020])
         cbar = fig.colorbar(sm, cax=cbar_ax, orientation="horizontal")
-        cbar.set_label(f"{year} Season Shift-Hour (07:00–15:00 PDT) {thresh_txt} Exceedance Hours (Raw Grid)", fontsize=fs_cbar, fontweight="bold")
+        cbar.set_label(f"{year} Shift-Hour {thresh_txt} Exceedance Hours (Raw Grid; colour scale shared across years)", fontsize=8.8, fontweight="bold")
         cbar.ax.tick_params(labelsize=fs_tick)
         fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.665, 0.895), ncol=1, fontsize=8.1, frameon=True, framealpha=0.95)
         fig.text(

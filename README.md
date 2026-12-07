@@ -68,7 +68,7 @@ Requires an Earth Engine account and a Google Cloud project registered for Earth
 | Mode | Command | Requirements | Output & Caveat |
 | --- | --- | --- | --- |
 | **Station mode (`--mode station`)** | `hiddenheat run --year 2022 --mode station` | Earth Engine + `CIMIS_APPKEY` in `.env` | Produces dual estimates: station-referenced (primary, bias-corrected to CIMIS) and uncorrected grid. |
-| **Grid mode (`--mode grid`)** | `hiddenheat run --year 2023 --mode grid` | Earth Engine only (no CIMIS key needed) | Uncorrected (grid-only) — warm end of the range (`+1.76 °C` pooled shift-hour bias vs CIMIS stations in 2022). |
+| **Grid mode (`--mode grid`)** | `hiddenheat run --year 2023 --mode grid` | Earth Engine only (no CIMIS key needed) | Raw grid — the warmer of the two estimates (uncorrected; averaged `+1.76 °C` above nearby CIMIS stations in 2022 and `+1.90 °C` in 2023). |
 
 - **Supported Years:** Wired and tested: **2022, 2023** (`time.years_supported: [2022, 2023]`). DWR `MAIN_CROP` also exists for **2019–2021** — add the year's REST URL to `config/pajaro_salinas.yaml` (`fields.dwr_rest_urls` and `time.years_supported`) to enable (untested). Requesting an unwired year raises a clear `ValueError` rather than `KeyError`.
 - **`--live-gee`:** Fetches CA DWR Final strawberry fields via ArcGIS REST (when no local GeoParquet is present) and extracts monthly `ECMWF/ERA5_LAND/HOURLY` directly from Earth Engine at native `crsTransform` with pre-month image-count and band availability checks. Without `--live-gee`, `hiddenheat run` executes offline against cached inputs (defaulting to `outputs/m2_wbgt/v004/`).
@@ -88,28 +88,48 @@ python -m unittest discover -s tests -v
 - **Weather & WBGT Engine (Module 2):** Hourly `ECMWF/ERA5_LAND/HOURLY` (May 1–Oct 31, 4,416 hours) extracted month-by-month at native `crsTransform` with pre-month availability checks, mid-hour (`t − 30 min`) Erbs (1982) diffuse/direct decomposition, and EPA ISC3 rural wind-height scaling (`10 m → 2 m`, 0.13 m/s floor). *(For larger study areas or multi-year runs, Earth Engine batch export via `toAsset` is the recommended scaling route.)* WBGT uses `thermofeel.liljegren.wbgt` from `thermofeel 2.2.0` — an internal function, pinned exactly; a test checks the version and 7-argument signature. See [docs/WBGT_ENGINE.md](docs/WBGT_ENGINE.md), [docs/WBGT_PROVENANCE.md](docs/WBGT_PROVENANCE.md), and [CHANGELOG.md](CHANGELOG.md).
 - **Distance-Band Definition (Cell Zone vs. Field Centroid):** All Module 3 exposure and rest-gap summaries (`band_summary_m3_*.csv`, `presentation_headline_table_*.csv`, `season_total_unmet_rest_*.csv`) group strawberry hectares by the distance band (`Coastal <10 km`, `Mid-Valley 10–20 km`, `Inland >=20 km` from the ESA WorldCover v200 open-ocean shoreline) of each field's **assigned native ERA5-Land `0.1°` pixel centre** (`strawberry_ha_per_native_cell_*.csv :: zone`), because weather and exceedance hours are defined at the pixel level. (By contrast, the standalone Module 1 field-inventory summary `dwr_main_2022_area_by_band_and_county.csv` classifies each field polygon by its own centroid distance to the shoreline.)
 - **Regulatory Rest-Gap Engine (Module 3):** Evaluates 06:00–15:00 PDT shifts (hour-ending 07:00–15:00, 9 h) under NIOSH (2016) REL/RAL time-weighted average work/rest equations versus Cal/OSHA Title 8 §3395 (≥ 95 °F / 35.0 °C trigger: +10 min net / +5 min nominal per 2 h) plus IWC Order 14 baseline breaks (20 min).
+- Key results and their source files: [docs/numbers_registry.csv](docs/numbers_registry.csv) (regenerate with `scripts/build_numbers_registry.py`).
+
+---
+
+## Station Data Gaps
+
+- **QC & gap-handling rule (identical in 2022 and 2023):** Any CIMIS hourly observation carrying a severe/synthetic/unverified QC flag (`M, S, I, N, A, E, Q, P, T, H, L`) or falling outside physical bounds is set to missing (`NaN`); no gap filling or interpolation is performed. A station hour is dropped from WBGT pairing if any required input (`air_temp_C`, `rel_hum_pct`, `sol_rad_W_m2`, or `wind_speed_2m_mps`) is missing. Month × local-hour bias bins with fewer than `10` valid pairs fall back to the station's seasonal hour-of-day mean; **`0` fallback bins were triggered in 2022 (`min n_wbgt = 21`) and `0` in 2023 (`min n_wbgt = 19`)**.
+- **Scope of impact:** Missing station hours affect only the correction and validation, not the raw grid.
+
+| Year | CIMIS Station | Missing `T` / `RH` / `Td` (hrs) | Missing Solar (hrs) | Missing 2 m Wind (hrs) | Missing Any WBGT Input (hrs / 4,416) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2022 | `209` Watsonville West II | 20 / 20 / 20 | 0 | 15 | 35 |
+| 2022 | `129` Pajaro | 40 / 40 / 40 | 0 | 43 | 83 |
+| 2022 | `116` Salinas North | 5 / 5 / 5 | 0 | 54 | 59 |
+| 2022 | `214` Salinas South II | 34 / 34 / 34 | 0 | 1 | 35 |
+| 2023 | `209` Watsonville West II | 1 / 1 / 1 | 0 | 325 | 326 |
+| 2023 | `129` Pajaro | 0 / 0 / 0 | 0 | 73 | 73 |
+| 2023 | `116` Salinas North | 5 / 5 / 5 | 0 | 45 | 50 |
+| 2023 | `214` Salinas South II | 0 / 0 / 0 | 0 | 14 | 14 |
 
 ---
 
 ## How to Read the Maps
 
 ### Single-Panel Raw Grid Maps (e.g., 2023 Grid-Only)
-- Each square = one ERA5-Land weather pixel (~9 × 11 km). Colour = hours over the NIOSH moderate-work limit (WBGT ≥ 28.2 °C), 7 am–3 pm, May–Oct.
+- Each square = one ERA5-Land weather pixel (~9 × 11 km). Colour = hours over the NIOSH moderate-work limit (WBGT ≥ 28.2 °C), 7 am–3 pm, May–Oct (colour scale shared across years: 0–36 h).
 - Hatched blue squares: no weather data — ERA5-Land treats these pixels as mostly water. Blue fields there use the nearest land pixel's weather.
-- Raw grid, not adjusted to ground stations: in 2022 it ran ~1.8 °C warmer than CIMIS stations (and ~1.9 °C warmer in 2023), so read these hours as the high end.
+- Raw grid — not adjusted to ground stations. It averaged ~1.8–1.9 °C above nearby CIMIS stations (2022: +1.76 °C; 2023: +1.90 °C), so these hours are likely on the warm side.
 - Small-acreage cells carry little weight — check the `ha` label.
 
 ### Two-Panel Comparison Maps (Station-Adjusted vs. Raw Grid)
-- **Adjusted panel (`Adjusted to ground stations (station-referenced)`):** Each pixel is shifted by its nearest CIMIS station's typical grid-minus-station gap for that month and hour (e.g., `+0.2 to +2.5 °C` on September 14:00 afternoons in 2022; `+1.0 to +1.7 °C` in 2023). This fixes the grid's average error, not extremes. Red stars mark the four active CIMIS stations.
-- **Read the two panels as a range:** adjusted = lower end, raw grid = high end.
+- **Adjusted panel (`Adjusted to ground stations (station-referenced)`):** Each pixel is lowered by its nearest CIMIS station's typical gap (grid minus station) for that month and hour — e.g., `0.2 to 2.5 °C` on September afternoons in 2022 (`1.0 to 1.7 °C` in 2023). This fixes the grid's average error, not extremes. Red stars mark the four active CIMIS stations.
+- **Read the two panels as a range:** adjusted = lower estimate, raw grid = the warmer of the two estimates.
 - **Hatched blue:** no weather data (mostly water); blue fields use the nearest land pixel.
+- **Shared colour scale:** All NIOSH REL 300 W maps share a single 0–36 h colour scale across years; REL 415 W maps use their own scale.
 
 ---
 
 ## Limitations
 
 1. **Grid resolution:** ERA5-Land is 0.1° (~11 km), averaging across microclimates within each cell; two coastal pixels with strawberry fields are sea-masked in ERA5-Land and borrow weather from the nearest valid native pixel (logged explicitly in `v004`).
-2. **Station non-stationarity:** Mean month × hour linear scaling reduces seasonal bias near zero but under-corrects extreme heat-wave peaks (e.g., Sep 4–9, 2022).
+2. **Station non-stationarity:** Mean month × hour linear scaling reduces seasonal bias near zero but under-corrects extreme heat-wave peaks (`+1.225 °C` pooled corrected residual during Sep 4–9, 2022 in `v004`; `+0.622 °C` during Oct 3–8, 2023 in `v006_2023_station`).
 3. **WBGT solver & solar constants:** `thermofeel` uses solar constant `E0 = 1` in the Erbs clearness index and hourly averages rather than sub-hourly peak gusts; results are reported alongside both station-referenced and uncorrected grid estimates.
 4. **Shift assumption:** Analysis uses a fixed 06:00–15:00 PDT 9-hour shift and standardized 300 W (moderate) / 415 W (heavy) metabolic rates.
 
@@ -122,8 +142,8 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Licensing
+## License
 
-- **Code:** Licensed under the [MIT License](LICENSE).
-- **Documentation and Figures (`docs/`, `figures/`):** Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **Third-Party Data and Software:** Remain under their original licenses and terms of use; see [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+- **Code:** [MIT License](LICENSE) (`Copyright (c) 2026 Denise Marc`).
+- **Documentation and Figures (`docs/`, `figures/`):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Third-party data keep their own licenses — see [ATTRIBUTIONS.md](ATTRIBUTIONS.md).

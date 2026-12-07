@@ -83,13 +83,13 @@ Compiled strictly from `docs/LIT_REVIEW.md`, `config.yaml`, `docs/PROJECT_BRIEF.
 | Olofsson et al. (2014) `[UNVERIFIED]` | M1 | Stratum-weighted accuracy assessment and area-adjusted strawberry estimate (3,434 ha, 95% CI [2,066, 4,802]) |
 | Brown et al. (2025); Boryan et al. (2011); Roberts et al. (2017); Belgiu & Drăguţ (2016); Bolda et al. (2022) `[UNVERIFIED]` | M1 | Spatial-block CV, CDL/AlphaEarth kNN & RF prototype design (retired in M1 v004 after test F1 <= 0.31, TDD §6) |
 | ESA WorldCover v200; U.S. Census TIGERweb `[UNVERIFIED]` | M1, M2 | Open-ocean Monterey Bay shoreline distance (excluding sloughs/harbors), 14 >90%-water block exclusion, and auditable place labels |
-| ECMWF ERA5-Land Hourly `[UNVERIFIED]` | M2 | 2022 hourly meteorological inputs (`t2m`, `d2m`, `u10/v10`, `sp`, de-accumulated hourly `ssrd`) across 13 study-area cells |
+| ECMWF ERA5-Land Hourly `[UNVERIFIED]` | M2 | 2022–2023 hourly meteorological inputs (`t2m`, `d2m`, `u10/v10`, `sp`, de-accumulated hourly `ssrd`) across 23 valid native 0.1° pixels (13 shifted cells in frozen `v003` presentation) |
 | DWR CIMIS (2026) | M2 | Ground-truth hourly metric weather at 4 active stations (209, 129, 116, 214; #19 disconnected 2019) over irrigated grass |
 | Liljegren et al. (2008); Brimicombe et al. (2022) `[UNVERIFIED]` | M2 | Physical energy-balance outdoor WBGT (`0.1 Ta + 0.2 Tg + 0.7 Tnw`) solved via `thermofeel.liljegren.wbgt` (Buck 1981 `esat`) |
 | U.S. EPA (1995); Liljegren et al. (2008) `wbgt.c` (`LIL08_CODE`) | M2 | Pasquill–Gifford rural wind-profile power-law exponents (`0.07, 0.07, 0.10, 0.15, 0.35, 0.55`) for 10 m → 2 m farmland wind scaling |
 | Spencer (1971) `[UNVERIFIED]`; Duffie & Beckman (2013) `[UNVERIFIED]` | M2 | Mid-hour (`t − 30 min`) solar zenith geometry (checked against NOAA Salinas solstice: 13:08 PDT, 76.77°) |
 | Erbs et al. (1982) `[UNVERIFIED]`; pvlib `erbs` (`PVLIB_ERBS`) | M2 | Direct-beam fraction (`fdir`) decomposition and software precedent (`max_zenith = 87°`) for the 85° low-sun `fdir = 0` cutoff |
-| Teutschbein & Seibert (2012, 2013) | M2 | `month × local_hour` additive linear-scaling bias correction and non-stationarity caveat (+0.9 °C Sep 4–9 heat-wave WBGT residual) |
+| Teutschbein & Seibert (2012, 2013) | M2 | `month × local_hour` additive linear-scaling bias correction and non-stationarity caveat (`+1.225 °C` Sep 4–9, 2022 `v004` heat-wave WBGT residual; `+0.622 °C` Oct 3–8, 2023; `+0.9 °C` in frozen `v003`) |
 | Parajuli et al. (2024, 2025, 2026); Kong & Huber (2022); Tustin et al. (2018); Langer et al. (2021) `[UNVERIFIED]` | Background, M2, M3 | Regional California farmworker WBGT context (Imperial/Coachella baseline), irrigation microclimate effects, and Cal/OSHA protection gap |
 | NIOSH (2016) `[UNVERIFIED]` | M3 | Acclimatized REL (`56.7 − 11.5·log10(M)`) and unacclimatized RAL (`59.9 − 14.1·log10(M)`) WBGT exposure limit equations |
 | OSHA workload table `[UNVERIFIED]` | M3 | Metabolic work rates: `300 W` (moderate: picking fruit/vegetables — headline), `415 W` (heavy — upper end), `115 W` (rest sitting) |

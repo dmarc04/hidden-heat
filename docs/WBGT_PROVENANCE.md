@@ -296,7 +296,7 @@ Read-only forensic audit tracing every computation step for **(A) ERA5-Land Grid
 
 - **CRITICAL DOUBLE-SCALING CHECK (verified from installed `liljegren.py:279-314`):**
   - `thermofeel.liljegren.wbgt()` does **NOT** call `wind_speed_2m()`, does **NOT** apply `URBAN_EXP` or any power-law height scaling, and does **NOT** apply `MIN_WIND_10M = 0.62 m/s`. Its docstring (`L290`) explicitly states: ``speed_2m is the wind already scaled to 2 m.`` It passes `speed_2m` unmodified to `solve_globe` and `solve_wetbulb` (`L309-310`), which apply only `np.maximum(speed, MIN_SPEED)` (`MIN_SPEED = 0.13 m/s`, `L130, L141`).
-  - **Verdict:** **NEITHER our `v003` 2 m rural grid wind NOR our 2 m CIMIS station wind is scaled a second time.** *(Note: public `thermofeel.calculate_wbgt_liljegren()` at `thermofeel.py:783-793` DOES internally scale 10 m → 2 m via `URBAN_EXP`; it was used only in earlier `v000_preview` and `v001` with raw 10 m ERA5-Land wind, never with 2 m wind.)*
+  - **Verdict:** **NEITHER the `v003` 2 m rural grid wind NOR the 2 m CIMIS station wind is scaled a second time.** *(Note: public `thermofeel.calculate_wbgt_liljegren()` at `thermofeel.py:783-793` DOES internally scale 10 m → 2 m via `URBAN_EXP`; it was used only in earlier `v000_preview` and `v001` with raw 10 m ERA5-Land wind, never with 2 m wind.)*
 
 ---
 
