@@ -61,10 +61,9 @@ class TestTimeSolarAndEngine(unittest.TestCase):
             self.assertLess(float(sza_deg[peak_idx]), 16.0)
 
     def test_thermofeel_version_and_liljegren_signature_guard(self):
-        """Guard minimum thermofeel version (>=2.2.0) and exact liljegren.wbgt parameter signature."""
+        """Guard exact pinned thermofeel==2.2.0 version and exact liljegren.wbgt parameter signature."""
         ver_str = importlib.metadata.version("thermofeel")
-        parts = tuple(int(x) for x in ver_str.split(".")[:2])
-        self.assertGreaterEqual(parts, (2, 2), f"Expected thermofeel >= 2.2, got {ver_str}")
+        self.assertEqual(ver_str, "2.2.0", f"Expected pinned thermofeel==2.2.0, got {ver_str}")
 
         sig = inspect.signature(tf_liljegren.wbgt)
         params = list(sig.parameters.keys())

@@ -6,7 +6,7 @@ Technical reference for how Hidden Heat computes outdoor sun-exposed Wet-Bulb Gl
 
 ## 1. Architecture & Solver Contract
 
-Hidden Heat **does not re-implement the Liljegren et al. (2008) heat-balance equations** from scratch. Instead, [src/hiddenheat/wbgt/engine.py](../src/hiddenheat/wbgt/engine.py) wraps **`thermofeel.liljegren.wbgt`** (`thermofeel >= 2.2.0`, Brimicombe et al., 2022):
+Hidden Heat **does not re-implement the Liljegren et al. (2008) heat-balance equations** from scratch. Instead, [src/hiddenheat/wbgt/engine.py](../src/hiddenheat/wbgt/engine.py) wraps **`thermofeel.liljegren.wbgt`** (pinned strictly to **`thermofeel==2.2.0`**, Brimicombe et al., 2022):
 
 ```python
 thermofeel.liljegren.wbgt(
@@ -20,7 +20,7 @@ thermofeel.liljegren.wbgt(
 ) -> wbgt_K    # returned in Kelvin; converted via wbgt_K - 273.15 -> deg C
 ```
 
-This exact 7-parameter signature and minimum package version (`>= 2.2.0`) are guarded automatically by [tests/test_time_and_engine.py](../tests/test_time_and_engine.py).
+This exact 7-parameter signature and exact pinned package version (`2.2.0`) are guarded automatically by [tests/test_time_and_engine.py](../tests/test_time_and_engine.py).
 
 ---
 

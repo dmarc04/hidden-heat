@@ -93,7 +93,7 @@ module1_fields:
 
 module2_wbgt:
   path_primary: "A_era5land"
-  wbgt_library_primary: "thermofeel>=2.2 thermofeel.liljegren.wbgt"   # Brimicombe et al. (2022)
+  wbgt_library_primary: "thermofeel==2.2.0 thermofeel.liljegren.wbgt"   # Brimicombe et al. (2022)
   wbgt_library_check: "PyWBGT (Kong & Huber 2022)"
   wind_height_m:
     source: 10
