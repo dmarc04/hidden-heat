@@ -2,7 +2,7 @@
   "winner_key": "improved_rf_pixel",
   "winner_reason": "Top stratum-weighted F1 was overnight_rf_asset (0.2241, CI [0.063, 0.469]), whose 95% CI overlaps substantially with improved_rf (0.1507, CI [0.032, 0.321]); per approved rule, preferring improved_rf.",
   "improved_rf": {
-    "train_asset": "projects/dmarcenvs115c/assets/hidden_heat/m1_train_samples_v002_2022",
+    "train_asset": "projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_train_samples_v002_2022",
     "cdl_ratios": "1:5:10 (1000 strawberry : 5000 other_crop : 10000 non_crop)",
     "number_of_trees": 200,
     "min_leaf_population": 2,
@@ -36,7 +36,7 @@
   },
   "test_n_valid": 183,
   "train_n_valid": 69,
-  "export_asset_id": "projects/dmarcenvs115c/assets/hidden_heat/m1_mask_best_2022",
+  "export_asset_id": "projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_mask_best_2022",
   "export_asset_task_id": "XQI7BDLT4FALGIG5TBAASSG3",
   "export_drive_task_id": "KFMLF7Q65RSOACZP2VIBLVD5"
 }

@@ -35,23 +35,32 @@
  * =====================================================================
  */
 
-// ===== SECTION 1: Configuration & Asset Definitions =====
+// ===== SECTION 1: User Parameters (edit these for a new region or year) =====
 
-// Supply your own Google Earth Engine Cloud project ID below:
-var ASSET_FOLDER = 'projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat';
-var CANDIDATE_ASSET_ID = ASSET_FOLDER + '/m1_candidates_2022';
-var LABELS_ASSET_PREFIX = ASSET_FOLDER + '/naip_labels_2022';
+var GEE_PROJECT_ID = '<YOUR_GEE_PROJECT_ID>';                         // Supply your own GEE Cloud project ID
+var AOI            = ee.Geometry.BBox(-121.90, 36.55, -121.50, 37.00); // Study area bounding box (WGS84)
+var YEAR           = 2022;                                             // NAIP imagery year
+var EXPORT_NAME    = 'naip_labels_' + YEAR;                            // Prefix for cumulative batch assets (_b01, _b02, ...)
+var CLASSES        = [
+  {key: 'strawberry', code:  1, color: '#D32F2F', button: '1. Strawberry (Plastic beds / berry canopy)'},
+  {key: 'other_crop', code:  2, color: '#388E3C', button: '2. Other Crop (Vegetables / vines / tree fruit)'},
+  {key: 'non_crop',   code:  0, color: '#1976D2', button: '3. Non-Crop (Urban / road / bare / natural veg)'},
+  {key: 'unsure',     code: -1, color: '#757575', button: '4. Unsure (Mixed pixel / parcel edge / ambiguous)'}
+];
 
-// Study area bounding box for NAIP filtering
-var BBOX = ee.Geometry.BBox(-121.90, 36.55, -121.50, 37.00);
+// Derived Earth Engine asset paths (no personal IDs hard-coded)
+var ASSET_FOLDER        = 'projects/' + GEE_PROJECT_ID + '/assets/hidden_heat';
+var CANDIDATE_ASSET_ID  = ASSET_FOLDER + '/m1_candidates_' + YEAR;
+var LABELS_ASSET_PREFIX = ASSET_FOLDER + '/' + EXPORT_NAME;
+var BBOX                = AOI;
 
-// Load NAIP 2022 Collection (all 57 DOQQs acquired May 2022)
-var naip2022 = ee.ImageCollection('USDA/NAIP/DOQQ')
-  .filterBounds(BBOX)
-  .filterDate('2022-01-01', '2023-01-01');
+// Load NAIP collection for YEAR
+var naipCollection = ee.ImageCollection('USDA/NAIP/DOQQ')
+  .filterBounds(AOI)
+  .filterDate(YEAR + '-01-01', (YEAR + 1) + '-01-01');
 
-var naipRgb = naip2022.select(['R', 'G', 'B']).mosaic();
-var naipCir = naip2022.select(['N', 'R', 'G']).mosaic();
+var naipRgb = naipCollection.select(['R', 'G', 'B']).mosaic();
+var naipCir = naipCollection.select(['N', 'R', 'G']).mosaic();
 
 // Load pre-generated candidate points (blind: point_id, block_id, lon, lat only)
 var candidatesFc = ee.FeatureCollection(CANDIDATE_ASSET_ID);
@@ -65,11 +74,11 @@ var visCir = {min: 0, max: 255};
 
 Map.clear();
 Map.setOptions('HYBRID');
-Map.centerObject(BBOX, 11);
+Map.centerObject(AOI, 11);
 
 // Add base imagery layers
-Map.addLayer(naipCir, visCir, 'NAIP 2022 False Color (CIR: N-R-G)', false);
-Map.addLayer(naipRgb, visRgb, 'NAIP 2022 True Color (R-G-B)', true);
+Map.addLayer(naipCir, visCir, 'NAIP ' + YEAR + ' False Color (CIR: N-R-G)', false);
+Map.addLayer(naipRgb, visRgb, 'NAIP ' + YEAR + ' True Color (R-G-B)', true);
 
 // Add candidate points as neutral small white circles
 var candidatesVis = candidatesFc.style({
@@ -201,10 +210,9 @@ function makeClassButton(label, color, className, classCode) {
   });
 }
 
-sidebar.add(makeClassButton('1. Strawberry (Plastic beds / berry canopy)', '#D32F2F', 'strawberry', 1));
-sidebar.add(makeClassButton('2. Other Crop (Vegetables / vines / tree fruit)', '#388E3C', 'other_crop', 2));
-sidebar.add(makeClassButton('3. Non-Crop (Urban / road / bare / natural veg)', '#1976D2', 'non_crop', 0));
-sidebar.add(makeClassButton('4. Unsure (Mixed pixel / parcel edge / ambiguous)', '#757575', 'unsure', -1));
+CLASSES.forEach(function(cls) {
+  sidebar.add(makeClassButton(cls.button, cls.color, cls.key, cls.code));
+});
 
 // Optional Notes Box
 sidebar.add(ui.Label({

@@ -125,17 +125,17 @@ def render_exceedance_basemap(
     season_lbl = f"{year} season (May–Oct {year}; DWR {year} crop map)"
     scale_note = f"Colour scale shared across years (0–{int(round(vmax))} h)" if vmax_override is not None else "Shared colour scale across panels"
     if limit_key == "rel_300":
-        cbar_lbl_std = f"{year} Season Shift-Hour (07:00–15:00 PDT) NIOSH REL 300 W Exceedance Hours (WBGT ≥ 28.2 °C; colour scale shared across years)"
-        cbar_lbl_slide = f"{year} NIOSH REL 300 W Exceedance Hours (WBGT ≥ 28.2 °C; colour scale shared across years)"
+        cbar_lbl_std = f"{year} Shift-Hour (07:00–15:00 PDT) NIOSH moderate work (300 W) REL Exceedance Hours (WBGT ≥ 28.2 °C; colour scale shared across years)"
+        cbar_lbl_slide = f"{year} NIOSH moderate work (300 W) Exceedance Hours (WBGT ≥ 28.2 °C; colour scale shared across years)"
         sup_title = (
-            f"Hidden Heat {version_tag}: {season_lbl} — NIOSH Moderate Picking (300 W) REL Exceedance Hours\n"
+            f"Hidden Heat — {season_lbl}: NIOSH moderate work (300 W) REL Exceedance Hours\n"
             f"{scale_note} | DWR {year} Final MAIN_CROP == T20 ({n_flds:,} fields, {tot_ha:,.0f} ha) | EPSG:3310 (km)"
         )
     else:
-        cbar_lbl_std = f"{year} Season Shift-Hour (07:00–15:00 PDT) NIOSH REL 415 W Exceedance Hours (WBGT ≥ 26.6 °C)"
-        cbar_lbl_slide = f"{year} Shift-Hour NIOSH REL 415 W Exceedance Hours (WBGT ≥ 26.6 °C)"
+        cbar_lbl_std = f"{year} Shift-Hour (07:00–15:00 PDT) NIOSH heavy work (415 W) REL Exceedance Hours (WBGT ≥ 26.6 °C)"
+        cbar_lbl_slide = f"{year} Shift-Hour NIOSH heavy work (415 W) Exceedance Hours (WBGT ≥ 26.6 °C)"
         sup_title = (
-            f"Hidden Heat {version_tag}: {season_lbl} — NIOSH Heavy-Work (415 W) REL Exceedance Hours\n"
+            f"Hidden Heat — {season_lbl}: NIOSH heavy work (415 W) REL Exceedance Hours\n"
             f"{scale_note} | DWR {year} Final MAIN_CROP == T20 ({n_flds:,} fields, {tot_ha:,.0f} ha) | EPSG:3310 (km)"
         )
 
@@ -146,7 +146,7 @@ def render_exceedance_basemap(
             ("val_grid", "Raw grid — the warmer of the\ntwo estimates (uncorrected)"),
         ]
         fs_title, fs_axis, fs_tick = 15.0, 14.0, 14.0
-        fs_cell, fs_nosc, fs_city = 14.0, 14.0, 14.0
+        fs_cell, fs_nosc, fs_city = 10.5, 10.0, 14.0
         fs_bay, fs_leg, fs_sb, fs_na, fs_cbar, fs_footer = 14.5, 14.0, 14.0, 16.0, 14.0, 14.0
     else:
         fig, axes = plt.subplots(1, 2, figsize=(14.4, 10.7), sharex=True, sharey=True, dpi=220)
@@ -209,24 +209,31 @@ def render_exceedance_basemap(
             if r["has_strawberries"]:
                 hrs = int(round(r[col]))
                 ha = int(round(r["strawberry_ha"]))
-                txt = f"{slide_id}\n{hrs} h" if slide_mode else f"{short_id}\n{hrs} h ({ha:,} ha)"
+                txt = f"{hrs} h" if slide_mode else f"{short_id}\n{hrs} h ({ha:,} ha)"
                 txt_col = "white" if hrs >= vmax * 0.65 else "#111111"
                 ax.text(
                     lx, ly, txt, ha="center", va="center",
-                    fontsize=fs_cell, fontweight="bold", color=txt_col, linespacing=0.94 if slide_mode else 1.06,
+                    fontsize=fs_cell, fontweight="bold", color=txt_col, linespacing=1.0 if slide_mode else 1.06,
                     bbox=dict(
-                        boxstyle="round,pad=0.10" if slide_mode else "round,pad=0.14",
+                        boxstyle="round,pad=0.14",
                         facecolor="#111111" if txt_col == "white" else "white",
-                        alpha=0.56 if txt_col == "white" else 0.80, edgecolor="none",
+                        alpha=(0.48 if txt_col == "white" else 0.62) if slide_mode else (0.56 if txt_col == "white" else 0.80),
+                        edgecolor="none",
                     ),
                     zorder=6.0,
                 )
             else:
-                txt = f"{slide_id}\n0 ha" if slide_mode else f"{short_id}\n0 ha"
+                txt = "0 ha" if slide_mode else f"{short_id}\n0 ha"
                 ax.text(
                     lx, ly, txt, ha="center", va="center",
-                    fontsize=fs_nosc, fontweight="bold", color="#2b2b2b", linespacing=0.94 if slide_mode else 1.05,
-                    bbox=dict(boxstyle="round,pad=0.10" if slide_mode else "round,pad=0.12", facecolor="white", alpha=0.84, edgecolor="#666666", linewidth=0.6),
+                    fontsize=fs_nosc, fontweight="bold", color="#2b2b2b", linespacing=1.0 if slide_mode else 1.05,
+                    bbox=dict(
+                        boxstyle="round,pad=0.12",
+                        facecolor="white",
+                        alpha=0.62 if slide_mode else 0.84,
+                        edgecolor="#666666",
+                        linewidth=0.6,
+                    ),
                     zorder=6.0,
                 )
 
@@ -338,8 +345,8 @@ def render_exceedance_basemap(
         )
         fig.text(
             0.5, 0.008,
-            f"Sources (EPSG:3310): ECMWF/ERA5_LAND/HOURLY ({year}) · CA DWR {year} Final (MAIN_CROP = T20)\n"
-            "CA DWR CIMIS · ESA WorldCover v200 shoreline · US Census TIGER Counties, Places & Roads",
+            f"Sources (EPSG:3310): ECMWF/ERA5_LAND/HOURLY ({year}) · CA DWR {year} Final (MAIN_CROP = T20) · CA DWR CIMIS\n"
+            f"ESA WorldCover v200 · US Census TIGER Counties, Places & Roads · {version_tag}",
             ha="center", va="bottom", fontsize=14.0, color="#444444", linespacing=1.16,
         )
         plt.subplots_adjust(left=0.075, right=0.985, top=0.930, bottom=0.355, wspace=0.06)
@@ -357,10 +364,8 @@ def render_exceedance_basemap(
         )
         fig.text(
             0.5, 0.008,
-            "Basemap vector sources (EPSG:3310): Shoreline/ocean — ESA WorldCover v200 (Map == 80, 750 m opening, simplified 150 m); "
-            "County boundaries — US Census TIGER/2018/Counties;\n"
-            f"Reference towns — US Census TIGERweb Places; Hwy 1 & US-101 — US Census TIGER/2016/Roads; "
-            f"Strawberry fields — CA DWR/Land IQ {year} Final (MAIN_CROP == T20); Stations — CA DWR CIMIS.",
+            f"Pipeline run: {version_tag} · Basemap vector sources (EPSG:3310): ESA WorldCover v200 shoreline; US Census TIGER/2018 Counties,\n"
+            f"TIGERweb Places & TIGER/2016 Roads; CA DWR/Land IQ {year} Final (MAIN_CROP == T20); CA DWR CIMIS.",
             ha="center", va="bottom", fontsize=fs_footer, color="#444444", linespacing=1.28,
         )
         plt.subplots_adjust(left=0.07, right=0.98, top=0.848, bottom=0.245, wspace=0.07)
@@ -514,14 +519,14 @@ def render_exceedance_basemap_grid_only(
     dwr_borrowed = dwr_3310[dwr_3310["is_sea_masked_borrowed"]] if has_borrowed else dwr_3310.iloc[0:0]
 
     if limit_key == "rel_300":
-        thresh_txt = "NIOSH REL 300 W (WBGT ≥ 28.2 °C)"
+        thresh_txt = "NIOSH moderate work (300 W) REL (WBGT ≥ 28.2 °C)"
     else:
-        thresh_txt = "NIOSH REL 415 W (WBGT ≥ 26.6 °C)"
+        thresh_txt = "NIOSH heavy work (415 W) REL (WBGT ≥ 26.6 °C)"
 
     if slide_mode:
         fig, ax = plt.subplots(figsize=(13.33, 10.2), dpi=220)
         fs_title, fs_sub, fs_axis, fs_tick = 17.0, 14.0, 14.5, 14.0
-        fs_cell, fs_nosc, fs_city = 14.0, 14.0, 14.0
+        fs_cell, fs_nosc, fs_city = 10.5, 10.0, 14.0
         fs_bay, fs_leg, fs_sb, fs_na, fs_cbar, fs_footer = 14.5, 14.0, 14.0, 16.0, 14.0, 14.0
     else:
         fig, ax = plt.subplots(figsize=(12.4, 10.2), dpi=220)
@@ -573,24 +578,31 @@ def render_exceedance_basemap_grid_only(
         if r["has_strawberries"]:
             hrs = int(round(r["val_grid"]))
             ha = int(round(r["strawberry_ha"]))
-            txt = f"{slide_id}\n{hrs} h" if slide_mode else f"{raw_id}\n{hrs} h ({ha:,} ha)"
+            txt = f"{hrs} h" if slide_mode else f"{raw_id}\n{hrs} h ({ha:,} ha)"
             txt_col = "white" if hrs >= vmax * 0.65 else "#111111"
             ax.text(
                 lx, ly, txt, ha="center", va="center",
-                fontsize=fs_cell, fontweight="bold", color=txt_col, linespacing=0.94 if slide_mode else 1.06,
+                fontsize=fs_cell, fontweight="bold", color=txt_col, linespacing=1.0 if slide_mode else 1.06,
                 bbox=dict(
-                    boxstyle="round,pad=0.10" if slide_mode else "round,pad=0.14",
+                    boxstyle="round,pad=0.14",
                     facecolor="#111111" if txt_col == "white" else "white",
-                    alpha=0.56 if txt_col == "white" else 0.80, edgecolor="none",
+                    alpha=(0.48 if txt_col == "white" else 0.62) if slide_mode else (0.56 if txt_col == "white" else 0.80),
+                    edgecolor="none",
                 ),
                 zorder=6.0,
             )
         else:
-            txt = f"{slide_id}\n0 ha" if slide_mode else f"{raw_id}\n0 ha"
+            txt = "0 ha" if slide_mode else f"{raw_id}\n0 ha"
             ax.text(
                 lx, ly, txt, ha="center", va="center",
-                fontsize=fs_nosc, fontweight="bold", color="#2b2b2b", linespacing=0.94 if slide_mode else 1.05,
-                bbox=dict(boxstyle="round,pad=0.10" if slide_mode else "round,pad=0.12", facecolor="white", alpha=0.84, edgecolor="#666666", linewidth=0.6),
+                fontsize=fs_nosc, fontweight="bold", color="#2b2b2b", linespacing=1.0 if slide_mode else 1.05,
+                bbox=dict(
+                    boxstyle="round,pad=0.12",
+                    facecolor="white",
+                    alpha=0.62 if slide_mode else 0.84,
+                    edgecolor="#666666",
+                    linewidth=0.6,
+                ),
                 zorder=6.0,
             )
 
@@ -650,7 +662,7 @@ def render_exceedance_basemap_grid_only(
         "How to read this map\n\n"
         "• Each square = one ERA5-Land weather pixel\n"
         "  (~9 × 11 km). Colour = hours over the NIOSH\n"
-        "  moderate-work limit (WBGT ≥ 28.2 °C),\n"
+        "  moderate work (300 W) limit (WBGT ≥ 28.2 °C),\n"
         f"  7 am–3 pm, May–Oct (colour scale shared\n"
         f"  across years: 0–{int(round(vmax))} h).\n\n"
         "• Hatched blue squares: no weather data —\n"
@@ -670,10 +682,10 @@ def render_exceedance_basemap_grid_only(
     )
 
     if slide_mode:
-        ax.set_title(
+        fig.suptitle(
             f"{year} season (May–Oct {year}; DWR {year} crop map) — {thresh_txt}\n"
             f"Raw grid — the warmer of the two estimates (uncorrected; colour scale shared across years: 0–{int(round(vmax))} h)",
-            fontsize=14.0, fontweight="bold", pad=10, linespacing=1.18,
+            fontsize=14.0, fontweight="bold", y=0.975, linespacing=1.20,
         )
         cbar = fig.colorbar(sm, ax=ax, fraction=0.042, pad=0.03)
         cbar.set_label(f"{year} Exceedance Hours (shared 0–{int(round(vmax))} h)", fontsize=fs_cbar, fontweight="bold")
@@ -690,7 +702,7 @@ def render_exceedance_basemap_grid_only(
             "ESA WorldCover v200 shoreline · US Census TIGER/2018 Counties, TIGERweb Places & TIGER/2016 Roads",
             ha="center", va="bottom", fontsize=14.0, color="#444444", linespacing=1.16,
         )
-        plt.subplots_adjust(left=0.08, right=0.66, top=0.88, bottom=0.245)
+        plt.subplots_adjust(left=0.08, right=0.66, top=0.885, bottom=0.245)
     else:
         fig.suptitle(
             f"Hidden Heat — {year} season (May–Oct {year}; DWR {year} crop map): {thresh_txt}\n"

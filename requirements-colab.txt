@@ -1,0 +1,13 @@
+# Hidden Heat: Google Colab compatible dependency bounds
+# Keeps thermofeel==2.2.0 exact (guarded by tests/test_time_and_engine.py) while
+# avoiding forced reinstalls of preinstalled Colab packages (numpy, pandas, matplotlib, scipy)
+# that would require a Colab runtime restart.
+thermofeel==2.2.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+requests>=2.31.0
+geopandas>=0.14.0
+pyarrow>=14.0.0
+pyproj>=3.6.0
+shapely>=2.0.0
+earthengine-api>=0.1.380

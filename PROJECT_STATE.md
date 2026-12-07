@@ -73,14 +73,14 @@ Last updated: 2026-12-07 02:02 PT by Denise / agent
 |---|---|---|---|
 | Drive: `hidden_heat_exports/hidden_heat_setup_smoke_test.csv` | v001 | Export pipeline smoke test table | Yes (COMPLETED) |
 | `outputs/m1_fields/v001/candidate_strata.csv` | v001 | Secret candidate strata lookup table (260 rows) | Audited (1 edge point flagged) |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_candidates_2022` | v001 | Blind candidate points FeatureCollection (260 pts) | Yes (COMPLETED) |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_train_samples_2022` | v001 | 9,000 CDL training samples (0 in test blocks) | Yes (COMPLETED, 0 leakage) |
-| `projects/dmarcenvs115c/assets/hidden_heat/naip_labels_2022` | v003 | Merged deduplicated NAIP hand labels (252 valid: 183 test / 69 train, 8 unsure dropped; NAIP flown 2022-05-14 to 2022-05-19) | Yes (COMPLETED) |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_train_samples_v002_2022` | v003 | 16,000 1:5:10 CDL train-block samples (15,996 interior land used) | Yes (COMPLETED; RF retired TDD §6) |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_mask_rf_2022` | v001 | 10 m RF (100 trees) 50-px filtered mask | Scored (stratum-w F1 0.224; retired) |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_mask_knn_2022` | v001 | 10 m kNN (k=7) 50-px filtered mask | Scored (stratum-w F1 0.142; retired) |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_mask_best_2022` | v003 | Improved RF 10 m mask (1:5:10, 10x HL, t*=0.21) | COMPLETED; retired TDD §6 |
-| `projects/dmarcenvs115c/assets/hidden_heat/m1_fields_dwr_2022` | v004/v005 | DWR/Land IQ 2022 Final strawberries (`T20` any crop col, 2,056 polygons; filter `MAIN_CROP == 'T20'` gives the approved 1,459 fields / 6,227.29 ha) | Approved (`MAIN_CROP == T20` F1 0.743) |
+| `projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_candidates_2022` | v001 | Blind candidate points FeatureCollection (260 pts) | Yes (COMPLETED) |
+| `projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_train_samples_2022` | v001 | 9,000 CDL training samples (0 in test blocks) | Yes (COMPLETED, 0 leakage) |
+| `projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/naip_labels_2022` | v003 | Merged deduplicated NAIP hand labels (252 valid: 183 test / 69 train, 8 unsure dropped; NAIP flown 2022-05-14 to 2022-05-19) | Yes (COMPLETED) |
+| `projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_train_samples_v002_2022` | v003 | 16,000 1:5:10 CDL train-block samples (15,996 interior land used) | Yes (COMPLETED; RF retired TDD §6) |
+| `projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_mask_rf_2022` | v001 | 10 m RF (100 trees) 50-px filtered mask | Scored (stratum-w F1 0.224; retired) |
+| `projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_mask_knn_2022` | v001 | 10 m kNN (k=7) 50-px filtered mask | Scored (stratum-w F1 0.142; retired) |
+| `projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_mask_best_2022` | v003 | Improved RF 10 m mask (1:5:10, 10x HL, t*=0.21) | COMPLETED; retired TDD §6 |
+| `projects/<YOUR_GEE_PROJECT_ID>/assets/hidden_heat/m1_fields_dwr_2022` | v004/v005 | DWR/Land IQ 2022 Final strawberries (`T20` any crop col, 2,056 polygons; filter `MAIN_CROP == 'T20'` gives the approved 1,459 fields / 6,227.29 ha) | Approved (`MAIN_CROP == T20` F1 0.743) |
 | `outputs/m1_fields/v004/` | v004 | Any-col `T20` sensitivity GeoParquet (0.997 MB), 5-model test accuracy table, 3-part diagnostic CSVs, 4-class any-col map, 2 NAIP chips | Complete (sensitivity archive) |
 | `outputs/m1_fields/v005/` | v005 | **Approved M1 close-out (`MAIN_CROP == T20`):** `m1_fields_dwr_main_2022.geoparquet` (0.729 MB), `field_to_cell_lookup.csv`, `strawberry_ha_per_era5_cell.csv`, `dwr_main_2022_area_by_band_and_county.csv`, `county_crop_report_comparison.csv`, `pixel_agreement_dwr_main_vs_cdl.csv`, `study_area_dwr_main_vs_cdl_4class_map.png` | Approved (2026-12-03) |
 | `outputs/m1_fields/v002/benchmark/` | v002 | Reconciled 10 m RF/kNN/CDL zonal ha, pixel agreement (with kNN), block land fraction, unified zone map | Reconciled (diff <= 0.03 ha) |

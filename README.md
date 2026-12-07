@@ -1,5 +1,7 @@
 # Hidden Heat
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<user>/<repo>/blob/master/notebooks/hidden_heat_demo.ipynb) *(replace `<user>/<repo>` after pushing to GitHub)*
+
 **Mapping occupational Wet-Bulb Globe Temperature (WBGT) and regulatory heat-rest gaps across California coastal strawberry fields (Pajaro and Northern Salinas Valleys).**
 
 UCSC GISTAR (GIST 250) Final Project — Denise Marc, 2026.
@@ -8,7 +10,7 @@ UCSC GISTAR (GIST 250) Final Project — Denise Marc, 2026.
 
 ## Research Question
 
-How often does outdoor Wet-Bulb Globe Temperature (WBGT) across Santa Cruz and Monterey County strawberry fields exceed NIOSH Recommended Exposure Limits (REL, 300 W moderate harvest / 415 W heavy effort) and Recommended Alert Limits (RAL) during the May–October agricultural season, and how many minutes of recommended rest go unmet under California's current dry-bulb temperature threshold (Cal/OSHA Title 8 §3395 high-heat trigger at 95 °F / 35.0 °C plus IWC Order 14 baseline breaks)?
+How often does outdoor Wet-Bulb Globe Temperature (WBGT) across Santa Cruz and Monterey County strawberry fields exceed NIOSH Recommended Exposure Limits (REL, moderate work (300 W) / heavy work (415 W)) and Recommended Alert Limits (RAL) during the May–October agricultural season, and how many minutes of recommended rest go unmet under California's current dry-bulb temperature threshold (Cal/OSHA Title 8 §3395 high-heat trigger at 95 °F / 35.0 °C plus IWC Order 14 baseline breaks)?
 
 ---
 
@@ -113,7 +115,7 @@ python -m unittest discover -s tests -v
 ## How to Read the Maps
 
 ### Single-Panel Raw Grid Maps (e.g., 2023 Grid-Only)
-- Each square = one ERA5-Land weather pixel (~9 × 11 km). Colour = hours over the NIOSH moderate-work limit (WBGT ≥ 28.2 °C), 7 am–3 pm, May–Oct (colour scale shared across years: 0–36 h).
+- Each square = one ERA5-Land weather pixel (~9 × 11 km). Colour = hours over the NIOSH moderate work (300 W) limit (WBGT ≥ 28.2 °C), 7 am–3 pm, May–Oct (colour scale shared across years: 0–36 h).
 - Hatched blue squares: no weather data — ERA5-Land treats these pixels as mostly water. Blue fields there use the nearest land pixel's weather.
 - Raw grid — not adjusted to ground stations. It averaged ~1.8–1.9 °C above nearby CIMIS stations (2022: +1.76 °C; 2023: +1.90 °C), so these hours are likely on the warm side.
 - Small-acreage cells carry little weight — check the `ha` label.
@@ -131,7 +133,7 @@ python -m unittest discover -s tests -v
 1. **Grid resolution:** ERA5-Land is 0.1° (~11 km), averaging across microclimates within each cell; two coastal pixels with strawberry fields are sea-masked in ERA5-Land and borrow weather from the nearest valid native pixel (logged explicitly in `v004`).
 2. **Station non-stationarity:** Mean month × hour linear scaling reduces seasonal bias near zero but under-corrects extreme heat-wave peaks (`+1.225 °C` pooled corrected residual during Sep 4–9, 2022 in `v004`; `+0.622 °C` during Oct 3–8, 2023 in `v006_2023_station`).
 3. **WBGT solver & solar constants:** `thermofeel` uses solar constant `E0 = 1` in the Erbs clearness index and hourly averages rather than sub-hourly peak gusts; results are reported alongside both station-referenced and uncorrected grid estimates.
-4. **Shift assumption:** Analysis uses a fixed 06:00–15:00 PDT 9-hour shift and standardized 300 W (moderate) / 415 W (heavy) metabolic rates.
+4. **Shift assumption:** Analysis uses a fixed 06:00–15:00 PDT 9-hour shift and standardized moderate work (300 W) / heavy work (415 W) metabolic rates.
 
 ---
 
