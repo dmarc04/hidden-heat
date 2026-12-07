@@ -217,3 +217,15 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - Denise's quota reading: ____
 - Denise's decision & reason: ____
 - Learning note: Never hand-type summary numbers in prose or chat—interpolate every narrative value directly from the verified CSVs so prose and tables can never drift apart, and always test the STOP rule on the uncorrected bias criterion it actually governs.
+
+### 2026-12-07 00:08 PT · M1/M2/M3 · Checkpoint · iter 1
+- Model: Gemini (Antigravity)
+- What & why: Completed Step 4 additions (per-year DWR Final REST fetcher, monthly ERA5-Land availability check in interactive native-grid extraction, grid-only M3 headline/unmet-rest tables & 1-panel standard/slide maps with warm-bias caveat, hottest-6-day spell helper, 2023 DST/solar-noon tests, and README EE batch-export scaling note). Passed 100% exact 2022 parity gate before running Water Year 2023 grid-only (DWR 2023 Final MAIN_CROP==T20: 1,538 fields, 6,754.86 ha, 15 active cells; ERA5-Land May–Oct 2023: 4,416/4,416 hrs) and ran 2022 coastal Station-209 sensitivity.
+- Files / versions: `config/pajaro_salinas.yaml`, `src/hiddenheat/fields/dwr.py`, `src/hiddenheat/weather/era5.py`, `src/hiddenheat/rules/gap.py`, `src/hiddenheat/rules/heatwave.py`, `src/hiddenheat/cli.py`, `src/hiddenheat/viz/maps.py`, `README.md`, `figures/m3_2023_grid_rel300_exceedance_map_basemap*.png`, `tests/test_time_and_engine.py`, `tests/test_step4_parity.py`, `outputs/{m1_fields/v006_2023, m2_wbgt/v005_2023_grid, m3_rules/v003_2023_grid, m3_rules/v002_sensitivity_coast209}`
+- Checks: 2022 live DWR parity PASS (1,459 flds, 6,227.29 ha, diff 0); 2022 grid-only parity PASS (4.73/15.93/28.73/10.93 hrs, 148.9 min); 2022 hottest 6-day spell exact Sep 4–9; 2023 availability PASS (4,416/4,416 imgs, 6/6 bands); 2022 coast-209 sensitivity delta=0.00 hrs; 24/24 unit tests PASS; maps visually inspected via read_file.
+- Errors -> fix: Standard 2023 map suptitle & slide footer slightly clipped at horizontal edges -> wrapped onto clean multi-line strings in `maps.py` and re-verified visually.
+- Performance: 2023 ERA5-Land 23 cells x 4,416 hrs extracted month-by-month in 16.6 s; 24/24 tests in 1.86 s [TDD §8.1].
+- Usage proxy: turns 10 · tool calls 26 · files read 8 · cost class M
+- Denise's quota reading: ____
+- Denise's decision & reason: ____
+- Learning note: Running a strict 2022 parity gate on every new multi-year component (DWR REST fetcher, grid-only M3 tables, hottest-6-day detector) proves that 2023 vs 2022 differences reflect genuine meteorology and crop footprint shifts rather than code drift.

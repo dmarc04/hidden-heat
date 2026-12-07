@@ -22,6 +22,7 @@ from hiddenheat.correct.bias import (
     map_cells_to_nearest_station,
 )
 from hiddenheat.correct.validate import run_insample_and_loso_validation
+from hiddenheat.fields.dwr import fetch_dwr_fields
 from hiddenheat.fields.lookup import assign_fields_to_native_cells
 from hiddenheat.fields.zones import (
     ZONE_LABELS,
@@ -32,10 +33,13 @@ from hiddenheat.fields.zones import (
 )
 from hiddenheat.rules.gap import (
     build_daily_table,
+    build_grid_only_headline_table,
     build_presentation_headline_table,
     compute_season_total_unmet_rest,
+    compute_season_total_unmet_rest_grid_only,
     summarize_group,
 )
+from hiddenheat.rules.heatwave import find_hottest_6day_spell
 from hiddenheat.rules.niosh import get_niosh_thresholds
 from hiddenheat.rules.reconcile import reconcile_rel300_independent
 from hiddenheat.viz.charts import render_m2_before_after, render_m3_common_days_bars
@@ -87,7 +91,16 @@ def extract_native_grid_live(
     study_geom, county_count, area_km2 = build_study_area(cfg)
     print(f"Study area built ({county_count} counties, {area_km2:,.2f} km^2).")
 
-    dwr_gdf = gpd.read_parquet(fields_geoparquet)
+    if fields_geoparquet is not None and fields_geoparquet.exists():
+        dwr_gdf = gpd.read_parquet(fields_geoparquet).to_crs(crs)
+    else:
+        print(f"Fetching CA DWR {year} Final strawberry fields via ArcGIS REST...")
+        dwr_gdf = fetch_dwr_fields(
+            year=year,
+            cfg=cfg,
+            study_geom_ee=study_geom,
+            out_geoparquet=fields_geoparquet,
+        )
     if "field_id" not in dwr_gdf.columns:
         dwr_gdf["field_id"] = [f"dwr_{i + 1:04d}" for i in range(len(dwr_gdf))]
     if "area_ha" not in dwr_gdf.columns:
@@ -121,8 +134,8 @@ def extract_native_grid_live(
     fields_assigned, per_cell_ha, sea_log = assign_fields_to_native_cells(dwr_gdf, valid_cells_df, crs)
     per_cell_ha.to_csv(m2_out_dir / f"strawberry_ha_per_native_cell_{year}.csv", index=False)
     sea_log.to_csv(m2_out_dir / f"sea_masked_borrowed_fields_log_{year}.csv", index=False)
-    fields_assigned.drop(columns=["geometry"]).to_csv(m2_out_dir / "field_to_cell_lookup_v004.csv", index=False)
-    fields_assigned.to_parquet(m2_out_dir / "dwr_fields_with_native_cell_v004.geoparquet", index=False)
+    fields_assigned.drop(columns=["geometry"]).to_csv(m2_out_dir / f"field_to_cell_lookup_{year}.csv", index=False)
+    fields_assigned.to_parquet(m2_out_dir / f"dwr_fields_with_native_cell_{year}.geoparquet", index=False)
 
     raw_era5 = extract_era5land_native_hourly(valid_cells_df, year, cfg)
     raw_era5 = raw_era5.merge(
@@ -276,6 +289,20 @@ def run_cached_pipeline(
             assert bool((recon_df["status"] == "MATCH").all()), "Independent REL 300 W reconciliation failed!"
             results["reconciliation"] = recon_df
         results.update({"headline": pres_df, "season_unmet": season_unmet})
+    else:
+        grid_head = build_grid_only_headline_table(daily_gr, band_summary, len(active_ha))
+        grid_unmet = compute_season_total_unmet_rest_grid_only(daily_gr, len(active_ha))
+        hw_summary, hw_daily = find_hottest_6day_spell(era5, active_ha, cfg, thresholds)
+        grid_head.to_csv(m3_out / f"grid_only_headline_table_{year}.csv", index=False)
+        grid_unmet.to_csv(m3_out / f"grid_only_season_unmet_rest_{year}.csv", index=False)
+        pd.DataFrame([hw_summary]).to_csv(m3_out / f"hottest_6day_spell_summary_{year}.csv", index=False)
+        hw_daily.to_csv(m3_out / f"hottest_6day_spell_daily_{year}.csv", index=False)
+        results.update({
+            "grid_headline": grid_head,
+            "grid_season_unmet": grid_unmet,
+            "hottest_6day_summary": hw_summary,
+            "hottest_6day_daily": hw_daily,
+        })
 
     return results
 

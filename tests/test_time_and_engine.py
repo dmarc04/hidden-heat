@@ -32,6 +32,32 @@ class TestTimeSolarAndEngine(unittest.TestCase):
         # Winter standard time (PST = UTC-8): 1300 PST -> 21:00 UTC -> 13:00 PST
         self.assertEqual(t_loc.iloc[2].strftime("%Y-%m-%d %H:%M %Z"), "2022-01-15 13:00 PST")
 
+    def test_2023_dst_and_salinas_solar_noon(self):
+        """2023 DST transitions (Mar 12 / Nov 5) keep May 1–Oct 31 in PDT (UTC-7), solar noon near 13:07 PDT."""
+        # Confirm May 1 07:00 UTC == May 1 00:00 PDT and Oct 31 23:00 PDT == Nov 1 06:00 UTC in 2023
+        t_start_utc = pd.Timestamp("2023-05-01 07:00:00", tz="UTC")
+        t_end_utc = pd.Timestamp("2023-11-01 06:00:00", tz="UTC")
+        self.assertEqual(t_start_utc.tz_convert("America/Los_Angeles").strftime("%Y-%m-%d %H:%M %Z"), "2023-05-01 00:00 PDT")
+        self.assertEqual(t_end_utc.tz_convert("America/Los_Angeles").strftime("%Y-%m-%d %H:%M %Z"), "2023-10-31 23:00 PDT")
+
+        # Confirm exact 4,416 hourly timestamps May 1–Oct 31, 2023 PDT (zero DST skips inside season)
+        hrs_2023 = pd.date_range("2023-05-01 07:00:00", "2023-11-01 06:00:00", freq="1h", tz="UTC")
+        self.assertEqual(len(hrs_2023), 4416)
+        local_2023 = hrs_2023.tz_convert("America/Los_Angeles")
+        self.assertTrue(all(ts.utcoffset() == pd.Timedelta(hours=-7) for ts in local_2023))
+
+        # Confirm 2023 CIMIS 1300 PST -> 14:00 PDT & Salinas midsummer 2023 solar noon within 5 min of 13:07 PDT
+        t_utc, t_loc = cimis_pst_to_utc_and_local(pd.Series(["2023-08-15"]), pd.Series(["1300"]), tz_local="America/Los_Angeles")
+        self.assertEqual(t_utc.iloc[0], pd.Timestamp("2023-08-15 21:00:00", tz="UTC"))
+        self.assertEqual(t_loc.iloc[0].strftime("%Y-%m-%d %H:%M %Z"), "2023-08-15 14:00 PDT")
+
+        salinas_lat, salinas_lon = 36.6777, -121.6555
+        times_pdt = pd.date_range("2023-06-21 11:00:00", "2023-06-21 15:00:00", freq="1min", tz="America/Los_Angeles")
+        cos_sza, _ = compute_solar_zenith(pd.Series(times_pdt.tz_convert("UTC")), np.full(len(times_pdt), salinas_lon), np.full(len(times_pdt), salinas_lat), offset_minutes=0.0)
+        peak_pdt = times_pdt[int(np.argmax(cos_sza))]
+        diff_min = abs((peak_pdt - pd.Timestamp("2023-06-21 13:07:00", tz="America/Los_Angeles")).total_seconds()) / 60.0
+        self.assertLessEqual(diff_min, 5.0)
+
     def test_salinas_midsummer_solar_noon_within_5_minutes_of_1307_pdt(self):
         """Maximum cos(SZA) in Salinas (36.6777 N, -121.6555 W) peaks within 5 min of 13:07 PDT in midsummer."""
         salinas_lat, salinas_lon = 36.6777, -121.6555

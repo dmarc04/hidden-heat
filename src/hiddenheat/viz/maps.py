@@ -374,3 +374,212 @@ def render_grid_overlay_v003_vs_v004(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=220, facecolor="white")
     plt.close(fig)
+
+
+def render_exceedance_basemap_grid_only(
+    cell_summary_df: pd.DataFrame,
+    all_cells_meta: pd.DataFrame,
+    dwr_gdf: gpd.GeoDataFrame,
+    basemap: Dict[str, Any],
+    year: int,
+    limit_key: str,
+    out_path: Path,
+    slide_mode: bool = False,
+    vmax_override: Optional[float] = None,
+) -> None:
+    """Render a 1-panel EPSG:3310 grid-only exceedance map (standard or 13.33 in slide) with warm-bias caveat."""
+    crs = basemap["crs"]
+    xmin, xmax, ymin, ymax = basemap["bounds"]
+    dwr_3310 = dwr_gdf.to_crs(crs)
+
+    cell_geoms = [
+        box(float(r["longitude"]) - 0.05, float(r["latitude"]) - 0.05, float(r["longitude"]) + 0.05, float(r["latitude"]) + 0.05)
+        for _, r in all_cells_meta.iterrows()
+    ]
+    cells_gdf = gpd.GeoDataFrame(all_cells_meta.copy(), geometry=cell_geoms, crs="EPSG:4326").to_crs(crs)
+
+    sub = cell_summary_df[(cell_summary_df["limit_key"] == limit_key) & (cell_summary_df["estimate"] == "grid")]
+    gr_map = sub.set_index("group_id")["season_exc_hrs"].to_dict()
+    cells_gdf["val_grid"] = cells_gdf["cell_id"].map(gr_map)
+    cells_gdf["has_strawberries"] = cells_gdf["strawberry_ha"] > 0
+
+    data_max = float(cells_gdf["val_grid"].dropna().max()) if len(cells_gdf["val_grid"].dropna()) else 1.0
+    vmax = float(vmax_override) if vmax_override is not None else max(1.0, data_max)
+    norm = mcolors.Normalize(vmin=0.0, vmax=vmax)
+    cmap = plt.get_cmap("YlOrRd")
+    km_fmt = mticker.FuncFormatter(lambda val, pos: f"{val / 1000.0:.0f}")
+
+    has_borrowed = "is_sea_masked_borrowed" in dwr_3310.columns and bool(dwr_3310["is_sea_masked_borrowed"].any())
+    dwr_direct = dwr_3310[~dwr_3310["is_sea_masked_borrowed"]] if has_borrowed else dwr_3310
+    dwr_borrowed = dwr_3310[dwr_3310["is_sea_masked_borrowed"]] if has_borrowed else dwr_3310.iloc[0:0]
+
+    caveat_line = (
+        "Uncorrected (grid-only) — warm end of the range; "
+        "in 2022 the uncorrected grid ran +1.76 °C warm vs CIMIS stations"
+    )
+    if limit_key == "rel_300":
+        thresh_txt = "NIOSH REL 300 W (WBGT ≥ 28.2 °C)"
+    else:
+        thresh_txt = "NIOSH REL 415 W (WBGT ≥ 26.6 °C)"
+
+    if slide_mode:
+        fig, ax = plt.subplots(figsize=(13.33, 9.6), dpi=220)
+        fs_title, fs_sub, fs_axis, fs_tick = 17.5, 14.0, 14.5, 14.0
+        fs_cell, fs_nosc, fs_city = 14.0, 14.0, 14.0
+        fs_bay, fs_leg, fs_sb, fs_na, fs_cbar, fs_footer = 15.0, 14.0, 14.0, 16.0, 14.5, 14.0
+    else:
+        fig, ax = plt.subplots(figsize=(9.6, 10.6), dpi=220)
+        fs_title, fs_sub, fs_axis, fs_tick = 11.4, 9.0, 9.5, 8.8
+        fs_cell, fs_nosc, fs_city = 6.6, 6.0, 8.3
+        fs_bay, fs_leg, fs_sb, fs_na, fs_cbar, fs_footer = 10.5, 8.2, 8.5, 12.0, 9.4, 7.6
+
+    halo = [pe.withStroke(linewidth=3.0 if slide_mode else 2.4, foreground="white", alpha=0.92)]
+    bay_halo = [pe.withStroke(linewidth=2.5, foreground="#d9e8f2", alpha=0.9)]
+
+    ax.set_facecolor("#f4f3ef")
+    _plot_geom(ax, basemap["ocean_clip"], crs, facecolor="#d9e8f2", edgecolor="none", zorder=1.5)
+    if basemap["roads_clip"] is not None:
+        basemap["roads_clip"].plot(ax=ax, color="#c2c2c2", linewidth=0.85, alpha=0.85, zorder=1.8)
+
+    # Zero-ha hatched cells & active coloured cells
+    cells_zero = cells_gdf[~cells_gdf["has_strawberries"]]
+    cells_act = cells_gdf[cells_gdf["has_strawberries"]]
+    if len(cells_zero) > 0:
+        cells_zero.plot(ax=ax, facecolor="#c8c8c8", edgecolor="#555555", hatch="///", alpha=0.68, linewidth=0.8, zorder=2.4)
+    if len(cells_act) > 0:
+        face_cols = [cmap(norm(v)) for v in cells_act["val_grid"]]
+        cells_act.plot(ax=ax, color=face_cols, edgecolor="none", alpha=0.76, zorder=2.6)
+
+    # Fields on top of cell fills
+    dwr_direct.plot(ax=ax, facecolor="#1b7837", edgecolor="#0d4a1e", linewidth=0.22, alpha=0.76, zorder=3.3)
+    if len(dwr_borrowed) > 0:
+        dwr_borrowed.plot(ax=ax, facecolor="#0072b2", edgecolor="#003f66", linewidth=0.45, alpha=0.90, zorder=3.5)
+
+    # Coastline, county border, cell outlines
+    _plot_geom(ax, basemap["sc_mo_border"], crs, color="#4f4f4f", linestyle="--", linewidth=1.2, zorder=4.2)
+    _plot_geom(ax, basemap["coastline_geom"], crs, color="#3a3a3a", linewidth=1.1, zorder=4.4)
+    cells_gdf.plot(ax=ax, facecolor="none", edgecolor="#3f3f3f", linewidth=0.95, zorder=5.0)
+
+    for _, r in cells_gdf.iterrows():
+        c = r.geometry.centroid
+        lx = float(np.clip(c.x, xmin + 3200, xmax - 3200))
+        ly = float(np.clip(c.y, ymin + 3200, ymax - 3200))
+        raw_id = str(r["cell_id"])
+        if raw_id in CELL_LABEL_NUDGE:
+            ndx, ndy = CELL_LABEL_NUDGE[raw_id]
+            lx += ndx
+            ly += ndy
+        slide_id = raw_id.replace("_", "\n") if "_" in raw_id else raw_id
+        if r["has_strawberries"]:
+            hrs = int(round(r["val_grid"]))
+            ha = int(round(r["strawberry_ha"]))
+            txt = f"{slide_id}\n{hrs} h" if slide_mode else f"{raw_id}\n{hrs} h ({ha:,} ha)"
+            txt_col = "white" if hrs >= vmax * 0.65 else "#111111"
+            ax.text(
+                lx, ly, txt, ha="center", va="center",
+                fontsize=fs_cell, fontweight="bold", color=txt_col, linespacing=0.94 if slide_mode else 1.06,
+                bbox=dict(
+                    boxstyle="round,pad=0.10" if slide_mode else "round,pad=0.14",
+                    facecolor="#111111" if txt_col == "white" else "white",
+                    alpha=0.56 if txt_col == "white" else 0.80, edgecolor="none",
+                ),
+                zorder=6.0,
+            )
+        else:
+            txt = f"{slide_id}\n0 ha" if slide_mode else f"{raw_id}\n0 ha"
+            ax.text(
+                lx, ly, txt, ha="center", va="center",
+                fontsize=fs_nosc, fontweight="bold", color="#2b2b2b", linespacing=0.94 if slide_mode else 1.05,
+                bbox=dict(boxstyle="round,pad=0.10" if slide_mode else "round,pad=0.12", facecolor="white", alpha=0.84, edgecolor="#666666", linewidth=0.6),
+                zorder=6.0,
+            )
+
+    for _, pr in basemap["places_df"].iterrows():
+        bname = str(pr["basename"])
+        if bname not in CITY_STYLE_STD:
+            continue
+        px, py = float(pr["x_3310"]), float(pr["y_3310"])
+        cdx, cdy, ha_a, va_a = CITY_STYLE_STD[bname]
+        ax.scatter([px], [py], s=34 if slide_mode else 22, facecolor="#1f1f1f", edgecolor="white", linewidth=0.9, zorder=7.0)
+        ax.text(px + cdx, py + cdy, bname, ha=ha_a, va=va_a, fontsize=fs_city, fontweight="bold", color="#2b2b2b", path_effects=halo, zorder=7.2)
+
+    ax.text(-174500.0, -137000.0, "Monterey\nBay", ha="center", va="center", fontsize=fs_bay, fontstyle="italic", fontweight="bold", color="#4b687d", path_effects=bay_halo, zorder=7.0)
+    ax.set_xlim(xmin, xmax)
+    ax.set_ylim(ymin, ymax)
+    ax.xaxis.set_major_formatter(km_fmt)
+    ax.yaxis.set_major_formatter(km_fmt)
+    ax.tick_params(axis="both", labelsize=fs_tick)
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_xlabel("Easting (km, EPSG:3310)" if slide_mode else "California Albers Easting (km, EPSG:3310)", fontsize=fs_axis, fontweight="bold")
+    ax.set_ylabel("Northing (km, EPSG:3310)" if slide_mode else "California Albers Northing (km, EPSG:3310)", fontsize=fs_axis, fontweight="bold")
+    ax.grid(True, linestyle=":", alpha=0.35, color="#777777", zorder=1.0)
+
+    # Scale bar + North arrow
+    sb_x, sb_y = xmin + 1800, ymin + (3600 if slide_mode else 2600)
+    sb_h = 1100 if slide_mode else 950
+    ax.add_patch(mpatches.FancyBboxPatch((sb_x - 1000, sb_y - (3200 if slide_mode else 2400)), 14200 if slide_mode else 12400, 5200 if slide_mode else 4100, boxstyle="round,pad=0.1", facecolor="white", edgecolor="none", alpha=0.84, zorder=7.8))
+    ax.add_patch(mpatches.Rectangle((sb_x, sb_y), 5000, sb_h, facecolor="#111111", edgecolor="#111111", zorder=8.0))
+    ax.add_patch(mpatches.Rectangle((sb_x + 5000, sb_y), 5000, sb_h, facecolor="white", edgecolor="#111111", zorder=8.0))
+    ax.text(sb_x, sb_y - 500, "0", ha="center", va="top", fontsize=fs_sb, fontweight="bold", zorder=8.1)
+    ax.text(sb_x + 5000, sb_y - 500, "5", ha="center", va="top", fontsize=fs_sb, fontweight="bold", zorder=8.1)
+    ax.text(sb_x + 10000, sb_y - 500, "10 km", ha="center", va="top", fontsize=fs_sb, fontweight="bold", zorder=8.1)
+
+    na_x, na_y = xmax - 4200, ymax - 8800
+    ax.annotate("N", xy=(na_x, na_y + 5200), xytext=(na_x, na_y), ha="center", va="center", fontsize=fs_na, fontweight="bold", arrowprops=dict(facecolor="#111111", width=4.0 if slide_mode else 3.2, headwidth=11, headlength=11), zorder=8.0)
+
+    handles = [
+        mpatches.Patch(facecolor="#1b7837", edgecolor="#0d4a1e", alpha=0.72, label=f"DWR {year} fields (direct pixel)" if slide_mode else f"DWR {year} Final fields (direct native pixel)"),
+    ]
+    if len(dwr_borrowed) > 0:
+        handles.append(
+            mpatches.Patch(facecolor="#0072b2", edgecolor="#003f66", alpha=0.85, label="Sea-masked (nearest pixel)" if slide_mode else f"Sea-masked pixel -> nearest valid ({len(dwr_borrowed)} flds, {dwr_borrowed['area_ha'].sum():.0f} ha)")
+        )
+    handles.extend([
+        mpatches.Patch(facecolor="#c8c8c8", edgecolor="#555555", hatch="///", alpha=0.72, label="0 ha cells" if slide_mode else "Excluded cells (0 strawberry ha)"),
+        plt.Line2D([0], [0], color="#4f4f4f", linestyle="--", lw=1.3, label="County line" if slide_mode else "County boundary"),
+    ])
+
+    sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+    sm.set_array([])
+
+    if slide_mode:
+        ax.set_title(
+            f"{year} {thresh_txt}\n"
+            "Uncorrected (grid-only) — warm end of the range;\n"
+            "in 2022 the uncorrected grid ran +1.76 °C warm vs CIMIS stations",
+            fontsize=14.2, fontweight="bold", pad=10, linespacing=1.18,
+        )
+        cbar = fig.colorbar(sm, ax=ax, fraction=0.042, pad=0.03)
+        cbar.set_label(f"{year} Shift-Hour Exceedance Hours", fontsize=fs_cbar, fontweight="bold")
+        cbar.ax.tick_params(labelsize=fs_tick)
+        ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.18, 1.0), fontsize=fs_leg, frameon=True, framealpha=0.95)
+        fig.text(
+            0.5, 0.010,
+            f"Sources (EPSG:3310): ECMWF/ERA5_LAND/HOURLY ({year}) · CA DWR {year} Final (MAIN_CROP = T20)\n"
+            "ESA WorldCover v200 shoreline · US Census TIGER/2018 Counties, TIGERweb Places & TIGER/2016 Roads",
+            ha="center", va="bottom", fontsize=14.0, color="#444444", linespacing=1.18,
+        )
+        plt.subplots_adjust(left=0.08, right=0.68, top=0.86, bottom=0.13)
+    else:
+        fig.suptitle(
+            f"Hidden Heat {year}: {thresh_txt} Exceedance Hours\n"
+            "Uncorrected (grid-only) — warm end of the range;\n"
+            "in 2022 the uncorrected grid ran +1.76 °C warm vs CIMIS stations",
+            fontsize=10.4, fontweight="bold", y=0.985, linespacing=1.22,
+        )
+        fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.908), ncol=2, fontsize=fs_leg, frameon=True, framealpha=0.95)
+        cbar_ax = fig.add_axes([0.18, 0.075, 0.64, 0.020])
+        cbar = fig.colorbar(sm, cax=cbar_ax, orientation="horizontal")
+        cbar.set_label(f"{year} Season Shift-Hour (07:00–15:00 PDT) {thresh_txt} Exceedance Hours (Uncorrected Grid-Only)", fontsize=fs_cbar, fontweight="bold")
+        cbar.ax.tick_params(labelsize=fs_tick)
+        fig.text(
+            0.5, 0.010,
+            f"Sources (EPSG:3310): ECMWF/ERA5_LAND/HOURLY ({year}, native crsTransform) · CA DWR/Land IQ {year} Final (MAIN_CROP == T20, {len(dwr_3310):,} fields, {dwr_3310['area_ha'].sum():,.0f} ha);\n"
+            "ESA WorldCover v200 shoreline · US Census TIGER/2018 Counties, TIGERweb Places & TIGER/2016 Roads.",
+            ha="center", va="bottom", fontsize=fs_footer, color="#444444", linespacing=1.28,
+        )
+        plt.subplots_adjust(left=0.10, right=0.96, top=0.825, bottom=0.155)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=220, facecolor="white")
+    plt.close(fig)

@@ -143,25 +143,48 @@ def extract_era5land_native_hourly(
         assert b in first_bands, f"Band {b} missing from {dataset_id}!"
 
     month_slices = [
-        ("May", f"{year}-05-01T07:00:00", f"{year}-06-01T07:00:00"),
-        ("Jun", f"{year}-06-01T07:00:00", f"{year}-07-01T07:00:00"),
-        ("Jul", f"{year}-07-01T07:00:00", f"{year}-08-01T07:00:00"),
-        ("Aug", f"{year}-08-01T07:00:00", f"{year}-09-01T07:00:00"),
-        ("Sep", f"{year}-09-01T07:00:00", f"{year}-10-01T07:00:00"),
-        ("Oct", f"{year}-10-01T07:00:00", f"{year}-11-01T07:00:00"),
+        ("May", f"{year}-05-01T07:00:00", f"{year}-06-01T07:00:00", 31 * 24),
+        ("Jun", f"{year}-06-01T07:00:00", f"{year}-07-01T07:00:00", 30 * 24),
+        ("Jul", f"{year}-07-01T07:00:00", f"{year}-08-01T07:00:00", 31 * 24),
+        ("Aug", f"{year}-08-01T07:00:00", f"{year}-09-01T07:00:00", 31 * 24),
+        ("Sep", f"{year}-09-01T07:00:00", f"{year}-10-01T07:00:00", 30 * 24),
+        ("Oct", f"{year}-10-01T07:00:00", f"{year}-11-01T07:00:00", 31 * 24),
     ]
 
     all_dfs: List[pd.DataFrame] = []
-    for mname, t_start, t_end in month_slices:
+    for mname, t_start, t_end, exp_imgs in month_slices:
         t0 = time.time()
-        col = ee.ImageCollection(dataset_id).filterDate(t_start, t_end).select(bands)
+        # Pre-month availability check: image count == days * 24 and all 6 required bands present
+        raw_col = ee.ImageCollection(dataset_id).filterDate(t_start, t_end)
+        n_imgs = int(raw_col.size().getInfo())
+        if n_imgs != exp_imgs:
+            raise RuntimeError(
+                f"ERA5-Land availability check FAILED for {mname} {year}: "
+                f"expected {exp_imgs} images (days*24), got {n_imgs}."
+            )
+        m_bands = raw_col.first().bandNames().getInfo()
+        missing_b = [b for b in bands if b not in m_bands]
+        if missing_b:
+            raise RuntimeError(
+                f"ERA5-Land band check FAILED for {mname} {year}: missing bands {missing_b}."
+            )
+
+        col = raw_col.select(bands)
         raw = col.getRegion(
             geometry=cells_geom,
             crs="EPSG:4326",
             crsTransform=list(NATIVE_ERA5LAND_TRANSFORM),
         ).getInfo()
         m_df = pd.DataFrame(raw[1:], columns=raw[0])
-        print(f"  - {mname} {year} (native crsTransform): {len(m_df):,} rows in {time.time() - t0:.2f}s")
+        exp_rows = len(valid_cells_df) * exp_imgs
+        if len(m_df) != exp_rows:
+            raise RuntimeError(
+                f"ERA5-Land row count check FAILED for {mname} {year}: expected {exp_rows}, got {len(m_df)}."
+            )
+        print(
+            f"  - {mname} {year} availability OK ({n_imgs}/{exp_imgs} imgs, 6/6 bands) "
+            f"-> extracted {len(m_df):,} rows in {time.time() - t0:.2f}s"
+        )
         all_dfs.append(m_df)
 
     df = pd.concat(all_dfs, ignore_index=True)

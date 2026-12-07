@@ -289,3 +289,99 @@ def compute_season_total_unmet_rest(
                 }
             )
     return pd.DataFrame(rows)
+
+
+GRID_ONLY_CAVEAT: str = (
+    "Uncorrected (grid-only) — warm end of the range; "
+    "in 2022 the uncorrected grid ran +1.76 °C warm vs CIMIS stations"
+)
+
+
+def build_grid_only_headline_table(
+    daily_gr: pd.DataFrame,
+    band_summary: pd.DataFrame,
+    n_active_cells: int,
+) -> pd.DataFrame:
+    """Build grid-only headline table with exact 2-decimal exceedance hours and explicit warm-bias caveat."""
+    rows: List[Dict[str, Any]] = []
+    for gid, glabel in [
+        ("coastal", "Coastal (<10 km)"),
+        ("mid_valley", "Mid-Valley (10–20 km)"),
+        ("inland", "Inland (>=20 km)"),
+        ("all_study_area", f"Study Area Total ({n_active_cells} cells)"),
+    ]:
+        sub = daily_gr if gid == "all_study_area" else daily_gr[daily_gr["zone"] == gid]
+        if sub.empty:
+            continue
+        cell_tot = sub.groupby("cell_id", as_index=False).agg(
+            strawberry_ha=("strawberry_ha", "first"),
+            trig_days=("has_3395_trigger", "sum"),
+            **{f"exc_hrs_{k}": (f"exc_hrs_{k}", "sum") for k, _ in LIMIT_KEYS},
+            **{f"exc_days_{k}": (f"has_exc_{k}", "sum") for k, _ in LIMIT_KEYS},
+        )
+        cw = cell_tot["strawberry_ha"].to_numpy(dtype=float)
+        tot_ha = float(np.sum(cw))
+        for k, _ in LIMIT_KEYS:
+            gr = band_summary[
+                (band_summary["estimate"] == "grid")
+                & (band_summary["group_id"] == gid)
+                & (band_summary["limit_key"] == k)
+            ].iloc[0]
+            exc_hrs_exact = float(np.sum(cell_tot[f"exc_hrs_{k}"].to_numpy(float) * cw) / tot_ha)
+            exc_days_exact = float(np.sum(cell_tot[f"exc_days_{k}"].to_numpy(float) * cw) / tot_ha)
+            trig_days_exact = float(np.sum(cell_tot["trig_days"].to_numpy(float) * cw) / tot_ha)
+            rows.append(
+                {
+                    "estimate_label": GRID_ONLY_CAVEAT,
+                    "band": glabel,
+                    "strawberry_ha": round(tot_ha, 2),
+                    "limit": k,
+                    "exc_hrs_grid": round(exc_hrs_exact, 2),
+                    "exc_hrs_grid_1dec": float(gr["season_exc_hrs"]),
+                    "exc_days_grid": round(exc_days_exact, 2),
+                    "calosha_3395_days_grid": round(trig_days_exact, 2),
+                    "season_mean_gap_grid_min": float(gr["season_mean_headline_gap_min"]),
+                    "season_p90_gap_grid_min": float(gr["season_p90_headline_gap_min"]),
+                    "exceed_day_mean_gap_grid_min": float(gr["exceed_day_mean_headline_gap_min"]),
+                    "max_day_grid": f"{gr['max_day_headline_gap_min']:.1f}m ({gr['max_day_cell']} {gr['max_day_date']})",
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def compute_season_total_unmet_rest_grid_only(
+    daily_gr: pd.DataFrame,
+    n_active_cells: int,
+) -> pd.DataFrame:
+    """Compute ha-weighted season total unmet rest per worker for grid-only runs."""
+    limits = [("rel_300", "REL 300 W (Headline)"), ("rel_415", "REL 415 W"), ("ral_415", "RAL 415 W")]
+    groups = [
+        ("coastal", "Coastal (<10 km)"),
+        ("mid_valley", "Mid-Valley (10–20 km)"),
+        ("inland", "Inland (>=20 km)"),
+        ("all_study_area", f"Study Area Total ({n_active_cells} cells)"),
+    ]
+    rows: List[Dict[str, Any]] = []
+    for gid, glabel in groups:
+        sub = daily_gr if gid == "all_study_area" else daily_gr[daily_gr["zone"] == gid]
+        if sub.empty:
+            continue
+        for k, klabel in limits:
+            cell_sum = sub.groupby("cell_id", as_index=False).agg(
+                strawberry_ha=("strawberry_ha", "first"),
+                season_gap_min=(f"headline_gap_{k}", "sum"),
+            )
+            cw = cell_sum["strawberry_ha"].to_numpy(dtype=float)
+            ha_val = float(np.sum(cw))
+            gr_m = float(np.sum(cell_sum["season_gap_min"].to_numpy(float) * cw) / ha_val)
+            rows.append(
+                {
+                    "estimate_label": GRID_ONLY_CAVEAT,
+                    "band": glabel,
+                    "strawberry_ha": round(ha_val, 2),
+                    "limit": klabel,
+                    "unmet_rest_grid_min": round(gr_m, 1),
+                    "unmet_rest_grid_hrs": round(gr_m / 60.0, 2),
+                }
+            )
+    return pd.DataFrame(rows)

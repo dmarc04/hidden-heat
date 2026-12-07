@@ -32,7 +32,10 @@ fields:
   source: "dwr_land_iq"
   field_definition: "main_crop_t20"             # "main_crop_t20" (approved v005) | "any_col_t20" (sensitivity)
   strawberry_subclass: "T20"                    # Verified Dec 2022 DWR Modified Standard Land Use Legend p. 4
-  dwr_rest_url_2022: "https://gis.water.ca.gov/arcgis/rest/services/Planning/i15_Crop_Mapping_2022/MapServer/0"
+  dwr_rest_url_2022: "https://utility.arcgis.com/usrsvcs/servers/8b0555ad7cb14dcab66901925427228a/rest/services/Planning/i15_Crop_Mapping_2022/MapServer/0"
+  dwr_rest_urls:
+    2022: "https://utility.arcgis.com/usrsvcs/servers/8b0555ad7cb14dcab66901925427228a/rest/services/Planning/i15_Crop_Mapping_2022/MapServer/0"
+    2023: "https://utility.arcgis.com/usrsvcs/servers/d94e891e00364e49a2ed9e9e2e27837d/rest/services/Planning/i15_Crop_Mapping_2023/MapServer/0"
   field_to_zone: "centroid"
   zone_bands_km: [10.0, 20.0]                   # Coastal <10 km | Mid-Valley 10-20 km | Inland >=20 km (unchanged)
 

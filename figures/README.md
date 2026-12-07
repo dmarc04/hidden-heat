@@ -14,4 +14,6 @@ Curated figures exported from Hidden Heat (licensed under CC BY 4.0; underlying 
   - `m3_v002_rel300_exceedance_map_basemap.png` (+ `_slide.png`)
   - `m3_v002_rel415_exceedance_map_basemap.png` (+ `_slide.png`)
   - `m3_v002_rest_common_days.png`
+- **Water Year 2023 Grid-Only (`M2 v005 / M3 v003` — Uncorrected):**
+  - `m3_2023_grid_rel300_exceedance_map_basemap.png` (+ `_slide.png`)
 - `claude/` — Directory reserved for external diagram / slide-companion graphics.
