@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hiddenheat"
+version = "0.2.0"
+description = "WBGT occupational heat-stress exposure and California regulatory rest-gap analysis for Central Coast strawberry fields"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Denise Marc"},
+]
+dependencies = [
+    "earthengine-api==1.5.4",
+    "geemap==0.35.3",
+    "geopandas==1.0.1",
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "pandas==2.2.3",
+    "pillow==13.0.0",
+    "pyarrow==18.1.0",
+    "pyogrio==0.13.0",
+    "pyproj==3.8.0",
+    "python-dotenv==1.0.1",
+    "PyYAML==6.0.2",
+    "requests==2.32.3",
+    "scikit-learn==1.6.1",
+    "scipy==1.18.1",
+    "shapely==2.2.0",
+    "thermofeel==2.2.0",
+    "xarray==2024.11.0",
+    "xee==0.0.19",
+]
+
+[project.scripts]
+hiddenheat = "hiddenheat.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["hiddenheat*"]

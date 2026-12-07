@@ -1,19 +1,23 @@
-# secrets
+# Secrets (NEVER commit)
 .env
 *.json.key
 credentials*.json
 
-# large or generated data (keep in Drive/GCS, not git)
-outputs/**/*.tif
-outputs/**/*.parquet
-outputs/**/*.geoparquet
-!outputs/m1_fields/v004/m1_fields_dwr_2022.geoparquet
-!outputs/m1_fields/v005/m1_fields_dwr_main_2022.geoparquet
-outputs/**/*.gpkg
+# Generated outputs (frozen presentation figures live in figures/; CSV/JSON/MD provenance in archive/)
+outputs/
+
+# Raw downloaded data
 data/raw/
 *.zip
 
-# python / notebooks
+# Scratch / temporary artifacts
+.tmp/
+
+# Python / packaging / notebooks
 __pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
 .venv/
 .ipynb_checkpoints/

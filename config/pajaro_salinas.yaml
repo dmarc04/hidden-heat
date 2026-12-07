@@ -1,0 +1,165 @@
+# =====================================================================
+# Hidden Heat: Pajaro + Northern Salinas Valleys pipeline configuration
+# Single source of every parameter. Every value carries its source.
+#   - Credentials (GEE_PROJECT_ID, CIMIS_APPKEY) live ONLY in .env.
+#   - Superseded 2022 prototype config archived at archive/prototype_config_2022.yaml.
+# =====================================================================
+
+project:
+  name: hidden_heat
+  region_id: "pajaro_salinas"
+  gee_project_id_env_var: "GEE_PROJECT_ID"      # user supplies their own Earth Engine project in .env
+  timezone_local: "America/Los_Angeles"
+  crs_analysis: "EPSG:3310"                     # California Albers; TDD §2.2(1)
+
+study_area:
+  name: "Pajaro + northern Salinas Valleys"
+  bbox_wgs84: {south: 36.55, north: 37.00, west: -121.90, east: -121.50}  # TDD §1.3
+  clip_counties:                                # TIGER/2018/Counties
+    collection: "TIGER/2018/Counties"
+    statefp: "06"
+    names: ["Santa Cruz", "Monterey"]
+
+time:
+  year: 2022                                    # CLI --year YYYY overrides this value
+  years_supported: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  prototype_year: 2022                          # kept for backward compatibility with prototype helpers
+  season_start: "05-01"                         # TDD §1.3 (May–Oct)
+  season_end: "10-31"
+  hours_per_season: 4416                        # 184 days x 24; assertion target
+
+fields:
+  source: "dwr_land_iq"
+  field_definition: "main_crop_t20"             # "main_crop_t20" (approved v005) | "any_col_t20" (sensitivity)
+  strawberry_subclass: "T20"                    # Verified Dec 2022 DWR Modified Standard Land Use Legend p. 4
+  dwr_rest_url_2022: "https://gis.water.ca.gov/arcgis/rest/services/Planning/i15_Crop_Mapping_2022/MapServer/0"
+  field_to_zone: "centroid"
+  zone_bands_km: [10.0, 20.0]                   # Coastal <10 km | Mid-Valley 10-20 km | Inland >=20 km (unchanged)
+
+datasets:
+  embeddings:
+    id: "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL"  # Retired for M1 [TDD §6]; retained in archive/
+    bands: "A00..A63"
+  cdl:
+    id: "USDA/NASS/CDL"
+    class_band: "cropland"
+    confidence_band: "confidence"
+    strawberry_class: 221
+    confidence_min: 50
+  naip:
+    id: "USDA/NAIP/DOQQ"
+  worldcover:
+    id: "ESA/WorldCover/v200"
+    water_class: 80
+    shoreline_opening_radius_m: 750
+    shoreline_scale_m: 100
+  dwr_crop_map:
+    source: "California Natural Resources Agency open data portal: Statewide Crop Mapping (DWR/Land IQ)"
+    years_available: [2014, 2016, 2018, 2019, 2020, 2021, 2022, 2023]
+    strawberry_subclass: "T20"
+    search_all_crop_columns: false              # Approved v005 uses MAIN_CROP == 'T20'
+    year_rule: "match water year to the calendar year that contains the harvest season"
+    local_path: TODO                            # Kept for test_require_todo_raises_error guardrail
+  era5_land:
+    id: "ECMWF/ERA5_LAND/HOURLY"
+    bands:
+      t2m: "temperature_2m"                     # K
+      d2m: "dewpoint_temperature_2m"            # K
+      u10: "u_component_of_wind_10m"            # m/s
+      v10: "v_component_of_wind_10m"            # m/s
+      sp: "surface_pressure"                    # Pa
+      ssrd_hourly: "surface_solar_radiation_downwards_hourly"   # J/m^2 per preceding hour (de-accumulated)
+    native_crs: "EPSG:4326"
+    native_transform: [0.1, 0.0, -180.05, 0.0, -0.1, 90.05]     # Exact ECMWF/ERA5_LAND/HOURLY affine grid
+    resolution: "0.1 deg (~11 km)"
+    known_bad_radiation_hours_utc: ["2019-08-01T22:00"]
+  cimis:
+    api_base: "https://et.water.ca.gov/StationWeb/GetDataByStationNumber"
+    station_api_base: "https://et.water.ca.gov/StationWeb/GetStationByStationNumber"
+    appkey_env_var: "CIMIS_APPKEY"              # value lives only in .env
+    max_records_per_query: 1750
+    stations:
+      209: "Watsonville West II"
+      129: "Pajaro"
+      19: "Castroville"                         # Disconnected 2019-11-20
+      116: "Salinas North"
+      214: "Salinas South II"
+    drop_flagged_values: true
+
+module1_fields:
+  label_classes: ["strawberry", "other_crop", "non_crop"]
+  spatial_block_size_m: 4000
+  min_patch_pixels: 50
+
+module2_wbgt:
+  path_primary: "A_era5land"
+  wbgt_library_primary: "thermofeel>=2.2 thermofeel.liljegren.wbgt"   # Brimicombe et al. (2022)
+  wbgt_library_check: "PyWBGT (Kong & Huber 2022)"
+  wind_height_m:
+    source: 10
+    target: 2
+    min_wind_10m_mps: 0.62                      # thermofeel/KNMI floor before 10 m -> 2 m scaling
+    terrain_profile: "rural"                    # EPA ISC3 / Liljegren (2008) open farmland
+    exponents_A_to_F: [0.07, 0.07, 0.10, 0.15, 0.35, 0.55]  # EPA-454/B-95-003b & wbgt.c L846
+    min_wind_2m_mps: 0.13                       # Liljegren Reynolds-number floor at 2 m
+    solver_call: "thermofeel.liljegren.wbgt"
+  condition: "sun-exposed"
+  direct_beam_fraction_method: "Erbs et al. (1982) with mid-hour zenith (t-30m) and fdir=0 for zenith > 85 deg (pvlib max_zenith=87 precedent)"
+  bias_correction:
+    method: "linear_scaling_month_by_local_hour"  # Teutschbein & Seibert (2012)
+    min_bin_n: 10                               # Pool bins with n < 10 to station hour-of-day mean
+    cell_assignment: "nearest_active_cimis_station_epsg3310"
+    stop_rule_abs_bias_C: 1.0
+    primary_series: "station_referenced"
+    grid_series: "grid_estimate"
+    non_stationarity_note: "Mean offset under-corrects extreme heat waves (Teutschbein & Seibert 2013 HESS); E0=1 in Erbs."
+  coastal_null_cells: "assign to nearest valid native pixel; log field count, ha, and distance"
+
+module3_rules:
+  workloads_W:
+    moderate: 300                               # OSHA workload table: picking fruit/vegetables = moderate (headline)
+    heavy: 415                                  # OSHA workload table: heavy (upper end)
+  metabolic_rest_W: 115                         # OSHA workload table: rest sitting
+  headline_limit: "REL_300W"
+  niosh:
+    REL_equation: "56.7 - 11.5*log10(M)"        # Acclimatized; NIOSH Pub. 2016-106
+    RAL_equation: "59.9 - 14.1*log10(M)"        # Unacclimatized; NIOSH Pub. 2016-106
+    twa_source: "Bernard, Flach & Ashley (2023), Ann. Work Expo. Health 67(3), doi:10.1093/annweh/wxac083"
+    expected_values_C:
+      moderate: {REL: 28.2, RAL: 25.0}
+      heavy: {REL: 26.6, RAL: 23.0}
+    clothing_adjustment_C: 0
+  baseline_rest_iwc_order_14:
+    rest_minutes_per_4h: 10                     # CA IWC Wage Order 14-2001 §12 (8 CCR §11140)
+    daily_minutes_9h_shift: 20                  # 20 min/day in 9-h shift window (unpaid meal excluded)
+    source: "California IWC Order 14-2001, Section 12 (8 CCR §11140)"
+  baseline_rule_3395:
+    trigger_air_temp_F: 95
+    trigger_air_temp_C: 35.0
+    cooldown_minutes: 10
+    every_hours: 2                              # 5 min per triggered hour nominal
+    net_additional_at_hour8_min: 10             # 10 min at end of hr 8 if any shift hr >= 35.0 C
+    current_rules_daily_formula: "iwc_order_14_20min + calosha_3395_net_additional"
+    headline_gap_formula: "max(0, sum_shift_wbgt_rest - current_rules_rest)"
+    report: ["headline_vs_current_rules", "nominal", "net_additional"]
+    timing_limitation: "Daily totals ignore break timing (heat peaks in afternoon while IWC Order 14 splits rest across morning and afternoon)."
+  shift_window_local:
+    default: "06:00-15:00"
+    convention: "hour_ending_pdt"
+    hour_ending_timestamps: [7, 8, 9, 10, 11, 12, 13, 14, 15]
+    sensitivity_shift_hours: [-1, +1]
+    sensitivity_windows:
+      early_minus_1h: [6, 7, 8, 9, 10, 11, 12, 13, 14]
+      late_plus_1h: [8, 9, 10, 11, 12, 13, 14, 15, 16]
+  zones:
+    method: "distance_to_coast_bands"
+    provisional: ["Coastal (<10 km)", "Mid-Valley (10-20 km)", "Inland (>=20 km)"]
+  field_to_zone: "centroid"
+
+outputs:
+  root: "outputs"
+  versioning: "v001, v002, ... never overwrite"
+  raster_format: "COG"
+  vector_format: "GeoParquet"
+  table_format: "Parquet"
+  large_files_go_to: "Google Drive or GCS (not git)"

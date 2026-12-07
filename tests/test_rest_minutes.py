@@ -20,12 +20,9 @@ import unittest
 
 import numpy as np
 
-from src.m3_rules.rest_minutes import (
-    compute_daily_calosha_rest,
-    compute_daily_gaps,
-    compute_wbgt_rest_minutes,
-    niosh_limit_c,
-)
+from hiddenheat.rules.calosha import compute_daily_calosha_rest
+from hiddenheat.rules.gap import compute_daily_gaps
+from hiddenheat.rules.niosh import compute_wbgt_rest_minutes, niosh_limit_c
 
 
 class TestRestMinutes(unittest.TestCase):

@@ -10,7 +10,7 @@ How to run:
 
 import unittest
 from pathlib import Path
-from src.common.config import load_config, require, ConfigError, get_project_root
+from hiddenheat.config import load_config, require, ConfigError, get_project_root
 
 
 class TestConfig(unittest.TestCase):
