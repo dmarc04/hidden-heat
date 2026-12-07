@@ -58,19 +58,19 @@ pip install -e . --no-deps
 
 ### 2. Credentials (`.env`)
 
-Copy `.env.example` to `.env` (git-ignored) and supply **your own** credentials:
+Requires an Earth Engine account and a Google Cloud project registered for Earth Engine. Copy `.env.example` to `.env` (git-ignored) and supply **your own** credentials:
 
 - `GEE_PROJECT_ID`: Your personal Google Earth Engine Cloud project ID (each user supplies their own; no personal project ID is hard-coded in tracked code or config).
-- `CIMIS_APPKEY`: Your free California Irrigation Management Information System (CIMIS) Web API application key from https://cimis.water.ca.gov/.
+- `CIMIS_APPKEY`: Your free California Irrigation Management Information System (CIMIS) Web API application key from https://cimis.water.ca.gov/ (required for `--mode station`; not needed for `--mode grid`).
 
-### 3. CLI Usage
+### 3. CLI Usage & Run Modes
 
-Run on cached inputs (offline) or after extracting a season:
+| Mode | Command | Requirements | Output & Caveat |
+| --- | --- | --- | --- |
+| **Station mode (`--mode station`)** | `hiddenheat run --year 2022 --mode station` | Earth Engine + `CIMIS_APPKEY` in `.env` | Produces dual estimates: station-referenced (primary, bias-corrected to CIMIS) and uncorrected grid. |
+| **Grid mode (`--mode grid`)** | `hiddenheat run --year 2023 --mode grid` | Earth Engine only (no CIMIS key needed) | Uncorrected (grid-only) — warm end of the range (`+1.76 °C` pooled shift-hour bias vs CIMIS stations in 2022). |
 
-```bash
-hiddenheat run --year 2022 --mode station
-hiddenheat run --year 2022 --mode grid
-```
+- **`--live-gee`:** Fetches CA DWR Final strawberry fields via ArcGIS REST (when no local GeoParquet is present) and extracts monthly `ECMWF/ERA5_LAND/HOURLY` directly from Earth Engine at native `crsTransform` with pre-month image-count and band availability checks. Without `--live-gee`, `hiddenheat run` executes offline against cached inputs (defaulting to `outputs/m2_wbgt/v004/`).
 
 Run the unit test suite:
 
@@ -80,10 +80,11 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Key Methods & 2022 Prototype Summary
+## Key Methods & Prototype Summary
 
-- **Fields (Module 1):** California DWR / Land IQ 2022 Statewide Crop Mapping (`MAIN_CROP == 'T20'`, 1,459 fields, 6,227.29 ha; F1 = 0.869 [0.808, 0.922] on 183 blind NAIP test labels). Google AlphaEarth satellite embeddings were benchmarked and retired (best RF F1 = 0.654); see [docs/M1_ALPHAEARTH_METHOD.md](docs/M1_ALPHAEARTH_METHOD.md).
-- **Weather & WBGT (Module 2):** Hourly `ECMWF/ERA5_LAND/HOURLY` (May 1–Oct 31, 4,416 hours) extracted month-by-month at native `crsTransform` with pre-month availability checks, mid-hour (`t − 30 min`) Erbs (1982) diffuse/direct decomposition, EPA ISC3 rural wind-height scaling (`10 m → 2 m`, 0.13 m/s floor), and `thermofeel.liljegren.wbgt` (Brimicombe et al., 2022). *(For larger study areas or multi-year runs, Earth Engine batch export via `toAsset` is the recommended scaling route.)* Validated against 4 active CIMIS stations (`209`, `129`, `116`, `214`) and bias-corrected by month × local hour (Teutschbein & Seibert, 2012) to produce dual estimates (`station_referenced` and `grid`). See [docs/WBGT_PROVENANCE.md](docs/WBGT_PROVENANCE.md) and [CHANGELOG.md](CHANGELOG.md) for the native-grid extraction fix (`v004`).
+- **Fields (Module 1 — Main vs. Cycling Crop):** A field counts as strawberry when DWR's main crop is strawberries (`MAIN_CROP == 'T20'`): **1,459 fields, 6,227 ha** in 2022 (F1 = 0.869 [0.808, 0.922] on 183 blind NAIP test labels). Counting a field if strawberries appear in any crop slot (fields cycling in and out of strawberries) gives **2,056 fields, 9,968 ha** — kept as an upper-bound sensitivity (`field_definition: any_col_t20`).
+- **AlphaEarth & CDL Fallback:** AlphaEarth satellite embeddings were benchmarked for field mapping (F1 = 0.654) and retired (see [docs/M1_ALPHAEARTH_METHOD.md](docs/M1_ALPHAEARTH_METHOD.md)). They are annual summaries, so a field rotated mid-year blends both crops. USDA CDL is the suggested fallback outside California (not implemented).
+- **Weather & WBGT Engine (Module 2):** Hourly `ECMWF/ERA5_LAND/HOURLY` (May 1–Oct 31, 4,416 hours) extracted month-by-month at native `crsTransform` with pre-month availability checks, mid-hour (`t − 30 min`) Erbs (1982) diffuse/direct decomposition, and EPA ISC3 rural wind-height scaling (`10 m → 2 m`, 0.13 m/s floor). *(For larger study areas or multi-year runs, Earth Engine batch export via `toAsset` is the recommended scaling route.)* WBGT uses `thermofeel.liljegren.wbgt` from `thermofeel 2.2.0` — an internal function, pinned exactly; a test checks the version and 7-argument signature. See [docs/WBGT_ENGINE.md](docs/WBGT_ENGINE.md), [docs/WBGT_PROVENANCE.md](docs/WBGT_PROVENANCE.md), and [CHANGELOG.md](CHANGELOG.md).
 - **Regulatory Rest-Gap Engine (Module 3):** Evaluates 06:00–15:00 PDT shifts (hour-ending 07:00–15:00, 9 h) under NIOSH (2016) REL/RAL time-weighted average work/rest equations versus Cal/OSHA Title 8 §3395 (≥ 95 °F / 35.0 °C trigger: +10 min net / +5 min nominal per 2 h) plus IWC Order 14 baseline breaks (20 min).
 
 ---

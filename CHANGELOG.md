@@ -2,6 +2,18 @@
 
 All notable changes to **Hidden Heat** are documented in this file.
 
+## [0.3.0] - 2026-12-07 (2023 Season Grid-Only Run & Pre-TDD Polish Pass)
+
+### Added
+- **2023 season (May–Oct 2023; DWR 2023 crop map) grid-only run (`v006_2023` / `v005_2023_grid` / `v003_2023_grid`):** Live CA DWR ArcGIS REST fetcher (`src/hiddenheat/fields/dwr.py`, `1,538` fields / `6,754.86 ha` across `15` active native pixels, `95` sea-masked borrowed = `517.91 ha`; verified 100% exact against frozen 2022 DWR `1,459` fields / `6,227.29 ha`), month-by-month ERA5-Land native-grid extraction (`4,416/4,416` hours, availability-checked), uncorrected grid-only M3 tables (`REL 300 W` exceedance hours: Coastal `0.72`, Mid-Valley `9.27`, Inland `16.08`, Study Area Total `4.92`; holding 2022 fields fixed: `0.68 / 8.97 / 15.73 / 5.05`), hottest 6-day spell check (`2023-10-03`–`2023-10-08`), and 1-panel standard + slide maps (`figures/m3_2023_grid_rel300_exceedance_map_basemap*.png`).
+- **2022 Coastal Station-209 sensitivity (`outputs/m3_rules/v002_sensitivity_coast209/`):** Re-pairing coastal cells from Station `116` to Station `209` shifted shift-hour corrected WBGT (`+0.299 °C` mean, `max|ΔWBGT| = 2.007 °C`, Elkhorn `N36.8_W121.7` near-threshold `[27.2, 28.2)` hrs `4 → 6`) with zero additional hours crossing `28.2 °C` (`SR REL 300 W` unchanged: `0.00` coastal, `3.22` study total).
+- **Half-cell fix close-out QA figure & lattice unit test:** Added [docs/figures/qa_native_grid_stations_2022.png](docs/figures/qa_native_grid_stations_2022.png) (23 valid native pixels, 4 hatched sea-masked pixels, 2022 fields, 4 CIMIS stations + containing-pixel centre links) and `test_native_lattice_and_stations_inside_paired_pixel_polygons` in `tests/test_native_grid.py` (`25/25` unit tests passing).
+- **Exact `thermofeel==2.2.0` pin & provenance scripts:** Pinned `thermofeel==2.2.0` in `pyproject.toml` and `requirements.txt` with exact version + 7-arg signature guard in `tests/test_time_and_engine.py`; archived `scripts/print_v002_tables.py`.
+
+### Changed
+- Relabelled 2023 season references from `"Water Year 2023"` to `"2023 season (May–Oct 2023; DWR 2023 crop map)"` across maps (`src/hiddenheat/viz/maps.py`, `figures/README.md`), `PROJECT_STATE.md`, and `CHANGELOG.md` (versioned output folder names untouched).
+- Expanded `README.md` (main vs cycling fields, retired AlphaEarth `F1 = 0.654` & USDA CDL note, `thermofeel 2.2.0` engine & guard, run-modes table + `--live-gee`, Earth Engine account/Cloud project requirement) and `ATTRIBUTIONS.md` (Google Earth Engine, Copernicus ERA5-Land licence statement, DWR 2023 Final).
+
 ## [0.2.0] - 2026-12-06 (Package Restructure & Native ERA5-Land Grid Fix)
 
 ### Added

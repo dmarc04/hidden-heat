@@ -229,3 +229,9 @@ Purpose: a stage-by-stage record of how an agentic geospatial pipeline was built
 - Denise's quota reading: ____
 - Denise's decision & reason: ____
 - Learning note: Running a strict 2022 parity gate on every new multi-year component (DWR REST fetcher, grid-only M3 tables, hottest-6-day detector) proves that 2023 vs 2022 differences reflect genuine meteorology and crop footprint shifts rather than code drift.
+
+## 2026-12-07 | Polish Pass (Pre-TDD) | Done
+- **What was done:** Proved 2022 coastal Station-209 sensitivity ran (max|dWBGT|=2.007 C, +0.299 C mean); computed 2023 grid weather on 2022 field set ( .68 / 8.97 / 15.73 / 5.05 hrs); relabelled "Water Year 2023" -> "2023 season (May-Oct 2023; DWR 2023 crop map)" across maps/docs; tested optional 2023 --mode station (CIMIS fetched 17,952 rows cleanly, skipped run per rule due to 1-line config_name merge collision in cli.py:201); updated README.md (flagging DWR dwr_rest_urls [2022, 2023] config discrepancy instead of writing 2019-2023), ATTRIBUTIONS.md, PROJECT_STATE.md, CHANGELOG.md; audited push readiness (  secret hits,   files > 50 MB); grepped 003 reads; added native lattice + station-in-polygon unit test (25/25 PASS); rendered & verified docs/figures/qa_native_grid_stations_2022.png; confirmed   hits for "federal limits".
+- **Checks:** python -m unittest discover -s tests -v -> 25/25 PASS; QA & 2023 maps visually verified.
+- **Usage proxies:** ~14 tool calls (across compaction), cost class M.
+

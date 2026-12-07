@@ -132,6 +132,66 @@ class TestNativeGrid(unittest.TestCase):
             self.assertIn(key, {(36.9, -121.9), (36.8, -121.8)})
             self.assertGreater(float(r["dist_to_cell_km"]), 0.0)
 
+    def test_native_lattice_and_stations_inside_paired_pixel_polygons(self):
+        """Every native cell centre lies on the 0.1-deg lattice and every CIMIS station lies inside its paired pixel polygon."""
+        from hiddenheat.fields.lookup import NATIVE_ERA5LAND_TRANSFORM
+
+        root = get_project_root()
+        meta_csv = root / "outputs" / "m2_wbgt" / "v004" / "native_cells_meta_2022.csv"
+        st_csv = root / "outputs" / "m2_wbgt" / "v004" / "cimis_station_metadata_native_2022.csv"
+
+        # 1. Verify exact affine crsTransform constants
+        self.assertEqual(NATIVE_ERA5LAND_TRANSFORM, (0.1, 0.0, -180.05, 0.0, -0.1, 90.05))
+        dx, _, x0, _, dy, y0 = NATIVE_ERA5LAND_TRANSFORM
+
+        # Helper building exact native pixel polygon from crsTransform [0.1, 0, -180.05, 0, -0.1, 90.05]
+        def pixel_poly_from_transform(lat_c: float, lon_c: float):
+            import math
+            from shapely.geometry import box
+
+            col = math.floor((lon_c - x0) / dx)
+            row = math.floor((lat_c - y0) / dy)
+            x_min = x0 + col * dx
+            x_max = x0 + (col + 1) * dx
+            y_max = y0 + row * dy
+            y_min = y0 + (row + 1) * dy
+            return box(x_min, y_min, x_max, y_max)
+
+        # 2. Check all 23 native v004 cell centres (or fallback to 4 station native centres if outputs/ absent)
+        if meta_csv.exists():
+            cells = pd.read_csv(meta_csv)
+            self.assertEqual(len(cells), 23)
+            for _, r in cells.iterrows():
+                lat_c, lon_c = float(r["latitude"]), float(r["longitude"])
+                self.assertLess(abs(lon_c * 10.0 - round(lon_c * 10.0)), 1e-6, f"Non-lattice lon {lon_c}")
+                self.assertLess(abs(lat_c * 10.0 - round(lat_c * 10.0)), 1e-6, f"Non-lattice lat {lat_c}")
+                self.assertEqual(str(r["cell_id"]), format_native_cell_id(lat_c, lon_c))
+
+        # 3. Check each of the 4 active CIMIS station points lies strictly inside its paired native pixel polygon
+        if st_csv.exists():
+            st_df = pd.read_csv(st_csv)
+            stations = [
+                (int(r["station_id"]), float(r["latitude"]), float(r["longitude"]), float(r["paired_cell_lat"]), float(r["paired_cell_lon"]))
+                for _, r in st_df.iterrows()
+            ]
+        else:
+            stations = [
+                (209, 36.913083, -121.823650, 36.9, -121.8),
+                (129, 36.902778, -121.741930, 36.9, -121.7),
+                (116, 36.716806, -121.691890, 36.7, -121.7),
+                (214, 36.625619, -121.537889, 36.6, -121.5),
+            ]
+
+        self.assertEqual(len(stations), 4)
+        for sid, slat, slon, clat, clon in stations:
+            self.assertLess(abs(clon * 10.0 - round(clon * 10.0)), 1e-6)
+            self.assertLess(abs(clat * 10.0 - round(clat * 10.0)), 1e-6)
+            poly = pixel_poly_from_transform(clat, clon)
+            self.assertTrue(
+                poly.contains(Point(slon, slat)),
+                f"Station {sid} ({slat}, {slon}) is NOT inside paired pixel polygon ({clat}, {clon}): {poly.bounds}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -544,10 +544,10 @@ def render_exceedance_basemap_grid_only(
 
     if slide_mode:
         ax.set_title(
-            f"{year} {thresh_txt}\n"
+            f"{year} season (May–Oct {year}; DWR {year} crop map) — {thresh_txt}\n"
             "Uncorrected (grid-only) — warm end of the range;\n"
             "in 2022 the uncorrected grid ran +1.76 °C warm vs CIMIS stations",
-            fontsize=14.2, fontweight="bold", pad=10, linespacing=1.18,
+            fontsize=14.0, fontweight="bold", pad=10, linespacing=1.16,
         )
         cbar = fig.colorbar(sm, ax=ax, fraction=0.042, pad=0.03)
         cbar.set_label(f"{year} Shift-Hour Exceedance Hours", fontsize=fs_cbar, fontweight="bold")
@@ -562,10 +562,10 @@ def render_exceedance_basemap_grid_only(
         plt.subplots_adjust(left=0.08, right=0.68, top=0.86, bottom=0.13)
     else:
         fig.suptitle(
-            f"Hidden Heat {year}: {thresh_txt} Exceedance Hours\n"
+            f"Hidden Heat — {year} season (May–Oct {year}; DWR {year} crop map): {thresh_txt}\n"
             "Uncorrected (grid-only) — warm end of the range;\n"
             "in 2022 the uncorrected grid ran +1.76 °C warm vs CIMIS stations",
-            fontsize=10.4, fontweight="bold", y=0.985, linespacing=1.22,
+            fontsize=10.2, fontweight="bold", y=0.985, linespacing=1.22,
         )
         fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.908), ncol=2, fontsize=fs_leg, frameon=True, framealpha=0.95)
         cbar_ax = fig.add_axes([0.18, 0.075, 0.64, 0.020])
