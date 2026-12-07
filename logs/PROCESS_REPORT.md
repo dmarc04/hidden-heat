@@ -254,3 +254,9 @@ otebooks/hidden_heat_demo.ipynb (2.65 MB) + equirements-colab.txt + README Cola
 - **Checks:** python -m unittest discover -s tests -v -> 28/28 PASS (0 skipped); privacy scan -> 0 hits across 196 tracked files + executed notebook.
 - **Usage proxies:** ~26 tool calls, cost class M.
 
+
+## 2026-12-07 | Notebook Follow-ups & Golden Fixtures | Done
+- **What was done:** Copied 2022 002 golden summary CSVs (4.8 KB) into 	ests/fixtures/ and updated 	ests/test_golden_v002.py so both run in a fresh clone; updated README.md Testing line (skipped=3 in fresh clone, 28/28 in working copy); updated demo notebook validation table to '{value:+.3f}', added 2023 two-panel REL 300 W map after 2022 map (3 embedded maps), and added Data Credits & Licensing cell; re-executed in clean clone outside sandbox (5.2 s, 4.32 MB, OK (skipped=3),   leaks).
+- **Checks:** Full working-copy suite 28/28 PASS (  skipped); privacy scan   hits.
+- **Usage proxies:** ~8 tool calls, cost class S.
+

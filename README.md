@@ -81,7 +81,7 @@ Run the unit test suite:
 python -m unittest discover -s tests -v
 ```
 
-In a fresh clone, 5 tests that need large local outputs are skipped; all 28 run in the full working copy.
+In a fresh clone, 3 tests that need large local outputs (hourly Parquets, field GeoParquet) are skipped; all 28 run in the full working copy.
 
 ---
 

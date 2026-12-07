@@ -5,7 +5,7 @@ All notable changes to **Hidden Heat** are documented in this file.
 ## [0.3.3] - 2026-12-07 (Final Map Polish, Colab Demo, GEE Labeler, Pipeline Reference & Privacy Scan)
 
 ### Added
-- **Colab demo notebook & compatible bounds (`notebooks/hidden_heat_demo.ipynb`, `requirements-colab.txt`):** Offline-first interactive demo (`2.65 MB`, executed cleanly in a fresh clean-clone venv: `69.4 s` initial install + run, `6.5 s` warm rerun; `23/23` offline unit tests PASS, `5` local-output tests skipped), `Open in Colab` badge in `README.md`, and optional `RUN_LIVE_GEE` cell with `google.colab.userdata` secret handling.
+- **Colab demo notebook & compatible bounds (`notebooks/hidden_heat_demo.ipynb`, `requirements-colab.txt`, `tests/fixtures/`):** Offline-first interactive demo (`4.32 MB`, executed cleanly in a fresh clean-clone venv: `69.4 s` initial install + run, `5.2 s` warm rerun; `25/25` offline tests PASS, `3` local-output tests skipped), golden 2022 `v002` summary CSV fixtures in `tests/fixtures/`, 2022 & 2023 two-panel REL 300 W + QA maps, signed `+.3f` validation formatting, data credits & licensing cell, `Open in Colab` badge in `README.md`, and optional `RUN_LIVE_GEE` cell with `google.colab.userdata` secret handling.
 - **One-page pipeline reference (`docs/PIPELINE.md`):** Built directly from `src/hiddenheat/` covering all 6 stages (`fields → weather → WBGT → correction/validation → rules → maps`) with modules, CLI commands, inputs, outputs, and Mermaid diagram.
 
 ### Changed

@@ -35,11 +35,10 @@ class TestGoldenV002(unittest.TestCase):
 
     def setUp(self):
         self.root = get_project_root()
-        self.m3_v2 = self.root / "outputs" / "m3_rules" / "v002"
-        self.head_csv = self.m3_v2 / "presentation_headline_table_2022.csv"
-        self.unmet_csv = self.m3_v2 / "season_total_unmet_rest_2022.csv"
-        if not self.head_csv.exists():
-            self.skipTest("Local git-ignored outputs/m3_rules/v002 not present in this checkout.")
+        self.fixtures_dir = self.root / "tests" / "fixtures"
+        self.head_csv = self.fixtures_dir / "presentation_headline_table_2022.csv"
+        self.unmet_csv = self.fixtures_dir / "season_total_unmet_rest_2022.csv"
+        self.local_m3_v2 = self.root / "outputs" / "m3_rules" / "v002"
 
     def test_golden_v002_headline_table(self):
         """M3 v002 presentation_headline_table_2022.csv matches locked native-grid values exactly."""
@@ -61,13 +60,21 @@ class TestGoldenV002(unittest.TestCase):
             self.assertEqual(str(row["calosha_3395_days_range"]), trig_r, msg=f"{key} calosha_3395_days_range")
             self.assertEqual(str(row["exceed_day_mean_gap_range_min"]), gap_r, msg=f"{key} exceed_day_mean_gap")
 
+        local_head = self.local_m3_v2 / "presentation_headline_table_2022.csv"
+        if local_head.exists():
+            pd.testing.assert_frame_equal(df, pd.read_csv(local_head))
+
     def test_golden_v002_season_unmet_rest(self):
         """M3 v002 season_total_unmet_rest_2022.csv matches locked native-grid values exactly."""
-        df = pd.read_csv(self.unmet_csv).set_index(["band", "limit"])
+        df_raw = pd.read_csv(self.unmet_csv)
+        df = df_raw.set_index(["band", "limit"])
         for key, (sr_min, gr_min) in GOLDEN_UNMET_REST_V002.items():
             row = df.loc[key]
             self.assertAlmostEqual(float(row["unmet_rest_sr_min"]), sr_min, places=1, msg=f"{key} sr_min")
             self.assertAlmostEqual(float(row["unmet_rest_grid_min"]), gr_min, places=1, msg=f"{key} gr_min")
+        local_unmet = self.local_m3_v2 / "season_total_unmet_rest_2022.csv"
+        if local_unmet.exists():
+            pd.testing.assert_frame_equal(df_raw, pd.read_csv(local_unmet))
 
 
 if __name__ == "__main__":
