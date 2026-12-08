@@ -33,4 +33,4 @@ At most 8 new sources per pass unless I ask for more. Prefer peer-reviewed work,
 - Never invent a citation, author, DOI, URL, or number. If you can't open a source, mark it **UNVERIFIED** and don't use its numbers in code or config.
 - Quote sparingly. Paraphrase findings and give the page or table for any number.
 - When two sources conflict, report both.
-- Close each pass with a five-line "What Denise should know" summary and a list of the config values or decisions the new evidence affects.
+- Close each pass with a summary and a list of the config values or decisions the new evidence affects.
