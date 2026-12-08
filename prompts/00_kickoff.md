@@ -6,7 +6,7 @@ SETUP (Specify step for the setup module)
 
 Goal: get the workspace ready to run Module 1 for 2022. Don't start any module yet.
 
-Inputs: this workspace (AGENTS.md, config.yaml, PROJECT_STATE.md, docs/PROJECT_BRIEF.md, logs/), and the TDD Draft 2 PDF in docs/ for reference only.
+Inputs: this workspace (AGENTS.md, config.yaml, PROJECT_STATE.md, logs/) and PROJECT_BRIEF.md — condensed TDD Draft 2 used to start the agent (not public; the Technical Design Document is submitted separately for GIST 250).
 
 Expected outputs:
 1. A Python environment plan (local venv) with pinned versions of earthengine-api, geemap, xee, xarray, pandas, geopandas, pyarrow, scikit-learn, thermofeel, requests, python-dotenv, and pyyaml. PyWBGT is built separately from its GitHub source (not the unrelated PyPI package).

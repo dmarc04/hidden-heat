@@ -3,6 +3,11 @@
 *.json.key
 credentials*.json
 
+# Technical Design Document (submitted separately for GIST 250)
+docs/PROJECT_BRIEF.md
+docs/Hidden Heat Technical Design Document Draft 2.pdf
+*Technical Design Document*.pdf
+
 # Generated outputs (frozen presentation figures live in figures/; CSV/JSON/MD provenance in archive/)
 outputs/
 

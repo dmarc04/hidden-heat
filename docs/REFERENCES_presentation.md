@@ -1,6 +1,6 @@
 # Hidden Heat (GIST 250): Presentation References, Citation Map & AI Disclosure
 
-Compiled strictly from `docs/LIT_REVIEW.md`, `config.yaml`, `docs/PROJECT_BRIEF.md`, `logs/PROCESS_REPORT.md`, `requirements.txt`, and source code comments in `src/`. No authors, years, volumes, pages, DOIs, or URLs were added beyond what is recorded in the repository. Items not marked verified in `docs/LIT_REVIEW.md` or missing bibliographic fields are explicitly tagged `[UNVERIFIED: ...]`.
+Compiled strictly from `docs/LIT_REVIEW.md`, `config.yaml`, `PROJECT_BRIEF.md` — condensed TDD Draft 2 used to start the agent (not public; the Technical Design Document is submitted separately for GIST 250), `logs/PROCESS_REPORT.md`, `requirements.txt`, and source code comments in `src/`. No authors, years, volumes, pages, DOIs, or URLs were added beyond what is recorded in the repository. Items not marked verified in `docs/LIT_REVIEW.md` or missing bibliographic fields are explicitly tagged `[UNVERIFIED: ...]`.
 
 ---
 

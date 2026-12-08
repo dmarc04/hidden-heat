@@ -1,6 +1,6 @@
 # Documentation Index
 
-- [PROJECT_BRIEF.md](PROJECT_BRIEF.md) — Condensed Technical Design Document (TDD Draft 2).
+- PROJECT_BRIEF.md — condensed TDD Draft 2 used to start the agent (not public; the Technical Design Document is submitted separately for GIST 250).
 - [LIT_REVIEW.md](LIT_REVIEW.md) — Verified literature review covering WBGT physics, NIOSH/Cal/OSHA standards, bias correction, and crop mapping.
 - [WBGT_ENGINE.md](WBGT_ENGINE.md) — Concise technical reference for `src/hiddenheat/wbgt/` (`thermofeel` wrapper, solar/Erbs, rural wind, bias correction, limitations).
 - [WBGT_PROVENANCE.md](WBGT_PROVENANCE.md) — Line-by-line forensic provenance audit of ERA5-Land and CIMIS WBGT calculations (`v001`–`v003`), including the Sep 6, 2022 14:00 PDT worked hour.

@@ -6,6 +6,8 @@
 
 UCSC GISTAR (GIST 250) Final Project — Denise Marc, 2026.
 
+The Technical Design Document is submitted separately for GIST 250.
+
 ---
 
 ## Research Question
@@ -30,7 +32,7 @@ hidden-heat/
 │   └── cli.py                   # `hiddenheat run --year YYYY --mode grid|station`
 ├── tests/                       # Unit tests (config guardrails, NIOSH/§3395 rules, native grid, parity)
 ├── figures/                     # Presentation & report PNG figures (frozen + native-grid comparisons)
-├── docs/                        # Project brief, lit review, WBGT/M1 provenance, references, comparisons
+├── docs/                        # Pipeline reference, lit review, WBGT/M1 provenance, references, comparisons
 ├── data/sample/                 # Small offline sample data for quick smoke tests
 ├── tools/gee_labeler/           # Google Earth Engine visual labeling helper & candidate generator
 ├── notebooks/                   # Interactive analysis notebooks (index only; core logic lives in src/)
