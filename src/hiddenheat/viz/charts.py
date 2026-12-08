@@ -34,7 +34,7 @@ def render_m2_before_after(
         normal = valid & (~is_hw)
         hw = valid & is_hw
 
-        ax.scatter(obs[normal], grid[normal], s=8, alpha=0.28, color=color, edgecolors="none", label="Regular shift hrs (07–15 PDT)")
+        ax.scatter(obs[normal], grid[normal], s=8, alpha=0.28, color=color, edgecolors="none", label="Regular shift hrs (06:00–15:00 PDT, hr-ending 07–15)")
         ax.scatter(obs[hw], grid[hw], s=18, alpha=0.85, color="#b30000", marker="^", edgecolors="white", linewidths=0.25, label="Sep 4–9 heat wave")
         ax.plot([5, 33], [5, 33], color="#222222", linewidth=1.2, label="1:1 line")
         ax.axvline(ral_c, color="#e6ab02", linestyle="--", linewidth=1.1)
@@ -61,7 +61,7 @@ def render_m2_before_after(
     axes[0].legend(loc="lower right", fontsize=7.6, framealpha=0.92)
     fig.suptitle(
         f"Hidden Heat {version_tag}: Pooled Grid vs CIMIS Station WBGT Before & After Month × Hour Correction\n"
-        "Shift hours 07:00–15:00 PDT, May 1–Oct 31, 2022 (4 active stations)",
+        "Shift 06:00–15:00 PDT (9 hourly periods, hour-ending 07:00–15:00), May 1–Oct 31, 2022 (4 active stations)",
         fontsize=10.8, fontweight="bold", y=0.985,
     )
     plt.tight_layout(rect=[0, 0.04, 1, 0.90])
@@ -130,7 +130,7 @@ def render_m3_common_days_bars(
     fig.suptitle("Hidden Heat — 2022 Season: WBGT-Required Rest vs. Current California Rules (Common Hot Days)", fontsize=10.8, fontweight="bold", y=0.982)
     fig.text(
         0.5, 0.010,
-        f"Pipeline run: {version_tag} · Conditioned on common NIOSH heavy work (415 W) exceedance days per band · Shift 07:00–15:00 PDT, May–Oct 2022.",
+        f"Pipeline run: {version_tag} · Conditioned on common NIOSH heavy work (415 W) exceedance days per band · Shift 06:00–15:00 PDT (9 hourly periods, hour-ending 07:00–15:00), May–Oct 2022.",
         ha="center", va="bottom", fontsize=7.8, color="#444444",
     )
     plt.tight_layout(rect=[0, 0.04, 1, 0.845])

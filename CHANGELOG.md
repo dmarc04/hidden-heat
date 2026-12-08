@@ -56,7 +56,7 @@ All notable changes to **Hidden Heat** are documented in this file.
 
 ### Changed
 - Relabelled 2023 season references from `"Water Year 2023"` to `"2023 season (May–Oct 2023; DWR 2023 crop map)"` across maps (`src/hiddenheat/viz/maps.py`, `figures/README.md`), `PROJECT_STATE.md`, and `CHANGELOG.md` (versioned output folder names untouched).
-- Expanded `README.md` (main vs cycling fields, retired AlphaEarth `F1 = 0.654` & USDA CDL note, `thermofeel 2.2.0` engine & guard, run-modes table + `--live-gee`, Earth Engine account/Cloud project requirement) and `ATTRIBUTIONS.md` (Google Earth Engine, Copernicus ERA5-Land licence statement, DWR 2023 Final).
+- Expanded `README.md` (main vs cycling fields, retired AlphaEarth test F1 & USDA CDL note, `thermofeel 2.2.0` engine & guard, run-modes table + `--live-gee`, Earth Engine account/Cloud project requirement) and `ATTRIBUTIONS.md` (Google Earth Engine, Copernicus ERA5-Land licence statement, DWR 2023 Final).
 
 ## [0.2.0] - 2026-12-06 (Package Restructure & Native ERA5-Land Grid Fix)
 

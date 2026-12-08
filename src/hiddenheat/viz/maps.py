@@ -125,14 +125,14 @@ def render_exceedance_basemap(
     season_lbl = f"{year} season (May–Oct {year}; DWR {year} crop map)"
     scale_note = f"Colour scale shared across years (0–{int(round(vmax))} h)" if vmax_override is not None else "Shared colour scale across panels"
     if limit_key == "rel_300":
-        cbar_lbl_std = f"{year} Shift-Hour (07:00–15:00 PDT) NIOSH moderate work (300 W) REL Exceedance Hours (WBGT ≥ 28.2 °C; colour scale shared across years)"
+        cbar_lbl_std = f"{year} Shift 06:00–15:00 PDT (9 hourly periods, hour-ending 07:00–15:00) · NIOSH moderate work (300 W) Exceedance Hours (WBGT ≥ 28.2 °C; shared 0–36 h)"
         cbar_lbl_slide = f"{year} NIOSH moderate work (300 W) Exceedance Hours (WBGT ≥ 28.2 °C; colour scale shared across years)"
         sup_title = (
             f"Hidden Heat — {season_lbl}: NIOSH moderate work (300 W) REL Exceedance Hours\n"
             f"{scale_note} | DWR {year} Final MAIN_CROP == T20 ({n_flds:,} fields, {tot_ha:,.0f} ha) | EPSG:3310 (km)"
         )
     else:
-        cbar_lbl_std = f"{year} Shift-Hour (07:00–15:00 PDT) NIOSH heavy work (415 W) REL Exceedance Hours (WBGT ≥ 26.6 °C)"
+        cbar_lbl_std = f"{year} Shift 06:00–15:00 PDT (9 hourly periods, hour-ending 07:00–15:00) · NIOSH heavy work (415 W) Exceedance Hours (WBGT ≥ 26.6 °C)"
         cbar_lbl_slide = f"{year} Shift-Hour NIOSH heavy work (415 W) Exceedance Hours (WBGT ≥ 26.6 °C)"
         sup_title = (
             f"Hidden Heat — {season_lbl}: NIOSH heavy work (415 W) REL Exceedance Hours\n"
@@ -663,7 +663,8 @@ def render_exceedance_basemap_grid_only(
         "• Each square = one ERA5-Land weather pixel\n"
         "  (~9 × 11 km). Colour = hours over the NIOSH\n"
         "  moderate work (300 W) limit (WBGT ≥ 28.2 °C),\n"
-        f"  7 am–3 pm, May–Oct (colour scale shared\n"
+        "  06:00–15:00 PDT (9 hourly periods, hour-ending\n"
+        f"  07:00–15:00), May–Oct (colour scale shared\n"
         f"  across years: 0–{int(round(vmax))} h).\n\n"
         "• Hatched blue squares: no weather data —\n"
         "  ERA5-Land treats these pixels as mostly water.\n"
@@ -709,9 +710,13 @@ def render_exceedance_basemap_grid_only(
             f"Raw grid — not adjusted to ground stations (colour scale shared across years: 0–{int(round(vmax))} h)",
             fontsize=10.6, fontweight="bold", y=0.975, linespacing=1.22,
         )
-        cbar_ax = fig.add_axes([0.11, 0.078, 0.56, 0.020])
+        cbar_ax = fig.add_axes([0.11, 0.096, 0.56, 0.018])
         cbar = fig.colorbar(sm, cax=cbar_ax, orientation="horizontal")
-        cbar.set_label(f"{year} Shift-Hour {thresh_txt} Exceedance Hours (Raw Grid; colour scale shared across years)", fontsize=8.8, fontweight="bold")
+        cbar.set_label(
+            f"{year} Shift 06:00–15:00 PDT (9 hourly periods, hour-ending 07:00–15:00)\n"
+            f"{thresh_txt} Exceedance Hours (Raw Grid; shared 0–{int(round(vmax))} h)",
+            fontsize=8.0, fontweight="bold", linespacing=1.18,
+        )
         cbar.ax.tick_params(labelsize=fs_tick)
         fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.665, 0.895), ncol=1, fontsize=8.1, frameon=True, framealpha=0.95)
         fig.text(

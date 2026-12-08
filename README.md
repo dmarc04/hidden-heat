@@ -89,11 +89,11 @@ In a fresh clone, 3 tests that need large local outputs (hourly Parquets, field 
 
 ## Key Methods & Prototype Summary
 
-- **Fields (Module 1 — Main vs. Cycling Crop):** A field counts as strawberry when DWR's main crop is strawberries (`MAIN_CROP == 'T20'`): **1,459 fields, 6,227 ha** in 2022 (F1 = 0.869 [0.808, 0.922] on 183 blind NAIP test labels). Counting a field if strawberries appear in any crop slot (fields cycling in and out of strawberries) gives **2,056 fields, 9,968 ha** — kept as an upper-bound sensitivity (`field_definition: any_col_t20`).
-- **AlphaEarth & CDL Fallback:** AlphaEarth satellite embeddings were benchmarked for field mapping (F1 = 0.654) and retired (see [docs/M1_ALPHAEARTH_METHOD.md](docs/M1_ALPHAEARTH_METHOD.md)). They are annual summaries, so a field rotated mid-year blends both crops. USDA CDL is the suggested fallback outside California (not implemented).
+- **Fields (Module 1 — Main vs. Cycling Crop):** A field counts as strawberry when DWR's main crop is strawberries (`MAIN_CROP == 'T20'`): **1,459 fields, 6,227 ha** in 2022 (stratum-weighted F1 = 0.743 [0.541, 0.882], unweighted F1 = 0.755 [0.609, 0.870] on 183 blind May 2022 NAIP test labels). Counting a field if strawberries appear in any crop slot (fields cycling in and out of strawberries) gives **2,056 fields, 9,968 ha** (stratum-weighted F1 = 0.671 [0.465, 0.817]) — kept as an upper-bound sensitivity (`field_definition: any_col_t20`).
+- **AlphaEarth & CDL Fallback:** AlphaEarth satellite embeddings trained on CDL 221 pseudo-labels were benchmarked for field mapping and retired (best stratum-weighted blind-test F1 = 0.224 [0.063, 0.469] for Overnight RF; unweighted test F1 ≤ 0.311 across all AlphaEarth/CDL models on 183 blind May 2022 NAIP test labels; see [docs/M1_ALPHAEARTH_METHOD.md](docs/M1_ALPHAEARTH_METHOD.md)). They are annual summaries, so a field rotated mid-year blends both crops. USDA CDL is the suggested fallback outside California (not implemented).
 - **Weather & WBGT Engine (Module 2):** Hourly `ECMWF/ERA5_LAND/HOURLY` (May 1–Oct 31, 4,416 hours) extracted month-by-month at native `crsTransform` with pre-month availability checks, mid-hour (`t − 30 min`) Erbs (1982) diffuse/direct decomposition, and EPA ISC3 rural wind-height scaling (`10 m → 2 m`, 0.13 m/s floor). *(For larger study areas or multi-year runs, Earth Engine batch export via `toAsset` is the recommended scaling route.)* WBGT uses `thermofeel.liljegren.wbgt` from `thermofeel 2.2.0` — an internal function, pinned exactly; a test checks the version and 7-argument signature. See [docs/WBGT_ENGINE.md](docs/WBGT_ENGINE.md), [docs/WBGT_PROVENANCE.md](docs/WBGT_PROVENANCE.md), and [CHANGELOG.md](CHANGELOG.md).
 - **Distance-Band Definition (Cell Zone vs. Field Centroid):** All Module 3 exposure and rest-gap summaries (`band_summary_m3_*.csv`, `presentation_headline_table_*.csv`, `season_total_unmet_rest_*.csv`) group strawberry hectares by the distance band (`Coastal <10 km`, `Mid-Valley 10–20 km`, `Inland >=20 km` from the ESA WorldCover v200 open-ocean shoreline) of each field's **assigned native ERA5-Land `0.1°` pixel centre** (`strawberry_ha_per_native_cell_*.csv :: zone`), because weather and exceedance hours are defined at the pixel level. (By contrast, the standalone Module 1 field-inventory summary `dwr_main_2022_area_by_band_and_county.csv` classifies each field polygon by its own centroid distance to the shoreline.)
-- **Regulatory Rest-Gap Engine (Module 3):** Evaluates 06:00–15:00 PDT shifts (hour-ending 07:00–15:00, 9 h) under NIOSH (2016) REL/RAL time-weighted average work/rest equations versus Cal/OSHA Title 8 §3395 (≥ 95 °F / 35.0 °C trigger: +10 min net / +5 min nominal per 2 h) plus IWC Order 14 baseline breaks (20 min).
+- **Regulatory Rest-Gap Engine (Module 3):** Evaluates 06:00–15:00 PDT (9 hourly periods, hour-ending 07:00–15:00) shifts under NIOSH (2016) REL/RAL time-weighted average work/rest equations versus Cal/OSHA Title 8 §3395 (≥ 95 °F / 35.0 °C trigger: +10 min net / +5 min nominal per 2 h) plus IWC Order 14 baseline breaks (20 min).
 - Key results and their source files: [docs/numbers_registry.csv](docs/numbers_registry.csv) (regenerate with `scripts/build_numbers_registry.py`).
 
 ---
@@ -119,7 +119,7 @@ In a fresh clone, 3 tests that need large local outputs (hourly Parquets, field 
 ## How to Read the Maps
 
 ### Single-Panel Raw Grid Maps (e.g., 2023 Grid-Only)
-- Each square = one ERA5-Land weather pixel (~9 × 11 km). Colour = hours over the NIOSH moderate work (300 W) limit (WBGT ≥ 28.2 °C), 7 am–3 pm, May–Oct (colour scale shared across years: 0–36 h).
+- Each square = one ERA5-Land weather pixel (~9 × 11 km). Colour = hours over the NIOSH moderate work (300 W) limit (WBGT ≥ 28.2 °C), 06:00–15:00 PDT (9 hourly periods, hour-ending 07:00–15:00), May–Oct (colour scale shared across years: 0–36 h).
 - Hatched blue squares: no weather data — ERA5-Land treats these pixels as mostly water. Blue fields there use the nearest land pixel's weather.
 - Raw grid — not adjusted to ground stations. It averaged ~1.8–1.9 °C above nearby CIMIS stations (2022: +1.76 °C; 2023: +1.90 °C), so these hours are likely on the warm side.
 - Small-acreage cells carry little weight — check the `ha` label.
@@ -137,7 +137,7 @@ In a fresh clone, 3 tests that need large local outputs (hourly Parquets, field 
 1. **Grid resolution:** ERA5-Land is 0.1° (~11 km), averaging across microclimates within each cell; two coastal pixels with strawberry fields are sea-masked in ERA5-Land and borrow weather from the nearest valid native pixel (logged explicitly in `v004`).
 2. **Station non-stationarity:** Mean month × hour linear scaling reduces seasonal bias near zero but under-corrects extreme heat-wave peaks (`+1.225 °C` pooled corrected residual during Sep 4–9, 2022 in `v004`; `+0.622 °C` during Oct 3–8, 2023 in `v006_2023_station`).
 3. **WBGT solver & solar constants:** `thermofeel` uses solar constant `E0 = 1` in the Erbs clearness index and hourly averages rather than sub-hourly peak gusts; results are reported alongside both station-referenced and uncorrected grid estimates.
-4. **Shift assumption:** Analysis uses a fixed 06:00–15:00 PDT 9-hour shift and standardized moderate work (300 W) / heavy work (415 W) metabolic rates.
+4. **Shift assumption:** Analysis uses a fixed 06:00–15:00 PDT (9 hourly periods, hour-ending 07:00–15:00) shift and standardized moderate work (300 W) / heavy work (415 W) metabolic rates.
 
 ---
 
