@@ -48,6 +48,7 @@ from hiddenheat.wbgt.engine import (
     compute_station_wbgt,
     derive_era5_meteorology,
 )
+from hiddenheat.weather.cimis import fetch_cimis_season, fetch_cimis_station_metadata
 from hiddenheat.weather.ee_client import build_study_area, init_ee
 from hiddenheat.weather.era5 import (
     extract_era5land_native_hourly,
@@ -197,7 +198,7 @@ def run_cached_pipeline(
 
         active_ids = sorted(cimis_full["station_id"].unique().tolist())
         active_meta = meta_df[meta_df["station_id"].isin(active_ids)].sort_values("distance_to_coast_km").reset_index(drop=True)
-        if re_pair_stations:
+        if re_pair_stations or "paired_cell_id" not in active_meta.columns:
             active_meta = pair_stations_to_native_cells(active_meta, cells_df, crs)
             active_meta.to_csv(m2_out / f"cimis_station_metadata_native_{year}.csv", index=False)
 
@@ -332,6 +333,71 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def resolve_station_cimis_inputs(
+    year: int,
+    cfg: Dict[str, Any],
+    root: Path,
+    out_dir: Path,
+    cached_cimis_arg: Optional[str] = None,
+    cimis_meta_arg: Optional[str] = None,
+    live_gee: bool = False,
+) -> tuple[Path, Path, bool]:
+    """Resolve year-specific CIMIS hourly + metadata paths, fetching live via CIMIS API if absent."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    year_cimis_pq = out_dir / f"cimis_hourly_{year}.parquet"
+    year_meta_csv = out_dir / f"cimis_station_metadata_{year}.csv"
+
+    # 1. Resolve year-specific hourly CIMIS parquet (no hard-coded version folder)
+    if cached_cimis_arg:
+        cimis_pq = Path(cached_cimis_arg)
+        if not cimis_pq.exists():
+            raise FileNotFoundError(f"Specified --cached-cimis file not found: {cimis_pq}")
+    elif year_cimis_pq.exists():
+        cimis_pq = year_cimis_pq
+    else:
+        local_matches = (
+            sorted((root / "outputs" / "m2_wbgt").glob(f"*/cimis_hourly_{year}.parquet"))
+            if (not live_gee and (root / "outputs" / "m2_wbgt").exists())
+            else []
+        )
+        if local_matches:
+            cimis_pq = local_matches[0]
+        else:
+            print(f"CIMIS hourly cache not found for {year}; fetching via CIMIS Web API -> {year_cimis_pq} ...")
+            cimis_df = fetch_cimis_season(year, cfg)
+            if cimis_df.empty:
+                raise RuntimeError(f"CIMIS Web API returned zero hourly records for {year}.")
+            cimis_df.to_parquet(year_cimis_pq, index=False)
+            cimis_pq = year_cimis_pq
+
+    # 2. Resolve CIMIS station metadata CSV
+    re_pair = live_gee
+    if cimis_meta_arg:
+        cimis_meta = Path(cimis_meta_arg)
+        if not cimis_meta.exists():
+            raise FileNotFoundError(f"Specified --cimis-meta file not found: {cimis_meta}")
+    elif year_meta_csv.exists():
+        cimis_meta = year_meta_csv
+        re_pair = True
+    else:
+        local_meta = (
+            sorted((root / "outputs" / "m2_wbgt").glob(f"*/cimis_station_metadata_native_{year}.csv"))
+            + sorted((root / "outputs" / "m2_wbgt").glob(f"*/cimis_station_metadata_{year}.csv"))
+            if (not live_gee and (root / "outputs" / "m2_wbgt").exists())
+            else []
+        )
+        if local_meta:
+            cimis_meta = local_meta[0]
+        else:
+            print(f"CIMIS station metadata not found for {year}; fetching via CIMIS Web API -> {year_meta_csv} ...")
+            meta_df = fetch_cimis_station_metadata(cfg)
+            meta_df.to_csv(year_meta_csv, index=False)
+            cimis_meta = year_meta_csv
+            re_pair = True
+
+    return cimis_pq, cimis_meta, re_pair
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -351,25 +417,35 @@ def main(argv: Optional[List[str]] = None) -> int:
         m3_out_dir = Path(args.m3_out_dir) if args.m3_out_dir else None
 
         if args.live_gee:
-            fields_pq = Path(args.fields_geoparquet) if args.fields_geoparquet else root / "outputs" / "m1_fields" / "v005" / f"m1_fields_dwr_main_{args.year}.geoparquet"
+            fields_pq = Path(args.fields_geoparquet) if args.fields_geoparquet else out_dir / f"m1_fields_dwr_main_{args.year}.geoparquet"
             live_res = extract_native_grid_live(args.year, cfg, fields_pq, out_dir)
             era5_pq = out_dir / f"weather_wbgt_{args.year}.parquet"
             live_res["era5"].to_parquet(era5_pq, index=False)
             cells_meta = out_dir / f"native_cells_meta_{args.year}.csv"
             cell_ha = out_dir / f"strawberry_ha_per_native_cell_{args.year}.csv"
-            cimis_pq = Path(args.cached_cimis) if args.cached_cimis else root / "outputs" / "m2_wbgt" / "v002" / f"cimis_hourly_{args.year}.parquet"
-            cimis_meta = Path(args.cimis_meta) if args.cimis_meta else root / "outputs" / "m2_wbgt" / "v002" / f"cimis_station_metadata_{args.year}.csv"
             re_pair = True
         else:
             era5_pq = Path(args.cached_era5) if args.cached_era5 else root / "outputs" / "m2_wbgt" / "v004" / f"weather_wbgt_{args.year}.parquet"
             cells_meta = Path(args.cells_meta) if args.cells_meta else root / "outputs" / "m2_wbgt" / "v004" / f"native_cells_meta_{args.year}.csv"
             cell_ha = Path(args.cell_ha) if args.cell_ha else root / "outputs" / "m2_wbgt" / "v004" / f"strawberry_ha_per_native_cell_{args.year}.csv"
-            cimis_pq = Path(args.cached_cimis) if args.cached_cimis else root / "outputs" / "m2_wbgt" / "v002" / f"cimis_hourly_{args.year}.parquet"
-            cimis_meta = Path(args.cimis_meta) if args.cimis_meta else root / "outputs" / "m2_wbgt" / "v004" / f"cimis_station_metadata_native_{args.year}.csv"
             re_pair = False
             if not era5_pq.exists():
                 print(f"Cached ERA5-Land input not found at {era5_pq}. Supply --cached-era5 or pass --live-gee.", file=sys.stderr)
                 return 2
+
+        cimis_pq = None
+        cimis_meta = None
+        if args.mode == "station":
+            cimis_pq, cimis_meta, re_pair_cimis = resolve_station_cimis_inputs(
+                year=args.year,
+                cfg=cfg,
+                root=root,
+                out_dir=out_dir,
+                cached_cimis_arg=args.cached_cimis,
+                cimis_meta_arg=args.cimis_meta,
+                live_gee=args.live_gee,
+            )
+            re_pair = re_pair or re_pair_cimis
 
         res = run_cached_pipeline(
             year=args.year,
@@ -379,8 +455,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             cells_meta_csv=cells_meta,
             cell_ha_csv=cell_ha,
             out_dir=out_dir,
-            cimis_pq=cimis_pq if args.mode == "station" else None,
-            cimis_meta_csv=cimis_meta if args.mode == "station" else None,
+            cimis_pq=cimis_pq,
+            cimis_meta_csv=cimis_meta,
             m3_out_dir=m3_out_dir,
             mode_prefix=args.mode_prefix,
             render_charts=args.render_charts,

@@ -6,13 +6,15 @@ moved verbatim from src/m2_wbgt/01_fetch_cimis_2022.py.
 
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+import re
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
 import requests
 
-from hiddenheat.config import get_secret
+from hiddenheat.config import ConfigError, get_secret
+from hiddenheat.fields.zones import sample_distance_to_coast_km
 
 DATA_ITEMS = ["hly-air-tmp", "hly-rel-hum", "hly-dew-pnt", "hly-sol-rad", "hly-wind-spd"]
 ITEM_FIELD_MAP = {
@@ -58,12 +60,107 @@ def load_cached_cimis(
     return cimis, meta
 
 
+def _require_cimis_appkey(cfg: Dict[str, Any]) -> str:
+    """Return CIMIS_APPKEY from environment/.env or raise a clear actionable ConfigError."""
+    env_var = cfg["datasets"]["cimis"]["appkey_env_var"]
+    key = get_secret(env_var, required=False)
+    if not key:
+        raise ConfigError(
+            f"Missing {env_var}: station mode requires a CIMIS API key when no cached CIMIS file exists. "
+            f"Set {env_var} in .env, export it in your environment, or store it in Colab Secrets "
+            "(google.colab.userdata) — or run with --mode grid (no CIMIS key needed)."
+        )
+    return key
+
+
+def parse_cimis_coord(raw_val: Any) -> float:
+    """Parse CIMIS coordinate string (e.g. '36°54'03\"N / 36.900833' or float) to decimal degrees."""
+    if raw_val is None:
+        return float("nan")
+    s = str(raw_val).strip()
+    if "/" in s:
+        s = s.split("/")[-1].strip()
+    match = re.search(r"-?\d+(?:\.\d+)?", s)
+    return float(match.group(0)) if match else float("nan")
+
+
+def fetch_cimis_station_metadata(cfg: Dict[str, Any]) -> pd.DataFrame:
+    """Fetch official CIMIS station metadata (coordinates, ground cover, active status) and coast distance."""
+    cimis_cfg = cfg["datasets"]["cimis"]
+    station_api_base = cimis_cfg["station_api_base"]
+    appkey = _require_cimis_appkey(cfg)
+    headers = {"Ocp-Apim-Subscription-Key": appkey, "Accept": "application/json"}
+
+    rows: List[Dict[str, Any]] = []
+    for sid_raw, sname in cimis_cfg["stations"].items():
+        sid = int(sid_raw)
+        resp = requests.get(
+            station_api_base,
+            headers=headers,
+            params={"stationNbr": str(sid)},
+            timeout=30,
+        )
+        if resp.status_code in (401, 403):
+            raise RuntimeError(
+                f"CIMIS station API rejected {cimis_cfg['appkey_env_var']} (HTTP {resp.status_code}). "
+                "Verify your CIMIS Web API key."
+            )
+        if resp.status_code != 200:
+            continue
+        stations_list = resp.json().get("Stations", [])
+        if not stations_list:
+            continue
+        st = stations_list[0]
+        elev_ft = pd.to_numeric(st.get("Elevation"), errors="coerce")
+        elev_m = float(elev_ft) * 0.3048 if pd.notna(elev_ft) else np.nan
+        rows.append(
+            {
+                "station_id": int(st.get("StationNbr", sid)),
+                "config_name": str(sname),
+                "api_name": str(st.get("Name", "")).strip(),
+                "city": str(st.get("City", "")).strip(),
+                "county": str(st.get("County", "")).strip(),
+                "ground_cover": str(st.get("GroundCover", "")).strip(),
+                "latitude": parse_cimis_coord(st.get("HmsLatitude")),
+                "longitude": parse_cimis_coord(st.get("HmsLongitude")),
+                "elevation_ft": float(elev_ft) if pd.notna(elev_ft) else np.nan,
+                "elevation_m": round(elev_m, 2) if pd.notna(elev_m) else np.nan,
+                "connect_date": str(st.get("ConnectDate", "")).strip(),
+                "disconnect_date": str(st.get("DisconnectDate", "")).strip(),
+                "is_active": str(st.get("IsActive", "")).strip(),
+                "is_eto_station": str(st.get("IsEtoStation", "")).strip(),
+            }
+        )
+
+    meta_df = pd.DataFrame(rows)
+    if meta_df.empty:
+        raise RuntimeError("CIMIS station metadata API returned zero stations.")
+    valid_geo = meta_df[meta_df["latitude"].notna() & meta_df["longitude"].notna()].copy()
+    pts = [
+        {"id": int(r["station_id"]), "longitude": float(r["longitude"]), "latitude": float(r["latitude"])}
+        for _, r in valid_geo.iterrows()
+    ]
+    import ee
+    from hiddenheat.weather.ee_client import init_ee
+
+    if getattr(ee.data, "_credentials", None) is None:
+        init_ee()
+    dist_df = sample_distance_to_coast_km(pts, cfg)
+    dist_df["station_id"] = dist_df["id"].astype(int)
+    meta_df = meta_df.merge(
+        dist_df[["station_id", "distance_to_coast_km", "zone", "zone_label"]],
+        on="station_id",
+        how="left",
+    )
+    return meta_df.sort_values("distance_to_coast_km").reset_index(drop=True)
+
+
 def fetch_cimis_season(year: int, cfg: Dict[str, Any]) -> pd.DataFrame:
     """Fetch hourly CIMIS data for configured active stations across May 1-Oct 31."""
     cimis_cfg = cfg["datasets"]["cimis"]
     api_base = cimis_cfg["api_base"]
     tz_local = cfg["project"]["timezone_local"]
-    appkey = get_secret(cimis_cfg["appkey_env_var"], required=True)
+    appkey = _require_cimis_appkey(cfg)
     headers = {"Ocp-Apim-Subscription-Key": appkey, "Accept": "application/json"}
 
     start_d = date(year, 4, 30)
@@ -92,6 +189,11 @@ def fetch_cimis_season(year: int, cfg: Dict[str, Any]) -> pd.DataFrame:
                 },
                 timeout=45,
             )
+            if resp.status_code in (401, 403):
+                raise RuntimeError(
+                    f"CIMIS data API rejected {cimis_cfg['appkey_env_var']} (HTTP {resp.status_code}). "
+                    "Verify your CIMIS Web API key."
+                )
             if resp.status_code != 200:
                 continue
             payload = resp.json()

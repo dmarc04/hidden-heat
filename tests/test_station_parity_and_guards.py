@@ -4,14 +4,16 @@ import inspect
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import pandas as pd
 
 from hiddenheat.cli import main as cli_main
-from hiddenheat.cli import run_cached_pipeline
-from hiddenheat.config import get_project_root, load_config
+from hiddenheat.cli import resolve_station_cimis_inputs, run_cached_pipeline
+from hiddenheat.config import ConfigError, get_project_root, load_config
 from hiddenheat.correct.validate import run_insample_and_loso_validation
 from hiddenheat.fields.dwr import get_dwr_rest_url
+from hiddenheat.weather.cimis import fetch_cimis_season
 
 
 class TestStationParityAndGuards(unittest.TestCase):
@@ -117,6 +119,29 @@ class TestStationParityAndGuards(unittest.TestCase):
         self.assertIs(sig.parameters["mode_prefix"].default, inspect.Parameter.empty)
         with self.assertRaises(TypeError):
             run_insample_and_loso_validation(None, None, None, "EPSG:3310", "America/Los_Angeles", 2022, [7], {})
+
+    def test_station_mode_missing_cache_and_missing_key_raises_clear_error(self):
+        """Missing CIMIS cache + missing CIMIS_APPKEY raises a clear ConfigError (never FileNotFoundError)."""
+        cfg = load_config()
+        self.assertNotIn("v002", inspect.getsource(resolve_station_cimis_inputs))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_p = Path(tmp)
+            out_dir = tmp_p / "outputs" / "pajaro_salinas" / "2023" / "station"
+            with mock.patch("hiddenheat.weather.cimis.get_secret", return_value=None):
+                with self.assertRaises(ConfigError) as ctx1:
+                    resolve_station_cimis_inputs(
+                        year=2023,
+                        cfg=cfg,
+                        root=tmp_p,
+                        out_dir=out_dir,
+                        live_gee=True,
+                    )
+                self.assertIn("CIMIS_APPKEY", str(ctx1.exception))
+                self.assertIn("--mode grid", str(ctx1.exception))
+
+                with self.assertRaises(ConfigError) as ctx2:
+                    fetch_cimis_season(2023, cfg)
+                self.assertIn("CIMIS_APPKEY", str(ctx2.exception))
 
 
 if __name__ == "__main__":
