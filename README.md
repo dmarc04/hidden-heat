@@ -1,6 +1,6 @@
 # Hidden Heat
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<user>/<repo>/blob/master/notebooks/hidden_heat_demo.ipynb) *(replace `<user>/<repo>` after pushing to GitHub)*
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dmarc04/hidden-heat/blob/master/notebooks/hidden_heat_demo.ipynb)
 
 **Mapping occupational Wet-Bulb Globe Temperature (WBGT) and regulatory heat-rest gaps across California coastal strawberry fields (Pajaro and Northern Salinas Valleys).**
 
