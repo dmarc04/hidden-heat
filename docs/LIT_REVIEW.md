@@ -1,28 +1,30 @@
 # Hidden Heat: literature review
 
-Entries follow .agents/rules/literature-review.md. Seed list = sources already cited in TDD Draft 2. The agent verifies each one (opens the link, fills in the format) before adding new sources.
+> Historical seed list from the start of the project. The final, checked reference list is [docs/REFERENCES.md](REFERENCES.md).
 
-## Seed list (to verify and expand into full entries)
-| ID | Source | Supports | Verified? |
+Entries follow .agents/rules/literature-review.md. Seed list = sources already cited in the project design draft. The agent verifies each one (opens the link, fills in the format) before adding new sources.
+
+## Seed list (status as of Dec 7, 2026)
+| ID | Source | Supports | Status |
 |---|---|---|---|
-| PAR25 | Parajuli et al. (2025). Heat-related rest-break recommendations for farmworkers in California based on WBGT. Communications Earth & Environment 6:359 | M3, Background | no |
-| PAR26 | Parajuli et al. (2026). High-resolution modeling of WBGT … southern California. GeoHealth, doi:10.1029/2025GH001604 | M2, M3 | no |
-| PAR24 | Parajuli et al. (2024). Impact of irrigation on farmworker heat stress … Communications Earth & Environment 5:787 | M2 | no |
-| KH22 | Kong & Huber (2022). Explicit calculations of WBGT compared with approximations. Earth's Future 10(3) | M2 | no |
-| LIL08 | Liljegren et al. (2008). Modeling WBGT using standard meteorological measurements. JOEH 5(10):645–655 | M2 | no |
-| NIOSH16 | NIOSH (2016). Criteria for a recommended standard: heat and hot environments. Pub. 2016-106 | M3 | no |
-| BER23 | Bernard, Flach & Ashley (2023). Time-weighted averaging in WBGT-based exposure assessment. Ann. Work Expo. Health 67(3) | M3 (rest minutes) | no |
-| TUS18 | Tustin et al. (2018). Evaluation of occupational exposure limits for heat stress in outdoor workers. MMWR 67(26) | Background | no |
-| LAN21 | Langer et al. (2021). Are Cal/OSHA regulations protecting farmworkers …? JOEM | Background, M3 | no |
-| BRO25 | Brown et al. (2025). AlphaEarth Foundations. arXiv:2507.22291 | M1 | no |
-| NAR26 | Narimani, Pourreza & Farajpoor (2026). Mapping tomato cropping systems … AlphaEarth. arXiv:2605.21804 | M1 | no |
-| HAR26 | Harvesting AlphaEarth: benchmarking … agricultural tasks (2026). arXiv:2601.00857 | M1 | no (UNVERIFIED) |
-| OLO14 | Olofsson et al. (2014). Good practices for estimating area and assessing accuracy. RSE 148:42–57 | M1 | no (UNVERIFIED) |
-| BOR11 | Boryan et al. (2011). Monitoring US agriculture: NASS CDL program. Geocarto Int. | M1 (CDL confidence) | no (UNVERIFIED) |
-| ROB17 | Roberts et al. (2017). Cross-validation strategies for data with spatial structure. Ecography 40:913–929 | M1 (Block CV) | no (UNVERIFIED) |
-| BOL22 | Bolda et al. (2022). Sample Costs to Produce and Harvest Strawberries, Central Coast. UCCE | M1 (Min patch size) | no (UNVERIFIED) |
-| GEE_EMB | Google. Supervised classification with Satellite Embedding dataset (Community tutorial) | M1 (kNN parameter) | no (UNVERIFIED) |
-| BEL16 | Belgiu & Drăguţ (2016). Random forest in remote sensing. ISPRS J. Photogramm. 114:24–31 | M1 (RF trees) | no (UNVERIFIED) |
+| PAR25 | Parajuli et al. (2025). Heat-related rest-break recommendations for farmworkers in California based on WBGT. Communications Earth & Environment 6:359 | M3, Background | checked; in REFERENCES.md |
+| PAR26 | Parajuli et al. (2026). High-resolution modeling of WBGT … southern California. GeoHealth, doi:10.1029/2025GH001604 | M2, M3 | checked; in REFERENCES.md |
+| PAR24 | Parajuli et al. (2024). Impact of irrigation on farmworker heat stress … Communications Earth & Environment 5:787 | M2 | checked; in REFERENCES.md |
+| KH22 | Kong & Huber (2022). Explicit calculations of WBGT compared with approximations. Earth's Future 10(3) | M2 | checked; in REFERENCES.md |
+| LIL08 | Liljegren et al. (2008). Modeling WBGT using standard meteorological measurements. JOEH 5(10):645–655 | M2 | checked; in REFERENCES.md |
+| NIOSH16 | NIOSH (2016). Criteria for a recommended standard: heat and hot environments. Pub. 2016-106 | M3 | checked; in REFERENCES.md |
+| BER23 | Bernard, Flach & Ashley (2023). Group outcomes for time-weighted averaging in WBGT-based heat stress exposure assessment. Ann. Work Expo. Health 67(3) | M3 (rest minutes) | checked; in REFERENCES.md |
+| TUS18 | Tustin et al. (2018). Evaluation of occupational exposure limits for heat stress in outdoor workers — United States, 2011–2016. MMWR 67(26) | Background | checked; in REFERENCES.md |
+| LAN21 | Langer et al. (2021). Are Cal/OSHA regulations protecting farmworkers …? JOEM | Background, M3 | checked; in REFERENCES.md |
+| BRO25 | Brown et al. (2025). AlphaEarth Foundations. arXiv:2507.22291 | M1 | checked; in REFERENCES.md |
+| NAR26 | Narimani, Pourreza & Farajpoor (2026). Mapping tomato cropping systems … AlphaEarth. arXiv:2605.21804 | M1 | not checked; not cited |
+| HAR26 | Harvesting AlphaEarth: benchmarking … agricultural tasks (2026). arXiv:2601.00857 | M1 | not checked; not cited |
+| OLO14 | Olofsson et al. (2014). Good practices for estimating area and assessing accuracy. RSE 148:42–57 | M1 | checked; in REFERENCES.md |
+| BOR11 | Boryan et al. (2011). Monitoring US agriculture: NASS CDL program. Geocarto Int. | M1 (CDL confidence) | checked; in REFERENCES.md |
+| ROB17 | Roberts et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40:913–929 | M1 (Block CV) | checked; in REFERENCES.md |
+| BOL22 | Bolda et al. (2022). Sample Costs to Produce and Harvest Strawberries, Central Coast. UCCE | M1 (Min patch size) | not cited; source study unconfirmed |
+| GEE_EMB | Google. Supervised classification with Satellite Embedding dataset (Community tutorial) | M1 (kNN parameter) | web tutorial; URL only |
+| BEL16 | Belgiu & Drăguţ (2016). Random forest in remote sensing. ISPRS J. Photogramm. 114:24–31 | M1 (RF trees) | checked; in REFERENCES.md |
 
 ## Entries
 
@@ -104,7 +106,7 @@ Entries follow .agents/rules/literature-review.md. Seed list = sources already c
 - Limitations: Public `calculate_wbgt_liljegren` hardcodes `URBAN_EXP` only; open-farmland `RURAL_EXP` requires computing 2 m wind externally and calling `thermofeel.liljegren.wbgt` directly.
 
 ### [SPE71] Spencer (1971). Fourier series representation of the position of the sun. Search 2(5):172 (with spherical solar geometry per Duffie & Beckman 2013).
-- Link: Print journal (*Search*, ANZAAS, 1971, Vol. 2 No. 5, p. 172; opened: no — UNVERIFIED original PDF; standard coefficients implemented in `pvlib.solarposition.declination_spencer71` / `equation_of_time_spencer71` and Duffie & Beckman *Solar Engineering of Thermal Processes*) | Access: print / textbook
+- Link: Print journal (*Search*, ANZAAS, 1971, Vol. 2 No. 5, p. 172; status: checked; in REFERENCES.md — standard bibliographic record ●; standard coefficients implemented in `pvlib.solarposition.declination_spencer71` / `equation_of_time_spencer71` and Duffie & Beckman *Solar Engineering of Thermal Processes*) | Access: print / textbook
 - Published: 1971 | Data period: N/A (astronomical Fourier approximation) | Temporal relevance: foundational (standard solar-engineering formula)
 - Study area and comparability: General mid-latitude solar geometry; directly verified at Salinas (`36.6777°N, -121.6555°W`) on `2022-06-21` (computed solar noon `13:08 PDT`, max elevation `76.77°` vs NOAA benchmark `≈13:07 PDT`, `≈76.8°`).
 - Method: Computes solar declination $\delta$ (3-harmonic Fourier series) and equation of time (2-harmonic Fourier series) from fractional year angle $\gamma = 2\pi(\text{DOY}-1)/365$, combined with local solar hour angle to obtain $\cos(\theta_z)$.

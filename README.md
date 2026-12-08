@@ -32,7 +32,7 @@ hidden-heat/
 │   └── cli.py                   # `hiddenheat run --year YYYY --mode grid|station`
 ├── tests/                       # Unit tests (config guardrails, NIOSH/§3395 rules, native grid, parity)
 ├── figures/                     # Presentation & report PNG figures (frozen + native-grid comparisons)
-├── docs/                        # Pipeline reference, lit review, WBGT/M1 provenance, references, comparisons
+├── docs/                        # Checked references (REFERENCES.md), pipeline reference, lit review, WBGT/M1 provenance, comparisons
 ├── data/sample/                 # Small offline sample data for quick smoke tests
 ├── tools/gee_labeler/           # Google Earth Engine visual labeling helper & candidate generator
 ├── notebooks/                   # Interactive analysis notebooks (index only; core logic lives in src/)
@@ -143,7 +143,7 @@ In a fresh clone, 3 tests that need large local outputs (hourly Parquets, field 
 
 ## References & AI Disclosure
 
-- Full APA 7 reference list and claim-to-citation traceability: [docs/REFERENCES_presentation.md](docs/REFERENCES_presentation.md).
+- Final checked reference list: [docs/REFERENCES.md](docs/REFERENCES.md) (slide-deck citation map and AI disclosure: [docs/REFERENCES_presentation.md](docs/REFERENCES_presentation.md)).
 - AI process record: see [logs/PROCESS_REPORT.md](logs/PROCESS_REPORT.md), [prompts/](prompts/), and [.agents/](.agents/). Denise Marc designed the research architecture, wrote module specifications, audited every decision, and verified spatial outputs; Google Antigravity (Gemini) assisted with code authoring, execution, and debugging under human approval gates; Anthropic Claude assisted with methodological critique and planning review.
 
 ---
