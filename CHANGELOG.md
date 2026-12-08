@@ -2,6 +2,16 @@
 
 All notable changes to **Hidden Heat** are documented in this file.
 
+## [0.3.4] - 2026-12-07 (Station-Mode CIMIS Auto-Fetch, Key Safety & Live Cell)
+
+### Added
+- **Station-mode CIMIS auto-fetch (`src/hiddenheat/cli.py`, `src/hiddenheat/weather/cimis.py`):** In `--mode station`, missing year-specific CIMIS hourly Parquet and station metadata CSV files are fetched automatically via the CIMIS Web API (`CIMIS_APPKEY` from `.env`/environment/Colab Secrets) and saved to `outputs/pajaro_salinas/<year>/station/` (no hard-coded `v002` path; existing 2022 offline cache parity preserved). Verified end-to-end in a zero-cache clean clone (`hiddenheat run --year 2023 --mode station --live-gee` reproduces `0.48 h` adjusted / `4.92 h` raw grid and exact `band_summary_m3_2023.csv` parity).
+- **CIMIS key redaction & unit test (`tests/test_station_parity_and_guards.py`):** Added `redact_cimis_secret()` to strip `appKey=...`, header tokens, and literal key values from any HTTP/JSON error message or notebook subprocess output, plus a unit test verifying missing-cache + missing-key `ConfigError` and URL/exception redaction (`29/29` tests passing locally; `26` pass / `3` skip in a fresh clone; `0` key leaks across tracked files and `logs/`).
+
+### Changed
+- **Colab demo notebook live cell (`notebooks/hidden_heat_demo.ipynb`):** Selects `LIVE_MODE = "station"` when `CIMIS_APPKEY` is available (else `"grid"`), captures subprocess stdout/stderr, and prints the last 40 redacted lines on run/error; re-executed cleanly offline (`RUN_LIVE_GEE = False`).
+- **Registry reconciliation (`docs/numbers_registry.csv`, `figures/m3_v002_rest_common_days.png`):** Reconciled `2023 weather on 2022 fields` (`0.68 / 8.97 / 15.73 / 5.05 h`), added 24 `fig2b_2022_v002_*` entries (`679` total), and updated `m3_v002_rest_common_days.png` labels.
+
 ## [0.3.3] - 2026-12-07 (Final Map Polish, Colab Demo, GEE Labeler, Pipeline Reference & Privacy Scan)
 
 ### Added

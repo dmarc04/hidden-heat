@@ -60,6 +60,20 @@ def load_cached_cimis(
     return cimis, meta
 
 
+def redact_cimis_secret(text: str, secret: Optional[str] = None) -> str:
+    """Redact any CIMIS appKey query parameter, header token, or literal key value from text."""
+    redacted = str(text)
+    if secret:
+        redacted = redacted.replace(secret, "***")
+    redacted = re.sub(r"(?i)(appkey=)([^&\s'\"<>]+)", r"\1***", redacted)
+    redacted = re.sub(
+        r"(?i)(ocp-apim-subscription-key['\"]?\s*[:=]\s*['\"]?)([^'\"\s,}]+)",
+        r"\1***",
+        redacted,
+    )
+    return redacted
+
+
 def _require_cimis_appkey(cfg: Dict[str, Any]) -> str:
     """Return CIMIS_APPKEY from environment/.env or raise a clear actionable ConfigError."""
     env_var = cfg["datasets"]["cimis"]["appkey_env_var"]
@@ -94,12 +108,18 @@ def fetch_cimis_station_metadata(cfg: Dict[str, Any]) -> pd.DataFrame:
     rows: List[Dict[str, Any]] = []
     for sid_raw, sname in cimis_cfg["stations"].items():
         sid = int(sid_raw)
-        resp = requests.get(
-            station_api_base,
-            headers=headers,
-            params={"stationNbr": str(sid)},
-            timeout=30,
-        )
+        try:
+            resp = requests.get(
+                station_api_base,
+                headers=headers,
+                params={"stationNbr": str(sid)},
+                timeout=30,
+            )
+        except requests.RequestException as exc:
+            raise RuntimeError(
+                f"CIMIS station metadata request failed for station {sid}: "
+                f"{redact_cimis_secret(str(exc), appkey)}"
+            ) from None
         if resp.status_code in (401, 403):
             raise RuntimeError(
                 f"CIMIS station API rejected {cimis_cfg['appkey_env_var']} (HTTP {resp.status_code}). "
@@ -107,7 +127,13 @@ def fetch_cimis_station_metadata(cfg: Dict[str, Any]) -> pd.DataFrame:
             )
         if resp.status_code != 200:
             continue
-        stations_list = resp.json().get("Stations", [])
+        try:
+            stations_list = resp.json().get("Stations", [])
+        except ValueError as exc:
+            raise RuntimeError(
+                f"Invalid JSON from CIMIS station API for station {sid}: "
+                f"{redact_cimis_secret(str(exc), appkey)}"
+            ) from None
         if not stations_list:
             continue
         st = stations_list[0]
@@ -176,19 +202,25 @@ def fetch_cimis_season(year: int, cfg: Dict[str, Any]) -> pd.DataFrame:
     for sid_raw, sname in cimis_cfg["stations"].items():
         sid = int(sid_raw)
         for c_start, c_end in chunks:
-            resp = requests.get(
-                api_base,
-                headers=headers,
-                params={
-                    "stationNbrs": str(sid),
-                    "startDate": c_start.isoformat(),
-                    "endDate": c_end.isoformat(),
-                    "dataItems": ",".join(DATA_ITEMS),
-                    "unitOfMeasure": "M",
-                    "isHourly": "true",
-                },
-                timeout=45,
-            )
+            try:
+                resp = requests.get(
+                    api_base,
+                    headers=headers,
+                    params={
+                        "stationNbrs": str(sid),
+                        "startDate": c_start.isoformat(),
+                        "endDate": c_end.isoformat(),
+                        "dataItems": ",".join(DATA_ITEMS),
+                        "unitOfMeasure": "M",
+                        "isHourly": "true",
+                    },
+                    timeout=45,
+                )
+            except requests.RequestException as exc:
+                raise RuntimeError(
+                    f"CIMIS data API request failed for station {sid} ({c_start}..{c_end}): "
+                    f"{redact_cimis_secret(str(exc), appkey)}"
+                ) from None
             if resp.status_code in (401, 403):
                 raise RuntimeError(
                     f"CIMIS data API rejected {cimis_cfg['appkey_env_var']} (HTTP {resp.status_code}). "
@@ -196,7 +228,13 @@ def fetch_cimis_season(year: int, cfg: Dict[str, Any]) -> pd.DataFrame:
                 )
             if resp.status_code != 200:
                 continue
-            payload = resp.json()
+            try:
+                payload = resp.json()
+            except ValueError as exc:
+                raise RuntimeError(
+                    f"Invalid JSON from CIMIS data API for station {sid} ({c_start}..{c_end}): "
+                    f"{redact_cimis_secret(str(exc), appkey)}"
+                ) from None
             providers = payload.get("Data", {}).get("Providers", [])
             for prov in providers:
                 for rec in prov.get("Records", []):

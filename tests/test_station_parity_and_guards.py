@@ -1,6 +1,8 @@
 """Unit tests for 2022 --mode station exact parity, unwired-year ValueError, and validate.py required mode_prefix."""
 
+import contextlib
 import inspect
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,7 +15,7 @@ from hiddenheat.cli import resolve_station_cimis_inputs, run_cached_pipeline
 from hiddenheat.config import ConfigError, get_project_root, load_config
 from hiddenheat.correct.validate import run_insample_and_loso_validation
 from hiddenheat.fields.dwr import get_dwr_rest_url
-from hiddenheat.weather.cimis import fetch_cimis_season
+from hiddenheat.weather.cimis import fetch_cimis_season, redact_cimis_secret
 
 
 class TestStationParityAndGuards(unittest.TestCase):
@@ -127,7 +129,10 @@ class TestStationParityAndGuards(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_p = Path(tmp)
             out_dir = tmp_p / "outputs" / "pajaro_salinas" / "2023" / "station"
-            with mock.patch("hiddenheat.weather.cimis.get_secret", return_value=None):
+            with (
+                mock.patch("hiddenheat.weather.cimis.get_secret", return_value=None),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
                 with self.assertRaises(ConfigError) as ctx1:
                     resolve_station_cimis_inputs(
                         year=2023,
@@ -142,6 +147,27 @@ class TestStationParityAndGuards(unittest.TestCase):
                 with self.assertRaises(ConfigError) as ctx2:
                     fetch_cimis_season(2023, cfg)
                 self.assertIn("CIMIS_APPKEY", str(ctx2.exception))
+
+            # Verify CIMIS appKey redaction from URLs and request exceptions
+            import requests
+
+            fake_key = "fake-cimis-secret-999"
+            leaked_url = f"https://et.water.ca.gov/api/data?appKey={fake_key}&targets=209"
+            redacted = redact_cimis_secret(leaked_url, fake_key)
+            self.assertNotIn(fake_key, redacted)
+            self.assertIn("appKey=***", redacted)
+
+            with (
+                mock.patch("hiddenheat.weather.cimis.get_secret", return_value=fake_key),
+                mock.patch(
+                    "hiddenheat.weather.cimis.requests.get",
+                    side_effect=requests.ConnectionError(f"Failed URL: {leaked_url}"),
+                ),
+            ):
+                with self.assertRaises(RuntimeError) as ctx3:
+                    fetch_cimis_season(2023, cfg)
+                self.assertNotIn(fake_key, str(ctx3.exception))
+                self.assertIn("appKey=***", str(ctx3.exception))
 
 
 if __name__ == "__main__":
