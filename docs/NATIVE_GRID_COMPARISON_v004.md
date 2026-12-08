@@ -31,7 +31,7 @@
 
 Two extraction bugs in the frozen `v001`–`v003` prototype (`archive/prototype_src/m2_wbgt/preview_pipeline.py`) shifted grid cells and omitted valid border pixels:
 
-1. **Half-cell resampling shift (`preview_pipeline.py:120`):** Calling `ImageCollection.getRegion(cells_geom, 11132)` without the dataset's native affine transform silently reported the 13 extracted cells offset by **`−0.05°` south and `+0.05°` east** (`~7.1 km` SE) relative to their true native pixel centres (`crsTransform = [0.1, 0, -180.05, 0, -0.1, 90.05]`, `EPSG:4326`). Bit-for-bit timeseries matching (`max|ΔT2m| = 0.000e+00 K` across all `4,416` hours) proves that each `v003` cell `C01`–`C13` held the exact hourly values of the native pixel `0.05°` north and `0.05°` west of its reported coordinate (Table 4).
+1. **Half-cell resampling shift (`preview_pipeline.py:120`):** Calling `ImageCollection.getRegion(cells_geom, 11132)` without the dataset's native affine transform silently reported the 13 extracted cells offset by **`−0.05°` south and `+0.05°` east** (`~7.1 km` SE) relative to their true native pixel centres (`crsTransform = [0.1, 0, -180.05, 0, -0.1, 90.05]`, `EPSG:4326`). Bit-for-bit timeseries matching (`max|ΔT2m| = 0.000e+00 K` across all `4,416` hours) confirms that each `v003` cell `C01`–`C13` held the exact hourly values of the native pixel `0.05°` north and `0.05°` west of its reported coordinate (Table 4).
 2. **Incomplete cell-selection rule (`preview_pipeline.py:53`):** `sample_img.clip(study_geom).sample(region=study_geom, scale=11132)` dropped **10 valid native pixels** intersecting `study_geom` whose centres fell in adjacent counties or east of `-121.50°` (including Station `214`'s containing pixel `N36.6_W121.5`, plus `N36.9_W121.6` Aromas and `N36.7_W121.5` east Salinas).
 
 ![v003 vs v004 grid overlay](../figures/v003_vs_v004_grid_overlay.png)
@@ -108,7 +108,7 @@ Sources: `outputs/m2_wbgt/v002/cimis_station_metadata_2022.csv :: paired_cell_id
 | 116 (Salinas North) | (36.7168, -121.6919) | C05 (N36.8_W121.7; 5.19 km) | N36.7_W121.7 (2.00 km) | Yes |
 | 214 (Salinas South II) | (36.6256, -121.5379) | C09 (N36.7_W121.6; 2.95 km) | N36.6_W121.5 (4.42 km) | Yes |
 
-### 5b. Shift-Hour (07:00–15:00 PDT) WBGT Validation (`v003` vs. `v004`)
+### 5b. Shift-Hour (06:00–15:00 PDT; 9 hourly periods, hour-ending 07:00–15:00) WBGT Validation (`v003` vs. `v004`)
 
 Sources: `outputs/m2_wbgt/v003/bias_correction_validation_2022.csv` vs `outputs/m2_wbgt/v004/bias_correction_validation_2022.csv` (`:: mode, station_id, n_wbgt, wbgt_bias_C, wbgt_rmse_C, wbgt_r`).
 
@@ -150,14 +150,14 @@ Sources: `outputs/m2_wbgt/v003/heatwave_sep4_9_residuals_2022.csv` vs `outputs/m
 
 | Window | Mode | n | v003 WBGT Bias (°C) | v004 WBGT Bias (°C) | v003 WBGT RMSE (°C) | v004 WBGT RMSE (°C) | v003 T2m Bias (°C) | v004 T2m Bias (°C) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sep 4–9 Shift (07–15 PDT) | Uncorrected (Rural 2 m) | 200 | +2.169 | +2.906 | 2.899 | 3.407 | +2.858 | +3.878 |
-| Sep 4–9 Shift (07–15 PDT) | In-Sample Corrected (0 by construction) | 200 | +0.894 | +1.225 | 1.568 | 1.812 | +1.520 | +1.936 |
-| Sep 4–9 Shift (07–15 PDT) | LOSO Corrected (Transfer Test) | 200 | +0.967 | +1.315 | 2.086 | 2.458 | +1.649 | +2.083 |
+| Sep 4–9 Shift (06:00–15:00 PDT, hr-ending 07–15) | Uncorrected (Rural 2 m) | 200 | +2.169 | +2.906 | 2.899 | 3.407 | +2.858 | +3.878 |
+| Sep 4–9 Shift (06:00–15:00 PDT, hr-ending 07–15) | In-Sample Corrected (0 by construction) | 200 | +0.894 | +1.225 | 1.568 | 1.812 | +1.520 | +1.936 |
+| Sep 4–9 Shift (06:00–15:00 PDT, hr-ending 07–15) | LOSO Corrected (Transfer Test) | 200 | +0.967 | +1.315 | 2.086 | 2.458 | +1.649 | +2.083 |
 | Sep 4–9 Daylight | Uncorrected (Rural 2 m) | 272 | +2.202 | +2.985 | 2.886 | 3.462 | +2.597 | +3.662 |
 | Sep 4–9 Daylight | In-Sample Corrected (0 by construction) | 272 | +1.074 | +1.410 | 1.728 | 2.001 | +1.579 | +2.005 |
 | Sep 4–9 Daylight | LOSO Corrected (Transfer Test) | 272 | +1.126 | +1.474 | 2.090 | 2.441 | +1.677 | +2.114 |
 
-### 6b. Cal/OSHA §3395 Trigger Cell-Hours (`T2m >= 35.0 °C`, Shift Hours `07:00–15:00 PDT`)
+### 6b. Cal/OSHA §3395 Trigger Cell-Hours (`T2m >= 35.0 °C`, Shift `06:00–15:00 PDT`; 9 hourly periods, hour-ending `07:00–15:00`)
 
 Sources: `outputs/m2_wbgt/v003/weather_wbgt_2022.parquet` vs `outputs/m2_wbgt/v004/weather_wbgt_2022.parquet` (`:: temperature_2m_corrected_degC, temperature_2m_degC`).
 

@@ -5,7 +5,7 @@ Fixed metric (defined before running):
      compute daily maximum uncorrected grid WBGT (wbgt_rural_uncorrected_degC across all hours).
   2. Compute the daily strawberry-ha-weighted mean of those daily maxima across active cells.
   3. Find the 6 consecutive calendar days maximizing the 6-day rolling mean; ties break to earliest.
-  4. Report shift-hour (07:00–15:00 PDT) exceedance hours inside that 6-day spell.
+  4. Report shift-hour (06:00–15:00 PDT; 9 hourly periods, hour-ending 07:00–15:00) exceedance hours inside that 6-day spell.
 """
 
 from typing import Any, Dict, Tuple

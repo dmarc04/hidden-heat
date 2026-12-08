@@ -99,5 +99,5 @@ Last updated: 2026-12-07 18:27 PT by Denise / agent
 | `docs/figures/qa_native_grid_stations_2022.png` | Polish Pass | **Half-cell fix QA figure:** 23 valid native ERA5-Land `0.1°` pixels (`Nlat_Wlon`), 4 sea-masked hatched pixels (all 4 hatched; 2 hold fields), 2022 DWR fields (direct vs borrowed), 4 CIMIS stations + containing-pixel centre links (`2.00–4.42 km`) | Visually verified; `29/29` unit tests PASS |
 
 ## Blockers / questions for Denise
-- **`v0.3.3` final polish + prototype extras complete and committed locally (NO remote push); privacy scan 0 hits; 28/28 tests PASS; ready for Denise's push approval.**
+- **`v0.3.4` station-mode auto-fetch, reference audit, and pre-submission polish complete and committed locally (NO remote push); privacy scan 0 hits; 29/29 tests PASS; ready for Denise's push approval.**
 - **Deferred to post-approval:** shift-window `[6..14]`/`[8..16]` & DWR any-column sensitivity, PyWBGT Colab cross-check, and 2017–2025 scaling.

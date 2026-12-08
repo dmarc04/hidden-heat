@@ -10,9 +10,22 @@ The Technical Design Document is submitted separately for GIST 250.
 
 ---
 
+## How this project was built
+
+A human-directed agentic workflow, built for a course on geospatial technology applications.
+- **Author (Denise Marc):** set the research question and study design, hand-labeled the validation points, reviewed, edited and approved every prompt before it was sent to the agent and every plan before it ran, made the key method decisions, and checked reported numbers against their output files.
+- **Google Antigravity (Gemini models):** planned, wrote, ran and debugged the code under a plan-then-approve loop ([logs/PROCESS_REPORT.md](logs/PROCESS_REPORT.md)).
+- **Anthropic Claude:** reviewed plans and outputs independently, drafted most prompts from the author's direction, checked references against original sources, and made some figures.
+
+Errors caught along the way, including figures the agent reported that existed in no output file, are recorded in the process log. Catching and correcting them is part of what this project documents.
+
+---
+
 ## Research Question
 
 How often does outdoor Wet-Bulb Globe Temperature (WBGT) across Santa Cruz and Monterey County strawberry fields exceed NIOSH Recommended Exposure Limits (REL, moderate work (300 W) / heavy work (415 W)) and Recommended Alert Limits (RAL) during the May–October agricultural season, and how many minutes of recommended rest go unmet under California's current dry-bulb temperature threshold (Cal/OSHA Title 8 §3395 high-heat trigger at 95 °F / 35.0 °C plus IWC Order 14 baseline breaks)?
+
+Results are modeled screening estimates comparing NIOSH recommended limits with current California rules — a starting point for discussion, not findings about any specific farm or worker.
 
 ---
 
@@ -89,7 +102,7 @@ In a fresh clone, 3 tests that need large local outputs (hourly Parquets, field 
 
 ## Key Methods & Prototype Summary
 
-- **Fields (Module 1 — Main vs. Cycling Crop):** A field counts as strawberry when DWR's main crop is strawberries (`MAIN_CROP == 'T20'`): **1,459 fields, 6,227 ha** in 2022 (stratum-weighted F1 = 0.743 [0.541, 0.882], unweighted F1 = 0.755 [0.609, 0.870] on 183 blind May 2022 NAIP test labels). Counting a field if strawberries appear in any crop slot (fields cycling in and out of strawberries) gives **2,056 fields, 9,968 ha** (stratum-weighted F1 = 0.671 [0.465, 0.817]) — kept as an upper-bound sensitivity (`field_definition: any_col_t20`).
+- **Fields (Module 1 — Main vs. Cycling Crop):** A field counts as strawberry when DWR's main crop is strawberries (`MAIN_CROP == 'T20'`): **1,459 fields, 6,227 ha** in 2022 (stratum-weighted F1 = 0.743 [0.541, 0.882], unweighted F1 = 0.755 [0.609, 0.870] on 183 blind May 2022 NAIP test labels; see [docs/M1_ALPHAEARTH_METHOD.md](docs/M1_ALPHAEARTH_METHOD.md)). Counting a field if strawberries appear in any crop slot (fields cycling in and out of strawberries) gives **2,056 fields, 9,968 ha** (stratum-weighted F1 = 0.671 [0.465, 0.817]) — kept as an upper-bound sensitivity (`field_definition: any_col_t20`).
 - **AlphaEarth & CDL Fallback:** AlphaEarth satellite embeddings trained on CDL 221 pseudo-labels were benchmarked for field mapping and retired (best stratum-weighted blind-test F1 = 0.224 [0.063, 0.469] for Overnight RF; unweighted test F1 ≤ 0.311 across all AlphaEarth/CDL models on 183 blind May 2022 NAIP test labels; see [docs/M1_ALPHAEARTH_METHOD.md](docs/M1_ALPHAEARTH_METHOD.md)). They are annual summaries, so a field rotated mid-year blends both crops. USDA CDL is the suggested fallback outside California (not implemented).
 - **Weather & WBGT Engine (Module 2):** Hourly `ECMWF/ERA5_LAND/HOURLY` (May 1–Oct 31, 4,416 hours) extracted month-by-month at native `crsTransform` with pre-month availability checks, mid-hour (`t − 30 min`) Erbs (1982) diffuse/direct decomposition, and EPA ISC3 rural wind-height scaling (`10 m → 2 m`, 0.13 m/s floor). *(For larger study areas or multi-year runs, Earth Engine batch export via `toAsset` is the recommended scaling route.)* WBGT uses `thermofeel.liljegren.wbgt` from `thermofeel 2.2.0` — an internal function, pinned exactly; a test checks the version and 7-argument signature. See [docs/WBGT_ENGINE.md](docs/WBGT_ENGINE.md), [docs/WBGT_PROVENANCE.md](docs/WBGT_PROVENANCE.md), and [CHANGELOG.md](CHANGELOG.md).
 - **Distance-Band Definition (Cell Zone vs. Field Centroid):** All Module 3 exposure and rest-gap summaries (`band_summary_m3_*.csv`, `presentation_headline_table_*.csv`, `season_total_unmet_rest_*.csv`) group strawberry hectares by the distance band (`Coastal <10 km`, `Mid-Valley 10–20 km`, `Inland >=20 km` from the ESA WorldCover v200 open-ocean shoreline) of each field's **assigned native ERA5-Land `0.1°` pixel centre** (`strawberry_ha_per_native_cell_*.csv :: zone`), because weather and exceedance hours are defined at the pixel level. (By contrast, the standalone Module 1 field-inventory summary `dwr_main_2022_area_by_band_and_county.csv` classifies each field polygon by its own centroid distance to the shoreline.)
@@ -144,7 +157,7 @@ In a fresh clone, 3 tests that need large local outputs (hourly Parquets, field 
 ## References & AI Disclosure
 
 - Final checked reference list: [docs/REFERENCES.md](docs/REFERENCES.md) (slide-deck citation map and AI disclosure: [docs/REFERENCES_presentation.md](docs/REFERENCES_presentation.md)).
-- AI process record: see [logs/PROCESS_REPORT.md](logs/PROCESS_REPORT.md), [prompts/](prompts/), and [.agents/](.agents/). Denise Marc designed the research architecture, wrote module specifications, audited every decision, and verified spatial outputs; Google Antigravity (Gemini) assisted with code authoring, execution, and debugging under human approval gates; Anthropic Claude assisted with methodological critique and planning review.
+- AI process record: see **How this project was built** above, plus [logs/PROCESS_REPORT.md](logs/PROCESS_REPORT.md), [prompts/](prompts/), and [.agents/](.agents/).
 
 ---
 

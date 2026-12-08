@@ -21,4 +21,4 @@ Code in this repository is licensed under the **MIT License** (`LICENSE`). Docum
 - **`thermofeel` v2.2.0** (Brimicombe et al., 2022, *SoftwareX* 18:101005, `doi:10.1016/j.softx.2022.101005`; Apache-2.0): wraps Liljegren et al. (2008) outdoor WBGT solver (`thermofeel.liljegren.wbgt`).
 - **NIOSH Pub. 2016-106** & **Bernard, Flach & Ashley (2023)** (`doi:10.1093/annweh/wxac083`): REL/RAL WBGT limits and 1-hour TWA rest-minute formulation.
 - **Cal/OSHA 8 CCR §3395** & **California IWC Wage Order 14-2001 §12 (8 CCR §11140)**: California agricultural heat illness prevention and baseline rest rules.
-- Full APA 7 reference list and claim-to-citation mapping: [`docs/REFERENCES_presentation.md`](docs/REFERENCES_presentation.md).
+- Final checked reference list: [`docs/REFERENCES.md`](docs/REFERENCES.md) (slide-deck citation map and AI disclosure: [`docs/REFERENCES_presentation.md`](docs/REFERENCES_presentation.md)).
