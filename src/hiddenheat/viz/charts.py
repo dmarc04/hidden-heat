@@ -102,13 +102,17 @@ def render_m3_common_days_bars(
     x = np.arange(len(bands))
     w = 0.25
     ymax = max(45.0, float(df[["curr", "r300", "r415"]].to_numpy().max()) * 1.24)
-    fig, axes = plt.subplots(1, 2, figsize=(13.8, 6.2), sharey=True, dpi=200)
-    for idx, (ax, (ek, title)) in enumerate(zip(axes, [("station_referenced", "Station-Referenced Estimate (Primary)"), ("grid", "Grid Estimate")])):
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 6.5), sharey=True, dpi=200)
+    panel_specs = [
+        ("station_referenced", "Adjusted to ground stations"),
+        ("grid", "Raw grid — the warmer of the two estimates"),
+    ]
+    for idx, (ax, (ek, title)) in enumerate(zip(axes, panel_specs)):
         edf = df[df["estimate"] == ek].set_index("band").loc[bands]
         xlabels = [f"{band_short[b]}\n{edf.loc[b, 'ha']:,.0f} ha\n(n = {edf.loc[b, 'ha_days']:.1f} d)" for b in bands]
         b1 = ax.bar(x - w, edf["curr"], width=w, color="#737373", edgecolor="#222222", lw=0.7, label="Current CA rules (IWC 14 20 m + §3395 net)")
-        b2 = ax.bar(x, edf["r300"], width=w, color="#2b8cbe", edgecolor="#222222", lw=0.7, label="NIOSH REL 300 W (moderate picking)")
-        b3 = ax.bar(x + w, edf["r415"], width=w, color="#d95f02", edgecolor="#222222", lw=0.7, label="NIOSH REL 415 W (heavy picking)")
+        b2 = ax.bar(x, edf["r300"], width=w, color="#2b8cbe", edgecolor="#222222", lw=0.7, label="NIOSH REL — moderate work (300 W)")
+        b3 = ax.bar(x + w, edf["r415"], width=w, color="#d95f02", edgecolor="#222222", lw=0.7, label="NIOSH REL — heavy work (415 W)")
         ax.axhline(20.0, color="#444444", linestyle=":", lw=1.1, zorder=1, label="IWC Order 14 baseline (20 min/day)")
         for bars, col in [(b1, "#333333"), (b2, "#1a5c80"), (b3, "#9c3f00")]:
             for bar in bars:
@@ -122,9 +126,14 @@ def render_m3_common_days_bars(
         if idx == 0:
             ax.set_ylabel("Mean Rest on Common Hot Days (min / worker-day)", fontsize=9.5, fontweight="bold")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.922), ncol=2, fontsize=8.2, framealpha=0.95)
-    fig.suptitle(f"Hidden Heat {version_tag}: WBGT-Required Rest vs Current CA Rules (Common REL 415 W Day Set)", fontsize=10.8, fontweight="bold", y=0.985)
-    plt.tight_layout(rect=[0, 0.01, 1, 0.845])
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.922), ncol=2, fontsize=8.4, framealpha=0.95)
+    fig.suptitle("Hidden Heat — 2022 Season: WBGT-Required Rest vs. Current California Rules (Common Hot Days)", fontsize=10.8, fontweight="bold", y=0.982)
+    fig.text(
+        0.5, 0.010,
+        f"Pipeline run: {version_tag} · Conditioned on common NIOSH heavy work (415 W) exceedance days per band · Shift 07:00–15:00 PDT, May–Oct 2022.",
+        ha="center", va="bottom", fontsize=7.8, color="#444444",
+    )
+    plt.tight_layout(rect=[0, 0.04, 1, 0.845])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out_path, dpi=200)
     plt.close()

@@ -294,10 +294,34 @@ m3_2023_grid_only_grid_inland_ral_415_w_unmet_min,7253.0,min/season,1,outputs/m3
 m3_2023_grid_only_grid_study_area_total_rel_300_w_unmet_min,10.4,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==REL 300 W (Headline)
 m3_2023_grid_only_grid_study_area_total_rel_415_w_unmet_min,245.4,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==REL 415 W
 m3_2023_grid_only_grid_study_area_total_ral_415_w_unmet_min,3801.8,min/season,1,outputs/m3_rules/v003_2023_grid/grid_only_season_unmet_rest_2023.csv,unmet_rest_grid_min,band==Study Area Total (15 cells) & limit==RAL 415 W
-m3_2023_weather_on_2022_fields_coastal_rel300_hrs,0.68,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,wbgt_rural_uncorrected_degC * strawberry_ha,zone==coastal
-m3_2023_weather_on_2022_fields_mid_valley_rel300_hrs,8.3,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,wbgt_rural_uncorrected_degC * strawberry_ha,zone==mid_valley
-m3_2023_weather_on_2022_fields_inland_rel300_hrs,14.96,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,wbgt_rural_uncorrected_degC * strawberry_ha,zone==inland
-m3_2023_weather_on_2022_fields_all_study_area_rel300_hrs,4.74,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,wbgt_rural_uncorrected_degC * strawberry_ha,zone==all_study_area
+m3_2023_weather_on_2022_fields_coastal_rel300_hrs,0.68,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,exc_hrs_rel_300 (build_daily_table >= 28.2 C) * strawberry_ha,zone==coastal
+m3_2023_weather_on_2022_fields_mid_valley_rel300_hrs,8.97,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,exc_hrs_rel_300 (build_daily_table >= 28.2 C) * strawberry_ha,zone==mid_valley
+m3_2023_weather_on_2022_fields_inland_rel300_hrs,15.73,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,exc_hrs_rel_300 (build_daily_table >= 28.2 C) * strawberry_ha,zone==inland
+m3_2023_weather_on_2022_fields_all_study_area_rel300_hrs,5.05,hrs/season,2,outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet x outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv,exc_hrs_rel_300 (build_daily_table >= 28.2 C) * strawberry_ha,zone==all_study_area
+fig2b_2022_v002_station_referenced_coastal_days,1.3,days,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,ha_days,estimate==station_referenced & band==coastal
+fig2b_2022_v002_station_referenced_coastal_curr_min,20.0,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,curr,estimate==station_referenced & band==coastal
+fig2b_2022_v002_station_referenced_coastal_r300_min,0.0,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r300,estimate==station_referenced & band==coastal
+fig2b_2022_v002_station_referenced_coastal_r415_min,21.0,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r415,estimate==station_referenced & band==coastal
+fig2b_2022_v002_station_referenced_mid_valley_days,5.2,days,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,ha_days,estimate==station_referenced & band==mid_valley
+fig2b_2022_v002_station_referenced_mid_valley_curr_min,20.7,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,curr,estimate==station_referenced & band==mid_valley
+fig2b_2022_v002_station_referenced_mid_valley_r300_min,23.8,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r300,estimate==station_referenced & band==mid_valley
+fig2b_2022_v002_station_referenced_mid_valley_r415_min,74.6,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r415,estimate==station_referenced & band==mid_valley
+fig2b_2022_v002_station_referenced_inland_days,5.3,days,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,ha_days,estimate==station_referenced & band==inland
+fig2b_2022_v002_station_referenced_inland_curr_min,22.2,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,curr,estimate==station_referenced & band==inland
+fig2b_2022_v002_station_referenced_inland_r300_min,19.9,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r300,estimate==station_referenced & band==inland
+fig2b_2022_v002_station_referenced_inland_r415_min,63.0,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r415,estimate==station_referenced & band==inland
+fig2b_2022_v002_grid_coastal_days,5.7,days,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,ha_days,estimate==grid & band==coastal
+fig2b_2022_v002_grid_coastal_curr_min,20.0,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,curr,estimate==grid & band==coastal
+fig2b_2022_v002_grid_coastal_r300_min,11.6,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r300,estimate==grid & band==coastal
+fig2b_2022_v002_grid_coastal_r415_min,56.5,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r415,estimate==grid & band==coastal
+fig2b_2022_v002_grid_mid_valley_days,12.1,days,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,ha_days,estimate==grid & band==mid_valley
+fig2b_2022_v002_grid_mid_valley_curr_min,21.0,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,curr,estimate==grid & band==mid_valley
+fig2b_2022_v002_grid_mid_valley_r300_min,25.8,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r300,estimate==grid & band==mid_valley
+fig2b_2022_v002_grid_mid_valley_r415_min,74.8,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r415,estimate==grid & band==mid_valley
+fig2b_2022_v002_grid_inland_days,16.9,days,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,ha_days,estimate==grid & band==inland
+fig2b_2022_v002_grid_inland_curr_min,21.4,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,curr,estimate==grid & band==inland
+fig2b_2022_v002_grid_inland_r300_min,34.8,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r300,estimate==grid & band==inland
+fig2b_2022_v002_grid_inland_r415_min,88.9,min/day,1,outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv,r415,estimate==grid & band==inland
 m3_2022_v002_station_referenced_coastal_rel300_hrs_exact2d,0.0,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==station_referenced & zone==coastal
 m3_2022_v002_station_referenced_mid_valley_rel300_hrs_exact2d,7.29,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==station_referenced & zone==mid_valley
 m3_2022_v002_station_referenced_inland_rel300_hrs_exact2d,5.42,hrs/season,2,outputs/m3_rules/v002/cell_summary_m3_2022.csv,season_exc_hrs (ha-weighted),estimate==station_referenced & zone==inland

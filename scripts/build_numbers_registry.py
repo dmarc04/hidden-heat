@@ -17,6 +17,8 @@ import geopandas as gpd
 import pandas as pd
 
 from hiddenheat.config import get_project_root, load_config
+from hiddenheat.rules.gap import build_daily_table
+from hiddenheat.rules.niosh import get_niosh_thresholds
 
 
 def build_registry(root: Path | None = None) -> pd.DataFrame:
@@ -124,22 +126,46 @@ def build_registry(root: Path | None = None) -> pd.DataFrame:
             if "unmet_rest_grid_min" in su.columns:
                 add(f"m3_{tag}_grid_{band_slug}_{lim_slug}_unmet_min", float(r["unmet_rest_grid_min"]), "min/season", 1, su_rel, "unmet_rest_grid_min", rf)
 
-    # 2023 weather on 2022 field set (exact 2-dec REL 300 W)
+    # 2023 weather on 2022 field set via exact M3 pipeline function (build_daily_table + get_niosh_thresholds)
     w23_rel = "outputs/m2_wbgt/v005_2023_grid/weather_wbgt_2023.parquet"
     ha22_rel = "outputs/m2_wbgt/v004/strawberry_ha_per_native_cell_2022.csv"
     w23 = pd.read_parquet(root / w23_rel)
     w23["time_utc"] = pd.to_datetime(w23["time_utc"], utc=True)
-    w23["local_hour"] = w23["time_utc"].dt.tz_convert(tz_local).dt.hour
-    sh23 = w23[w23["local_hour"].isin(shift_hrs)].copy()
-    rel300_c = 56.7 - 11.5 * math.log10(m_mod)
-    sh23["exc"] = (sh23["wbgt_rural_uncorrected_degC"] >= rel300_c).astype(int)
-    c23_exc = sh23.groupby("cell_id", as_index=False)["exc"].sum()
+    w23["time_local"] = w23["time_utc"].dt.tz_convert(tz_local)
+    w23["local_hour"] = w23["time_local"].dt.hour
+    w23["date_pdt"] = w23["time_local"].dt.strftime("%Y-%m-%d")
     ha22 = pd.read_csv(root / ha22_rel)
-    act22 = ha22[ha22["strawberry_ha"] > 0].merge(c23_exc, on="cell_id", how="left")
+    act22_ha = ha22[ha22["strawberry_ha"] > 0].copy()
+    sh23 = w23[w23["local_hour"].isin(shift_hrs)].merge(
+        act22_ha[["cell_id", "nearest_place", "distance_to_coast_km", "zone", "strawberry_ha"]],
+        on="cell_id",
+        how="inner",
+        suffixes=("_era5", ""),
+    )
+    thresholds = get_niosh_thresholds(cfg)
+    daily_23_on_22 = build_daily_table(sh23, "wbgt_rural_uncorrected_degC", "temperature_2m_degC", "grid", cfg, thresholds)
+    cell_exc_23_on_22 = daily_23_on_22.groupby("cell_id", as_index=False).agg(
+        exc_rel_300=("exc_hrs_rel_300", "sum"),
+        strawberry_ha=("strawberry_ha", "first"),
+        zone=("zone", "first"),
+    )
     for z in ["coastal", "mid_valley", "inland", "all_study_area"]:
-        sub = act22 if z == "all_study_area" else act22[act22["zone"] == z]
-        wmean = float((sub["exc"] * sub["strawberry_ha"]).sum() / sub["strawberry_ha"].sum())
-        add(f"m3_2023_weather_on_2022_fields_{z}_rel300_hrs", wmean, "hrs/season", 2, f"{w23_rel} x {ha22_rel}", "wbgt_rural_uncorrected_degC * strawberry_ha", f"zone=={z}")
+        sub = cell_exc_23_on_22 if z == "all_study_area" else cell_exc_23_on_22[cell_exc_23_on_22["zone"] == z]
+        wmean = float((sub["exc_rel_300"] * sub["strawberry_ha"]).sum() / sub["strawberry_ha"].sum())
+        add(f"m3_2023_weather_on_2022_fields_{z}_rel300_hrs", wmean, "hrs/season", 2, f"{w23_rel} x {ha22_rel}", "exc_hrs_rel_300 (build_daily_table >= 28.2 C) * strawberry_ha", f"zone=={z}")
+
+    # Common-day rest values (fig2b, 2022 v002) per estimate x band
+    fig2b_rel = "outputs/m3_rules/v002/common_day_rest_fig2b_2022.csv"
+    if (root / fig2b_rel).exists():
+        f2b = pd.read_csv(root / fig2b_rel)
+        for _, r in f2b.iterrows():
+            est = str(r["estimate"])
+            bnd = str(r["band"])
+            rf = f"estimate=={est} & band=={bnd}"
+            add(f"fig2b_2022_v002_{est}_{bnd}_days", float(r["ha_days"]), "days", 1, fig2b_rel, "ha_days", rf)
+            add(f"fig2b_2022_v002_{est}_{bnd}_curr_min", float(r["curr"]), "min/day", 1, fig2b_rel, "curr", rf)
+            add(f"fig2b_2022_v002_{est}_{bnd}_r300_min", float(r["r300"]), "min/day", 1, fig2b_rel, "r300", rf)
+            add(f"fig2b_2022_v002_{est}_{bnd}_r415_min", float(r["r415"]), "min/day", 1, fig2b_rel, "r415", rf)
 
     # Exact 2-dec 2022 SR & grid REL 300 W hrs from cell_summary
     cs22_rel = "outputs/m3_rules/v002/cell_summary_m3_2022.csv"
